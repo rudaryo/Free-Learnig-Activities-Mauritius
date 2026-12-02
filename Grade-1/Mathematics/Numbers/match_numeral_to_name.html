@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
@@ -10,694 +9,314 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TCBV2GCV');</script>
 <!-- End Google Tag Manager -->
 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Numerals to Number Names</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-
-    
-    
-    
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Match Numerals to Number Names</title>
-<style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --ink: #1E2A4A;
+            --wood: #8B5A2B;
+            --wood-dark: #5E3A17;
+            --wood-light: #E0A85C;
+            --frame: #C98B4B;
+            --board: #2F7D6D;
+            --board-dark: #23604F;
+            --chalk: #FFFDF2;
+            --font: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+            --n1: #FF5A5F; --n2: #FF9F1C; --n3: #FFD23F; --n4: #5BD36B; --n5: #3FA9F5;
+            --n6: #B07CFF; --n7: #FF6FB5; --n8: #2FD9C4; --n9: #FF8A3D; --n10: #7CD4FF;
         }
 
         body {
-            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: var(--font);
+            color: var(--ink);
+            background: linear-gradient(160deg, #C7F0EA 0%, #A9E3E6 55%, #9ED3EC 100%);
             min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 30px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            position: relative;
-        }
-
-        .back-button {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            background: #ff6b6b;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 25px;
-            font-size: 26px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', 'Arial', sans-serif;
-            display: inline-block;
-        }
-
-        .back-button:hover {
-            background: #ee5a52;
-            transform: scale(1.05);
-        }
-
-        .score-display {
-            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
-            padding: 15px 25px;
-            border-radius: 15px;
-            font-size: 1.3em;
-            font-weight: bold;
-            color: #2d3436;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            text-align: center;
-            margin: 20px auto;
-            max-width: 300px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #667eea;
-            font-size: 2.2em;
-            margin-bottom: 10px;
-            margin-top: 20px;
-        }
-
-        .instruction {
-            text-align: center;
-            color: #2d3436;
-            font-size: 1.5em;
-            margin-bottom: 40px;
-            font-weight: bold;
-        }
-
-        .game-container {
-            display: flex;
-            justify-content: space-between;
-            gap: 40px;
-            margin-bottom: 30px;
-        }
-
-        .column {
-            flex: 1;
-        }
-
-        .column-title {
-            text-align: center;
-            font-size: 1.3em;
-            color: #667eea;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .numeral-card {
-            background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
-            color: #2d3436;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 15px;
-            font-size: 2.5em;
-            font-weight: bold;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s;
-            user-select: none;
-            position: relative;
-        }
-
-        .numeral-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .numeral-card.selected {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            transform: scale(1.1);
-        }
-
-        .numeral-card.matched {
-            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
-            color: white;
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        .name-card {
-            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
-            color: #2d3436;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 15px;
-            font-size: 1.8em;
-            font-weight: bold;
-            text-align: center;
-            min-height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-            position: relative;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .name-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .name-card.selected {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            transform: scale(1.1);
-        }
-
-        .name-card.matched {
-            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
-            color: white;
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-
-        .bounce {
-            animation: bounce 0.5s;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-
-        .shake {
-            animation: shake 0.5s;
-        }
-
-        @keyframes fadeOut {
-            0% { 
-                opacity: 1;
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.2);
-            }
-            100% { 
-                opacity: 0;
-                transform: scale(0.8);
-                visibility: hidden;
-            }
-        }
-
-        .disappear {
-            animation: fadeOut 0.8s forwards !important;
-            pointer-events: none !important;
-        }
-
-        .game-wrapper {
-            position: relative;
-        }
-
-        .check-button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            padding: 18px 50px;
-            border-radius: 25px;
-            font-size: 1.5em;
-            cursor: pointer;
-            font-weight: bold;
-            display: block;
-            margin: 30px auto;
-            transition: all 0.3s;
-        }
-
-        .check-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .check-button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .feedback {
-            text-align: center;
-            font-size: 2em;
-            font-weight: bold;
-            margin: 20px 0;
-            min-height: 50px;
-        }
-
-        .feedback.success {
-            color: #2ecc71;
-        }
-
-        .feedback.error {
-            color: #e74c3c;
-        }
-
-        .next-button {
-            background: #f39c12;
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            border-radius: 25px;
-            font-size: 1.3em;
-            cursor: pointer;
-            font-weight: bold;
-            display: block;
-            margin: 20px auto;
-            transition: all 0.3s;
-        }
-
-        .next-button:hover {
-            background: #e67e22;
-            transform: scale(1.05);
-        }
-
-        .round-indicator {
-            text-align: center;
-            font-size: 1.2em;
-            color: #7f8c8d;
-            margin-bottom: 20px;
-        }
-
-        .final-screen {
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        .final-screen h2 {
-            color: #667eea;
-            font-size: 3em;
-            margin-bottom: 30px;
-        }
-
-        .trophy {
-            font-size: 5em;
-            margin-bottom: 30px;
-        }
-
-        @media (max-width: 768px) {
-            .game-container {
-                flex-direction: row !important; /* Keep side by side */
-                gap: 8px !important; /* Smaller gap */
-            }
-
-            .column {
-                flex: 1 !important;
-            }
-
-            .column-title {
-                font-size: 0.9rem !important;
-                margin-bottom: 8px !important;
-            }
-
-            /* Smaller numeral cards */
-            .numeral-card {
-                padding: 10px 5px !important;
-                margin: 5px 0 !important;
-                font-size: 1.8rem !important;
-                border-radius: 10px !important;
-            }
-
-            /* Smaller name cards */
-            .name-card {
-                padding: 8px 5px !important;
-                margin: 5px 0 !important;
-                font-size: 0.75rem !important;
-                min-height: 50px !important;
-                border-radius: 10px !important;
-            }
-
-            h1 {
-                font-size: 1.8em;
-            }
-
-            .instruction {
-                font-size: 1.2em;
-            }
-
-            .score-display {
-                top: 10px;
-                right: 10px;
-                font-size: 1.1em;
-                padding: 10px 15px;
-            }
-        }
-            /* === RESPONSIVE MOBILE FIXES === */
-        * {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
+            padding: 8px 14px 24px;
             overflow-x: hidden;
         }
 
-        /* Responsive containers */
-        .game-container, .container, .main-container {
-            max-width: 100% !important;
-            width: 95vw !important;
-            padding: clamp(15px, 3vw, 30px) !important;
-        }
+        /* ---------- Decoration row ---------- */
+        .deco { max-width: 900px; margin: 0 auto 4px; display: flex; justify-content: space-around; font-size: 1.7rem; }
+        .deco span { animation: bob 3s ease-in-out infinite; }
+        .deco span:nth-child(2n) { animation-delay: -1.5s; }
+        @keyframes bob { 50% { transform: translateY(-4px); } }
 
-        /* Responsive typography */
-        h1, .title {
-            font-size: clamp(1.8rem, 6vw, 2.5rem) !important;
+        /* ---------- Top bar ---------- */
+        .topbar { max-width: 900px; margin: 0 auto 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .topbar .spacer { flex: 1; }
+        .nav-btn, .big-btn, .speaker-button, .lvl-btn {
+            font-family: var(--font); font-weight: 600; color: var(--chalk);
+            background: linear-gradient(180deg, #A06A35 0%, var(--wood) 100%);
+            border: 3px solid var(--wood-light); cursor: pointer; text-decoration: none;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.25);
+            text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: transform .15s;
         }
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; padding: 7px 18px 7px 14px; border-radius: 14px; }
+        .nav-btn:hover, .big-btn:hover, .lvl-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active, .big-btn:active, .lvl-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood-dark); }
 
-        h2, .subtitle {
-            font-size: clamp(1.4rem, 5vw, 2rem) !important;
+        /* level picker (wooden tabs) */
+        .levels { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lvl-btn { font-size: 1rem; padding: 5px 12px; border-radius: 12px; }
+        .lvl-btn small { display: block; font-size: .72rem; font-weight: 500; color: #FFE9C9; text-shadow: none; }
+        .lvl-btn.on { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .lvl-btn.on small { color: #7A4A00; }
+        .lvl-btn.done::after { content: ' ⭐'; }
+
+        /* ---------- Wooden frame + chalkboard ---------- */
+        .frame {
+            max-width: 900px; margin: 0 auto; padding: 16px; border-radius: 22px;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(180deg, #DDA463 0%, var(--frame) 50%, #B97A3C 100%);
+            box-shadow: 0 10px 0 #8E5A27, 0 18px 34px rgba(30,42,74,.3), inset 0 2px 0 rgba(255,255,255,.35);
+            position: relative;
         }
-
-        .instruction, .instructions, .question, .prompt {
-            font-size: clamp(1rem, 4vw, 1.4rem) !important;
-            padding: clamp(10px, 2vw, 20px) !important;
+        .container {
+            border-radius: 12px; padding: 18px 22px 20px; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.10), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.06), transparent 50%),
+                linear-gradient(160deg, #3A8E7C 0%, var(--board) 45%, var(--board-dark) 100%);
+            box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), inset 0 6px 18px rgba(0,0,0,.35);
+            color: var(--chalk);
         }
-
-        /* Responsive buttons */
-        button, .btn, .button, .back-button, .next-button, .home-button, .speaker-btn {
-            font-size: clamp(1rem, 4vw, 1.3rem) !important;
-            padding: clamp(10px, 2.5vw, 15px) clamp(20px, 4vw, 30px) !important;
-            min-height: 44px !important;
-            min-width: 44px !important;
-            touch-action: manipulation;
+        .tray {
+            max-width: 900px; height: 18px; margin: 0 auto; border-radius: 0 0 12px 12px;
+            background: linear-gradient(180deg, #B97A3C, #8E5A27);
+            box-shadow: 0 6px 12px rgba(0,0,0,.25); position: relative; top: -2px;
         }
+        .tray::before { content: ''; position: absolute; left: 14%; top: 4px; width: 46px; height: 8px; border-radius: 4px; background: #FFFDF2; box-shadow: 70px 0 0 #FFD9E8, 130px 0 0 #D9F2FF; }
 
-        /* Responsive game elements */
-        .number-display, .number-box, .digit-display {
-            width: clamp(100px, 20vw, 200px) !important;
-            height: clamp(100px, 20vw, 200px) !important;
-            font-size: clamp(2.5rem, 8vw, 4rem) !important;
+        /* ---------- Name plaque ---------- */
+        .head { display: flex; justify-content: center; }
+        .plaque {
+            display: inline-block; padding: 6px 26px 8px; border-radius: 16px;
+            background: linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3);
         }
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-align: center; }
+        h1 .ch { display: inline-block; -webkit-text-stroke: 1px rgba(0,0,0,.25); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+        .subtitle { color: #E6FFF6; font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 8px; text-align: center; opacity: .9; }
 
-        .choices, .options, .answer-options {
-            gap: clamp(10px, 2vw, 20px) !important;
-            flex-wrap: wrap !important;
-            justify-content: center !important;
+        /* ---------- Score plaques ---------- */
+        .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+        .pill {
+            border-radius: 14px; padding: 5px 6px; text-align: center;
+            background: linear-gradient(180deg, #A06A35, var(--wood)); border: 3px solid var(--wood-light);
+            box-shadow: 0 4px 0 var(--wood-dark);
         }
+        .pill .label { font-size: .95rem; color: #FFE9C9; font-weight: 500; }
+        .pill .value { font-size: clamp(1.4rem, 4.2vw, 1.9rem); font-weight: 700; color: #FFD23F; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 
-        .choice-button, .option-button, .answer-button {
-            font-size: clamp(1.2rem, 4vw, 1.6rem) !important;
-            padding: clamp(15px, 3vw, 25px) clamp(30px, 5vw, 50px) !important;
-            min-height: 60px !important;
+        /* ---------- Level box with tracker ---------- */
+        .level-box {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            border: 2px dashed rgba(255,255,255,.45); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px;
+            background: rgba(255,255,255,.06);
         }
+        .level-name { font-weight: 600; font-size: 1.1rem; color: var(--chalk); white-space: nowrap; }
+        .tracker { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; flex: 1; }
+        .chip { min-width: 40px; padding: 2px 6px; border-radius: 10px; text-align: center; border: 2px solid rgba(255,255,255,.4); background: rgba(0,0,0,.15); font-weight: 600; line-height: 1.1; }
+        .chip .d { display: block; font-size: .7rem; letter-spacing: 1px; color: rgba(255,255,255,.45); }
+        .chip.half .d { color: #FFE45C; }
+        .chip.done { border-color: #FFE45C; background: rgba(255,228,92,.18); }
+        .chip.done .d { color: #FFE45C; }
 
-        /* Score and feedback */
-        .score-display, .feedback, .message {
-            font-size: clamp(1rem, 3vw, 1.5rem) !important;
-            padding: clamp(10px, 2vw, 15px) clamp(15px, 3vw, 25px) !important;
+        /* ---------- Listen area ---------- */
+        .listen { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 6px 0 2px; }
+        .question { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 600; color: var(--chalk); text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .speaker-button { width: 46px; height: 46px; border-radius: 14px; font-size: 1.3rem; flex: none; }
+        .speaker-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-dark); }
+
+        /* the big wooden play button */
+        .play-btn {
+            width: clamp(120px, min(26vw, 22vh), 170px); height: clamp(120px, min(26vw, 22vh), 170px);
+            border-radius: 50%; cursor: pointer; position: relative; flex: none;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+                radial-gradient(circle at 35% 30%, #B57A42 0%, var(--wood) 60%, #6E431D 100%);
+            border: 5px solid var(--wood-light);
+            box-shadow: 0 8px 0 var(--wood-dark), 0 12px 20px rgba(0,0,0,.3), inset 0 3px 0 rgba(255,255,255,.25);
+            display: grid; place-items: center; transition: transform .15s;
         }
-
-        /* Ten frames and grids */
-        .ten-frame, .frame, .grid {
-            width: 90vw !important;
-            max-width: 500px !important;
+        .play-btn:hover { transform: translateY(-3px) scale(1.03); }
+        .play-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--wood-dark); }
+        .play-btn .tri {
+            width: 0; height: 0; margin-left: 10px;
+            border-left: 46px solid #FFE45C; border-top: 28px solid transparent; border-bottom: 28px solid transparent;
+            filter: drop-shadow(0 3px 0 rgba(0,0,0,.35));
         }
+        .play-btn .ear { position: absolute; top: -10px; right: -14px; font-size: 2.2rem; animation: wiggle 2s ease-in-out infinite; }
+        @keyframes wiggle { 50% { transform: rotate(14deg); } }
+        .play-btn.speaking { animation: ring 1s ease-in-out infinite; }
+        .play-btn.waiting { animation: glow 1.4s ease-in-out infinite; }
+        @keyframes ring { 50% { box-shadow: 0 0 0 12px rgba(255,228,92,.35), 0 8px 0 var(--wood-dark); } }
+        @keyframes glow { 50% { box-shadow: 0 0 0 10px rgba(155,245,176,.35), 0 8px 0 var(--wood-dark); transform: scale(1.04); } }
 
-        .cell, .frame-cell, .grid-cell {
-            width: clamp(40px, 8vw, 70px) !important;
-            height: clamp(40px, 8vw, 70px) !important;
-            font-size: clamp(1.5rem, 5vw, 2.5rem) !important;
+        .number-display {
+            --nc: var(--chalk);
+            width: clamp(110px, min(24vw, 20vh), 160px); height: clamp(110px, min(24vw, 20vh), 160px);
+            border-radius: 22px; display: grid; place-items: center;
+            font-size: clamp(3.8rem, min(13vw, 11vh), 6rem); font-weight: 700; line-height: 1;
+            color: var(--nc); background: rgba(255,255,255,.08);
+            border: 4px dashed rgba(255,255,255,.55);
+            -webkit-text-stroke: 3px rgba(0,0,0,.35); paint-order: stroke fill;
+            text-shadow: 0 5px 0 rgba(0,0,0,.35);
         }
+        .number-display.q { color: rgba(255,253,242,.55); -webkit-text-stroke: 0; }
+        .number-display.pop { animation: pop .6s ease-out; }
+        @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); } 60% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1); } }
+        [data-n="1"] { --nc: var(--n1); } [data-n="2"] { --nc: var(--n2); } [data-n="3"] { --nc: var(--n3); } [data-n="4"] { --nc: var(--n4); } [data-n="5"] { --nc: var(--n5); }
+        [data-n="6"] { --nc: var(--n6); } [data-n="7"] { --nc: var(--n7); } [data-n="8"] { --nc: var(--n8); } [data-n="9"] { --nc: var(--n9); } [data-n="10"] { --nc: var(--n10); }
 
-        /* Draggable items */
-        .draggable-item, .drop-box, .drop-zone, .draggable {
-            width: clamp(50px, 12vw, 80px) !important;
-            height: clamp(50px, 12vw, 80px) !important;
-            font-size: clamp(1.5rem, 6vw, 2.5rem) !important;
-            touch-action: none;
+        .hint { text-align: center; color: #E6FFF6; font-size: 1.05rem; min-height: 1.4em; margin-top: 6px; }
+        .hint b { color: #FFE45C; }
+        .feedback { text-align: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; min-height: 1.5em; margin: 4px 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+        .feedback.correct { color: #9BF5B0; }
+        .feedback.wrong { color: #FFB3B3; }
+        .feedback.info { color: #FFE45C; font-size: clamp(1.2rem, 4vw, 1.6rem); }
+
+        /* ---------- Wooden number tiles ---------- */
+        .options { display: grid; gap: 14px; margin: 8px auto 4px; justify-content: center; }
+        .options.n3 { grid-template-columns: repeat(3, minmax(90px, 130px)); }
+        .options.n5 { grid-template-columns: repeat(5, minmax(80px, 120px)); }
+        .options.n8 { grid-template-columns: repeat(4, minmax(80px, 120px)); }
+        .options.n10 { grid-template-columns: repeat(5, minmax(70px, 108px)); gap: 12px; }
+        .option-btn {
+            font-family: var(--font); font-size: clamp(2.2rem, 6.5vw, 3.2rem); font-weight: 700; line-height: 1;
+            aspect-ratio: 1 / 1; border-radius: 16px; cursor: pointer; position: relative;
+            color: var(--chalk); -webkit-text-stroke: 2px rgba(0,0,0,.35); paint-order: stroke fill;
+            text-shadow: 0 4px 0 rgba(0,0,0,.4);
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+                linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 7px 0 var(--wood-dark), 0 10px 16px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.2);
+            transition: transform .15s, box-shadow .15s, opacity .2s;
         }
+        .option-btn:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 11px 0 var(--wood-dark), 0 14px 20px rgba(0,0,0,.3); }
+        .option-btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 var(--wood-dark); }
+        .option-btn:disabled { cursor: default; }
+        .options.locked .option-btn:not(.correct):not(.wrong) { opacity: .5; }
+        .option-btn.correct { color: #FFE45C; border-color: #FFE45C; box-shadow: 0 0 0 5px rgba(255,228,92,.6), 0 0 22px 6px rgba(255,228,92,.55), 0 7px 0 var(--wood-dark); animation: celebrate .6s ease; }
+        .option-btn.correct::after { content: '✔'; position: absolute; top: 2px; right: 6px; font-size: 1rem; color: #9BF5B0; -webkit-text-stroke: 0; text-shadow: none; }
+        .option-btn.wrong { border-color: #FF5A5F; box-shadow: 0 0 0 5px rgba(255,90,95,.55), 0 7px 0 var(--wood-dark); animation: shake .5s ease; opacity: .55; }
+        @keyframes celebrate { 25% { transform: scale(1.15) rotate(-8deg); } 75% { transform: scale(1.15) rotate(8deg); } }
+        @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+        .option-btn:focus-visible, .nav-btn:focus-visible, .speaker-button:focus-visible, .big-btn:focus-visible, .play-btn:focus-visible, .lvl-btn:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
 
-        /* Mobile specific */
+        /* ---------- Buttons under the tiles ---------- */
+        .button-container { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .big-btn { font-size: clamp(1.1rem, 3vw, 1.35rem); border-radius: 14px; padding: 10px 26px; }
+        .next-btn, .again-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .hidden { display: none !important; }
+
+        .summary { text-align: center; color: var(--chalk); font-size: clamp(1.1rem, 3.5vw, 1.4rem); line-height: 1.7; margin: 10px 0 6px; }
+        .summary b { color: #FFE45C; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1.2; display: block; animation: pop .7s ease-out; }
+        .summary .trophy-stars { font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: 4px; }
+
+        /* confetti */
+        .confetti { position: fixed; top: -20px; width: 12px; height: 16px; border-radius: 3px; pointer-events: none; z-index: 50; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+        /* ---------- Dodo helper ---------- */
+        .helper { max-width: 900px; margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .helper svg { width: 70px; height: auto; flex: none; }
+        .bubble { position: relative; background: #fff; border-radius: 18px; padding: 10px 18px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .bubble::before { content: ''; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
+
         @media (max-width: 768px) {
-            body {
-                padding: 10px !important;
-            }
-
-            .back-button, .home-button {
-                top: 10px !important;
-                left: 10px !important;
-                padding: 8px 16px !important;
-                font-size: 1rem !important;
-            }
-
-            .score-display {
-                top: 10px !important;
-                right: 10px !important;
-            }
-
-            .game-container, .container {
-                margin-top: 80px !important;
-            }
+            .options.n3, .options.n5, .options.n8 { grid-template-columns: repeat(3, minmax(70px, 1fr)); }
+            .options.n10 { grid-template-columns: repeat(5, minmax(48px, 1fr)); gap: 8px; }
+            .options.n10 .option-btn { font-size: 1.8rem; border-width: 3px; border-radius: 12px; }
+            .frame { padding: 10px; }
+            .container { padding: 14px 12px 16px; }
+            .plaque { padding: 5px 14px 7px; }
+            .deco { font-size: 1.3rem; }
+            .button-container { flex-direction: column; align-items: center; }
+            .big-btn { width: 100%; max-width: 320px; }
+            .chip { min-width: 30px; font-size: .9rem; }
+            .level-box { justify-content: center; }
         }
-
-        /* Tablet adjustments */
-                /* === MOBILE LAYOUT V2 - OPTIMIZED === */
+        @media (max-width: 420px) { .status .label { font-size: .8rem; } .lvl-btn { font-size: .9rem; padding: 4px 9px; } }
+        @media (max-height: 940px) and (min-width: 769px) { .helper { display: none; } }
+        @media (max-height: 820px) and (min-width: 769px) {
+            body { padding-top: 4px; }
+            .deco { font-size: 1.3rem; margin-bottom: 0; }
+            .topbar { margin-bottom: 6px; }
+            .frame { padding: 12px; }
+            .container { padding: 12px 22px 14px; }
+            h1 { font-size: 1.6rem; }
+            .status { margin: 8px 0 6px; }
+            .pill { padding: 2px 6px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+            .pill .value { font-size: 1.4rem; }
+            .level-box { padding: 5px 14px; margin-bottom: 6px; }
+            .play-btn, .number-display { width: 112px; height: 112px; }
+            .number-display { font-size: 4rem; }
+            .options.n3 { grid-template-columns: repeat(3, minmax(90px, 104px)); }
+            .options.n5 { grid-template-columns: repeat(5, minmax(80px, 100px)); }
+            .options.n8 { grid-template-columns: repeat(4, minmax(80px, 96px)); }
+            .options.n10 { grid-template-columns: repeat(5, minmax(70px, 88px)); gap: 10px; }
+            .big-btn { padding: 6px 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    
+        
+        
+        /* ---------- Matching board ---------- */
+        .match-area { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 12vw, 160px); max-width: 640px; margin: 8px auto 0; }
+        .col-title { text-align: center; color: #FFE45C; font-weight: 600; font-size: 1.1rem; margin-bottom: 6px; }
+        .col { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 2; }
+        #links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+        #links line { stroke-width: 7; stroke-linecap: round; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); }
+        #links line.wrong { stroke: #FF5A5F !important; stroke-dasharray: 4 12; }
+        .card { position: relative; height: clamp(56px, 9vh, 72px); border-radius: 14px; cursor: pointer; font-family: var(--font); font-weight: 700;
+                display: grid; place-items: center; transition: transform .15s, box-shadow .15s, opacity .4s; padding: 0 8px; }
+        .card.num { font-size: clamp(2rem, 6vw, 2.6rem); color: var(--chalk); text-shadow: 0 2px 0 rgba(0,0,0,.35);
+                    background: repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px), linear-gradient(180deg, #9A6233, #7A4A22);
+                    border: 4px solid var(--wood-light); box-shadow: 0 6px 0 var(--wood-dark), 0 9px 14px rgba(0,0,0,.3); }
+        .card.name { font-size: clamp(1.3rem, 4.5vw, 1.8rem); color: #3A2A14; background: linear-gradient(180deg, #FFFDF2, #F3E7C6);
+                     border: 4px solid #E7D3A2; box-shadow: 0 6px 0 #B89A5E, 0 9px 14px rgba(0,0,0,.25); }
+        .card.name::before { content: ''; position: absolute; left: 10px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #2E7D5B; box-shadow: inset 0 2px 2px rgba(0,0,0,.35); }
+        .card:hover { transform: translateY(-3px); }
+        .card.selected { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 0 5px #FFE45C, 0 6px 0 rgba(0,0,0,.3), 0 0 22px 6px rgba(255,228,92,.5); }
+        .card.paired { border-color: var(--pc); box-shadow: 0 0 0 4px var(--pc), 0 6px 0 rgba(0,0,0,.3); }
+        .card .tag { position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%; background: var(--pc); border: 3px solid #fff; display: none; }
+        .card.paired .tag { display: block; }
+        .card.good { border-color: #4CC36A; box-shadow: 0 0 0 5px #9BF5B0, 0 0 22px 6px rgba(155,245,176,.55); animation: celebrate .6s ease; }
+        .card.bad { border-color: #FF5A5F; box-shadow: 0 0 0 5px rgba(255,90,95,.7); animation: shake .5s ease; }
+        .card.gone { opacity: .25; pointer-events: none; }
+        .card.locked { pointer-events: none; }
+        .fix { display: block; font-size: .95rem; color: #1E7A3C; font-weight: 600; line-height: 1; margin-top: -4px; }
+        .card.name.showfix { grid-template-rows: auto auto; align-content: center; }
+        .check-btn { color: #1E5631; text-shadow: none; background: linear-gradient(180deg, #9BF5B0, #4CC36A); border-color: #E3FFE9; box-shadow: 0 5px 0 #2E8B47, 0 8px 14px rgba(0,0,0,.25); }
+        .big-btn:disabled { opacity: .5; cursor: default; transform: none; }
+        .medal { display: inline-block; margin: 8px 0; padding: 10px 26px; border-radius: 16px; font-weight: 700; font-size: clamp(1.4rem, 4vw, 1.9rem); box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+        .medal.gold { background: linear-gradient(180deg, #FFE45C, #F2A900); color: #5E3A17; }
+        .medal.silver { background: linear-gradient(180deg, #F1F4F7, #B8C2CC); color: #2D3436; }
+        .medal.bronze { background: linear-gradient(180deg, #F7A072, #D2602E); color: #fff; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); display: block; line-height: 1.2; }
         @media (max-width: 768px) {
-            body {
-                padding: 5px !important;
-            }
-
-            /* Small score at top-right */
-            .score-display {
-                position: fixed;
-                top: 5px !important;
-                right: 5px !important;
-                padding: 5px 10px !important;
-                font-size: 0.85rem !important;
-                border-radius: 12px !important;
-                z-index: 1000;
-            }
-
-            /* Home button at bottom center - small and fixed */
-            .back-button, .home-button {
-                position: fixed !important;
-                bottom: 10px !important;
-                left: 50% !important;
-                transform: translateX(-50%) !important;
-                top: auto !important;
-                padding: 8px 20px !important;
-                font-size: 0.9rem !important;
-                border-radius: 20px !important;
-                z-index: 1000;
-                box-shadow: 0 -2px 10px rgba(0,0,0,0.2) !important;
-            }
-
-            /* Compact title */
-            h1, .title {
-                font-size: 1.4rem !important;
-                margin-top: 35px !important;
-                margin-bottom: 15px !important;
-                padding: 0 5px !important;
-                line-height: 1.2 !important;
-            }
-
-            /* Game container with breathing space */
-            .game-container, .container {
-                margin-top: 35px !important;
-                margin-bottom: 60px !important;
-                padding: 10px !important;
-            }
-
-            /* Keep columns side by side on mobile */
-            .game-container {
-                flex-direction: row !important;
-                gap: 8px !important;
-            }
-
-            .column {
-                flex: 1 !important;
-            }
-
-            .column-title {
-                font-size: 0.85rem !important;
-                margin-bottom: 6px !important;
-            }
-
-            /* Compact numeral cards */
-            .numeral-card {
-                padding: 8px 4px !important;
-                margin: 4px 0 !important;
-                font-size: 1.5rem !important;
-                border-radius: 8px !important;
-            }
-
-            /* Compact name cards */
-            .name-card {
-                padding: 8px 4px !important;
-                margin: 4px 0 !important;
-                font-size: 0.7rem !important;
-                min-height: 45px !important;
-                border-radius: 8px !important;
-                line-height: 1.1 !important;
-            }
-
-            /* Compact spacing for all elements */
-            .instruction, .instructions, .question {
-                font-size: 1rem !important;
-                margin: 10px 0 !important;
-                padding: 8px !important;
-            }
-
-            /* Breathing space for choices/options */
-            .choices, .options, .answer-options {
-                gap: 12px !important;
-                padding: 10px 0 !important;
-                margin-bottom: 15px !important;
-            }
-
-            /* Properly sized buttons */
-            .choice-button, .option-button, .answer-button {
-                padding: 12px 20px !important;
-                font-size: 1.1rem !important;
-                margin: 5px !important;
-            }
-
-            /* Number displays with breathing room */
-            .number-display, .number-box {
-                width: clamp(120px, 25vw, 180px) !important;
-                height: clamp(120px, 25vw, 180px) !important;
-                font-size: clamp(2.5rem, 10vw, 3.5rem) !important;
-                margin: 15px auto !important;
-            }
-
-            /* Ten frames and grids */
-            .ten-frame, .frame, .grid {
-                width: 92vw !important;
-                max-width: 450px !important;
-                margin: 15px auto !important;
-            }
-
-            .cell, .frame-cell {
-                width: clamp(35px, 7.5vw, 60px) !important;
-                height: clamp(35px, 7.5vw, 60px) !important;
-                gap: clamp(4px, 1vw, 8px) !important;
-            }
-
-            /* Draggable items */
-            .draggable-item, .drop-box {
-                width: clamp(45px, 11vw, 70px) !important;
-                height: clamp(45px, 11vw, 70px) !important;
-                margin: 4px !important;
-            }
-
-            /* Canvas elements */
-            canvas {
-                max-width: 90vw !important;
-                margin: 10px auto !important;
-            }
-
-            /* Feedback messages */
-            .feedback, .message {
-                font-size: 1.1rem !important;
-                padding: 10px !important;
-                margin: 10px 0 !important;
-            }
+            .match-area { gap: 56px; }
+            .col { gap: 10px; }
+            .card { height: 58px; }
+            .card.name { font-size: 1.3rem; padding-left: 22px; }
+            .button-container { flex-direction: row; }
+            .button-container .big-btn { width: auto; flex: 1 1 0; padding: 10px 8px; }
         }
-
-        @media (min-width: 768px) and (max-width: 1024px) {
-            .game-container, .container {
-                width: 85vw !important;
-                max-width: 700px !important;
-            }
-        }
-
-        /* === LANDSCAPE MODE OPTIMIZATIONS === */
-        @media (max-height: 500px) and (orientation: landscape) {
-            body {
-                padding: 3px !important;
-            }
-
-            .container {
-                padding: 10px !important;
-                border-radius: 10px !important;
-            }
-
-            h1 {
-                font-size: 1.1rem !important;
-                margin: 3px 0 !important;
-            }
-
-            .instruction {
-                font-size: 0.8rem !important;
-                margin-bottom: 5px !important;
-            }
-
-            .score-display {
-                font-size: 0.75rem !important;
-                padding: 4px 10px !important;
-                margin: 3px auto !important;
-                max-width: 150px !important;
-            }
-
-            .game-container {
-                gap: 10px !important;
-                margin-bottom: 5px !important;
-            }
-
-            .column-title {
-                font-size: 0.85rem !important;
-                margin-bottom: 5px !important;
-            }
-
-            /* Much smaller cards for landscape */
-            .numeral-card {
-                padding: 6px 10px !important;
-                margin: 3px 0 !important;
-                font-size: 1.3rem !important;
-                border-radius: 8px !important;
-                min-height: auto !important;
-            }
-
-            .name-card {
-                padding: 6px 10px !important;
-                margin: 3px 0 !important;
-                font-size: 0.85rem !important;
-                min-height: 35px !important;
-                border-radius: 8px !important;
-            }
-
-            .check-button {
-                padding: 8px 20px !important;
-                font-size: 1rem !important;
-                margin: 10px auto !important;
-            }
-
-            .feedback {
-                font-size: 1rem !important;
-                padding: 5px !important;
-                margin: 5px 0 !important;
-                min-height: 30px !important;
-            }
-
-            .next-btn, .restart-btn {
-                padding: 6px 15px !important;
-                font-size: 0.85rem !important;
-                margin: 5px !important;
-            }
-
-            .back-button {
-                top: 3px !important;
-                left: 3px !important;
-                padding: 5px 10px !important;
-                font-size: 0.75rem !important;
-            }
-        }
-
-</style>
+    </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -705,274 +324,287 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+    <div class="deco" aria-hidden="true"><span>🔢</span><span>🌸</span><span>🔤</span><span>⭐</span><span>🟡</span><span>❤️</span><span>🎯</span><span>💙</span><span>🔢</span></div>
 
+    <div class="topbar">
+        <a class="nav-btn" href="../grade-1-math-index.html" aria-label="Back to Maths"><span>◀</span><span>Maths</span></a>
+    </div>
 
-    
-    
-    
-<div class="container">
-<!-- ✅ Back Button -->
-<button class="back-button" onclick="window.location.href='../grade-1-math-index.html'">🏠 Home</button>
-<h1>🎯 Match Numerals to Number Names</h1>
-<p class="instruction">Click a numeral, then click its matching number name!</p>
-<div class="round-indicator" id="roundIndicator">Round 1 of 3</div>
-<div class="game-wrapper">
-<div class="game-container" id="gameContainer">
-<div class="column">
-<div class="column-title">Numerals</div>
-<div id="numeralsColumn"></div>
-</div>
-<div class="column">
-<div class="column-title">Number Names</div>
-<div id="namesColumn"></div>
-</div>
-</div>
-</div>
-<div class="score-display">
-            Score: <span id="score">0</span>/15
+    <div class="frame">
+    <div class="container">
+        <div class="head"><div class="plaque"><h1 id="title">Match the Numbers</h1></div></div>
+        <div class="subtitle">Tap a numeral, then tap its number name to join them!</div>
+
+        <div class="status">
+            <div class="pill"><div class="label">🎯 Round</div><div class="value"><span id="round">1</span> / 3</div></div>
+            <div class="pill"><div class="label">⭐ Score</div><div class="value"><span id="score">0</span> / 15</div></div>
+            <div class="pill"><div class="label">🔗 Joined</div><div class="value"><span id="joined">0</span> / 5</div></div>
         </div>
-<button class="check-button" disabled="" id="checkButton" onclick="checkAnswers()">Check Answers</button>
-<div class="feedback" id="feedback"></div>
-<button class="next-button" id="nextButton" onclick="nextRound()" style="display: none;">Next Round →</button>
-</div>
-<script>
-        let currentRound = 1;
-        let totalScore = 0;
-        let roundScore = 0;
-        const totalRounds = 3;
-        const questionsPerRound = 5;
 
-        const numberData = {
-            0: 'zero',
-            1: 'one',
-            2: 'two',
-            3: 'three',
-            4: 'four',
-            5: 'five',
-            6: 'six',
-            7: 'seven',
-            8: 'eight',
-            9: 'nine',
-            10: 'ten'
-        };
-
-        let currentQuestions = [];
-        let userAnswers = {};
-        let selectedNumeral = null;
-        let selectedName = null;
-        let matches = {};
-
-        function speak(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.rate = 0.9;
-                utterance.pitch = 1.1;
-                utterance.volume = 1;
-                window.speechSynthesis.speak(utterance);
-            }
-        }
-
-        function generateRound() {
-            currentQuestions = [];
-            
-            // ALWAYS include zero in each round
-            currentQuestions.push('0');
-            
-            // Add 4 more random numbers (avoiding zero since it's already added)
-            const allNumbers = Object.keys(numberData).filter(n => n !== '0');
-            
-            while (currentQuestions.length < questionsPerRound) {
-                const randomNum = allNumbers[Math.floor(Math.random() * allNumbers.length)];
-                if (!currentQuestions.includes(randomNum)) {
-                    currentQuestions.push(randomNum);
-                }
-            }
-
-            const shuffledNames = [...currentQuestions].sort(() => Math.random() - 0.5);
-            
-            userAnswers = {};
-            matches = {};
-            selectedNumeral = null;
-            selectedName = null;
-            displayRound(currentQuestions, shuffledNames);
-        }
-
-        function displayRound(numerals, names) {
-            const numeralsColumn = document.getElementById('numeralsColumn');
-            const namesColumn = document.getElementById('namesColumn');
-            
-            numeralsColumn.innerHTML = '';
-            namesColumn.innerHTML = '';
-
-            numerals.forEach(num => {
-                const card = document.createElement('div');
-                card.className = 'numeral-card';
-                card.textContent = num;
-                card.dataset.number = num;
-                card.onclick = () => selectNumeral(num, card);
-                numeralsColumn.appendChild(card);
-            });
-
-            names.forEach(num => {
-                const name = numberData[num];
-                const card = document.createElement('div');
-                card.className = 'name-card';
-                card.dataset.number = num;
-                card.innerHTML = `<span>${name}</span>`;
-                card.onclick = () => selectName(num, card);
-                namesColumn.appendChild(card);
-            });
-
-            document.getElementById('checkButton').disabled = true;
-            document.getElementById('feedback').textContent = '';
-            document.getElementById('nextButton').style.display = 'none';
-        }
-
-        function selectNumeral(number, card) {
-            if (card.classList.contains('matched')) return;
-
-            // Deselect previous numeral
-            document.querySelectorAll('.numeral-card').forEach(c => c.classList.remove('selected'));
-            
-            selectedNumeral = number;
-            card.classList.add('selected');
-            speak(number);
-
-            // If a name is already selected, make the match
-            if (selectedName !== null) {
-                makeMatch();
-            }
-        }
-
-        function selectName(number, card) {
-            if (card.classList.contains('matched')) return;
-
-            // Deselect previous name
-            document.querySelectorAll('.name-card').forEach(c => c.classList.remove('selected'));
-            
-            selectedName = number;
-            card.classList.add('selected');
-            speak(numberData[number]);
-
-            // If a numeral is already selected, make the match
-            if (selectedNumeral !== null) {
-                makeMatch();
-            }
-        }
-
-        function makeMatch() {
-            // Store the match
-            matches[selectedNumeral] = selectedName;
-            userAnswers[selectedName] = selectedNumeral;
-
-            // Mark as matched
-            const numeralCard = document.querySelector(`.numeral-card[data-number="${selectedNumeral}"]`);
-            const nameCard = document.querySelector(`.name-card[data-number="${selectedName}"]`);
-            
-            numeralCard.classList.remove('selected');
-            nameCard.classList.remove('selected');
-            numeralCard.classList.add('matched');
-            nameCard.classList.add('matched');
-
-            // Reset selections
-            selectedNumeral = null;
-            selectedName = null;
-
-            // Enable check button if all matched
-            if (Object.keys(matches).length === questionsPerRound) {
-                document.getElementById('checkButton').disabled = false;
-            }
-        }
-
-        function checkAnswers() {
-            let correct = 0;
-            const allCards = document.querySelectorAll('.numeral-card, .name-card');
-
-            Object.entries(matches).forEach(([numeral, name]) => {
-                const numeralCard = document.querySelector(`.numeral-card[data-number="${numeral}"]`);
-                const nameCard = document.querySelector(`.name-card[data-number="${name}"]`);
-
-                if (numeral === name) {
-                    // Correct match - make them disappear
-                    numeralCard.style.background = 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)';
-                    nameCard.style.background = 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100())';
-                    
-                    // First bounce
-                    numeralCard.classList.add('bounce');
-                    nameCard.classList.add('bounce');
-                    
-                    // Make them disappear after showing correct feedback
-                    setTimeout(() => {
-                        // Clear inline styles to allow animation
-                        numeralCard.style.animation = '';
-                        nameCard.style.animation = '';
-                        numeralCard.classList.add('disappear');
-                        nameCard.classList.add('disappear');
-                    }, 1000);
-                    
-                    correct++;
-                } else {
-                    // Incorrect match
-                    numeralCard.style.background = 'linear-gradient(135deg, #e74c3c 0%, #c0392b 100%)';
-                    nameCard.style.background = 'linear-gradient(135deg, #e74c3c 0%, #c0392b 100())';
-                    numeralCard.classList.add('shake');
-                    nameCard.classList.add('shake');
-                }
-            });
-
-            roundScore = correct;
-            totalScore += correct;
-
-            document.getElementById('score').textContent = totalScore;
-            document.getElementById('checkButton').disabled = true;
-
-            const feedback = document.getElementById('feedback');
-            if (correct === questionsPerRound) {
-                feedback.textContent = '🎉 Perfect! All correct!';
-                feedback.className = 'feedback success';
-                speak('Perfect! All correct!');
-            } else {
-                feedback.textContent = `You got ${correct} out of ${questionsPerRound} correct!`;
-                feedback.className = 'feedback error';
-                speak(`You got ${correct} out of ${questionsPerRound} correct`);
-            }
-
-            if (currentRound < totalRounds) {
-                document.getElementById('nextButton').style.display = 'block';
-            } else {
-                setTimeout(showFinalScore, 1500);
-            }
-        }
-
-        function nextRound() {
-            currentRound++;
-            document.getElementById('roundIndicator').textContent = `Round ${currentRound} of ${totalRounds}`;
-            
-            generateRound();
-        }
-
-        function showFinalScore() {
-            const wrapper = document.querySelector('.game-wrapper');
-            const percentage = Math.round((totalScore / (totalRounds * questionsPerRound)) * 100);
-            
-            wrapper.innerHTML = `
-                <div class="final-screen">
-                    <div class="trophy">🏆</div>
-                    <h2>Game Complete!</h2>
-                    <button class="next-button" onclick="location.reload()">🔄 Play Again</button>
+        <div class="game-area">
+            <div id="play">
+                <div class="question"><span id="question">Find the matching pairs</span><button class="speaker-button" id="speaker" aria-label="Hear the instructions">🔊</button></div>
+                <div class="match-area" id="match-area">
+                    <svg id="links" aria-hidden="true"></svg>
+                    <div><div class="col-title">Numerals</div><div class="col" id="nums"></div></div>
+                    <div><div class="col-title">Number Names</div><div class="col" id="names"></div></div>
                 </div>
-            `;
+            </div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="summary hidden" id="summary"></div>
+            <div class="button-container">
+                <button class="big-btn check-btn" id="check-btn" disabled>✔ Check Answers</button>
+                <button class="big-btn next-btn hidden" id="next-btn">➡️ Next Round</button>
+                <button class="big-btn again-btn hidden" id="again-btn">🔄 Play Again</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
 
-            document.getElementById('checkButton').style.display = 'none';
-            document.getElementById('feedback').style.display = 'none';
-            document.getElementById('roundIndicator').style.display = 'none';
+    <div class="helper" aria-hidden="true">
+        <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68 140 L64 160 M64 160 L54 164 M64 160 L72 165" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 140 L100 160 M100 160 L90 165 M100 160 L110 164" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M122 100 Q150 85 146 108 Q156 104 150 124 Q134 120 122 112 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/>
+            <ellipse cx="84" cy="108" rx="46" ry="40" fill="#8FA4C2"/>
+            <ellipse cx="78" cy="118" rx="28" ry="24" fill="#B7C6DB"/>
+            <path d="M60 86 Q52 60 62 40 Q74 26 92 32 Q102 40 96 58 Q90 72 96 86 Z" fill="#8FA4C2"/>
+            <path d="M66 42 Q34 40 22 56 Q18 66 30 66 Q32 58 42 58 Q56 58 68 56 Z" fill="#F5C64A"/>
+            <circle cx="78" cy="44" r="9" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#1E2A4A"/><circle cx="82" cy="43" r="1.8" fill="#fff"/>
+            <circle cx="86" cy="58" r="5" fill="#F7A1B0" opacity=".7"/>
+            <path d="M62 98 Q34 70 30 52 Q48 62 58 74 Q60 64 66 60 Q70 80 72 98 Z" fill="#6F86A8"/>
+        </svg>
+        <div class="bubble">Tap <b>3</b>, then tap <b>three</b> to join them. Changed your mind? Tap a joined card to undo it! 🔗</div>
+    </div>
 
-            speak(`Congratulations! You completed all rounds. Your final score is ${totalScore} out of ${totalRounds * questionsPerRound}. ${percentage >= 80 ? 'Excellent work!' : 'Great effort!'}`);
+    <script>
+        // Colourful title letters
+        (function () {
+            const t = document.getElementById('title'), cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            let k = 0;
+            t.innerHTML = t.textContent.split('').map(c => c === ' ' ? ' ' : `<span class="ch" style="color:${cols[k++ % cols.length]}">${c}</span>`).join('');
+        })();
+
+        // ================= Settings =================
+        const ROUNDS = 3, PER_ROUND = 5;
+        const NUMBER_WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+        const PAIR_COLOURS = ['#FF5A5F', '#3FA9F5', '#FFD23F', '#B07CFF', '#FF9F1C'];
+
+        let round = 1, score = 0, nums = [], pairs = {}, selNum = null, selName = null, checked = false;
+        let busy = false, waitTimer = null, speechToken = 0;
+        const $ = id => document.getElementById(id);
+        const feedback = $('feedback'), speakerBtn = $('speaker');
+
+        // ================= Sounds =================
+        let audioContext = null;
+        function initAudio() {
+            try { if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                  if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {}
+        }
+        function tone(notes, type, vol, len) {
+            initAudio(); if (!audioContext) return;
+            const now = audioContext.currentTime, o = audioContext.createOscillator(), g = audioContext.createGain();
+            o.connect(g); g.connect(audioContext.destination); o.type = type;
+            notes.forEach(([f, t]) => o.frequency.setValueAtTime(f, now + t));
+            g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.01, now + len);
+            o.start(now); o.stop(now + len);
+        }
+        const playSuccessSound = () => { tone([[523.25, 0], [659.25, .1], [783.99, .2]], 'sine', .3, .4);
+                                         tone([[659.25, 0], [783.99, .1], [1046.5, .2]], 'triangle', .15, .4); };
+        const playOopsSound    = () => tone([[392.00, 0], [349.23, .15]], 'sine', .2, .3);
+        const playLevelSound   = () => { [0, .15, .3, .45].forEach((t, i) => setTimeout(() => tone([[[523.25, 659.25, 783.99, 1046.5][i], 0]], 'triangle', .25, .35), t * 1000)); };
+
+        // ================= Speech =================
+        const canSpeak = 'speechSynthesis' in window;
+        function englishVoice() {
+            if (!canSpeak) return null;
+            const v = speechSynthesis.getVoices();
+            return v.find(x => /^en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+        }
+        if (canSpeak) speechSynthesis.onvoiceschanged = () => {};
+        function clean(text) { return text.replace(/[^\w\s!?.,'-]/g, '').replace(/\s+/g, ' ').trim(); }
+        // Speak, then call `done` once the words have really finished (+ a pause), so feedback is never cut off.
+        function speak(text, done, pause = 0, rate = 0.9, btn = null) {
+            const token = ++speechToken;
+            let finished = false;
+            const started = Date.now(), minTime = 600 + clean(text).length * 65 / rate;   // some phones report 'finished' too early
+            if (btn) btn.classList.add('speaking');
+            const finish = () => {
+                if (finished || token !== speechToken) return;
+                const left = minTime - (Date.now() - started);
+                if (left > 50) { waitTimer = setTimeout(finish, left); return; }
+                finished = true; speakerBtn.classList.remove('speaking');
+                if (done) waitTimer = setTimeout(done, pause);
+            };
+            const words = clean(text).split(' ').length;
+            const backup = 1200 + words * 520 / rate;
+            if (!canSpeak) { waitTimer = setTimeout(finish, Math.min(backup, 900)); return; }
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(clean(text));
+            const v = englishVoice(); if (v) u.voice = v;
+            u.lang = v ? v.lang : 'en-GB'; u.rate = rate; u.pitch = 1.1; u.volume = 1;
+            u.onend = finish; u.onerror = finish;
+            waitTimer = setTimeout(finish, backup);
+            // Chrome can drop speech that starts right after cancel(), so wait a moment
+            setTimeout(() => { if (token !== speechToken) return; try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { finish(); } }, 80);
+        }
+        function stopAll() { clearTimeout(waitTimer); speechToken++; if (canSpeak) speechSynthesis.cancel(); speakerBtn.classList.remove('speaking'); }
+
+        // ================= Shapes (drawn in SVG so they look the same everywhere) =================
+        function shapeSVG(type, colour) {
+            const st = `fill="${colour}" stroke="rgba(0,0,0,.35)" stroke-width="3"`;
+            const inner = {
+                circle:    `<circle cx="50" cy="50" r="42" ${st}/>`,
+                square:    `<rect x="10" y="10" width="80" height="80" rx="6" ${st}/>`,
+                triangle:  `<path d="M50 8 L94 90 L6 90 Z" stroke-linejoin="round" ${st}/>`,
+                rectangle: `<rect x="2" y="26" width="96" height="48" rx="6" ${st}/>`,
+                dot:       `<circle cx="50" cy="50" r="22" ${st}/>`
+            }[type];
+            return `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}<ellipse cx="38" cy="32" rx="12" ry="7" fill="rgba(255,255,255,.35)"/></svg>`;
         }
 
-        // Initialize first round
-        generateRound();
+        
+        
+        // ================= Game =================
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        const instructions = () => 'Tap a numeral, then tap its number name to join them.';
+        // which colour does a pair get? the first free one
+        function freeColour() { const used = Object.values(pairs).map(p => p.c); return PAIR_COLOURS.find(c => !used.includes(c)); }
+        const numCard = n => document.querySelector(`.card.num[data-n="${n}"]`);
+        const nameCard = n => document.querySelector(`.card.name[data-n="${n}"]`);
+        const pairOfName = n => Object.keys(pairs).find(k => pairs[k].name === n);
+
+        function newRound() {
+            checked = false; pairs = {}; selNum = null; selName = null; busy = false;
+            // zero is always in the round, plus 4 other numbers from 1 to 10
+            nums = shuffle([0, ...shuffle([1,2,3,4,5,6,7,8,9,10]).slice(0, PER_ROUND - 1)]);
+            let names = shuffle([...nums]);
+            while (names.some((n, i) => n === nums[i])) names = shuffle([...nums]);   // no name sits right next to its numeral
+            $('nums').innerHTML = nums.map(n => `<button class="card num" data-n="${n}" aria-label="Numeral ${n}">${n}<span class="tag"></span></button>`).join('');
+            $('names').innerHTML = names.map(n => `<button class="card name" data-n="${n}" aria-label="${NUMBER_WORDS[n]}"><span>${NUMBER_WORDS[n]}</span><span class="tag"></span></button>`).join('');
+            document.querySelectorAll('.card.num').forEach(c => c.addEventListener('click', () => { initAudio(); tapNum(+c.dataset.n); }));
+            document.querySelectorAll('.card.name').forEach(c => c.addEventListener('click', () => { initAudio(); tapName(+c.dataset.n); }));
+            feedback.textContent = ''; feedback.className = 'feedback';
+            $('check-btn').classList.remove('hidden'); $('next-btn').classList.add('hidden');
+            update(); drawLinks();
+        }
+
+        function tapNum(n) {
+            if (busy || checked) return;
+            if (pairs[n]) { unpair(n); return; }                       // undo a join
+            selNum = selNum === n ? null : n;
+            speak(String(n), null, 0, 0.85);
+            if (selNum !== null && selName !== null) join(); else update();
+        }
+        function tapName(n) {
+            if (busy || checked) return;
+            const owner = pairOfName(n);
+            if (owner !== undefined) { unpair(+owner); return; }
+            selName = selName === n ? null : n;
+            speak(NUMBER_WORDS[n], null, 0, 0.85);
+            if (selNum !== null && selName !== null) join(); else update();
+        }
+        function join() {
+            pairs[selNum] = { name: selName, c: freeColour() };
+            selNum = null; selName = null;
+            tone([[600, 0], [800, .07]], 'triangle', .15, .15);
+            update(); drawLinks();
+        }
+        function unpair(n) { delete pairs[n]; tone([[500, 0], [380, .07]], 'triangle', .12, .15); update(); drawLinks(); }
+
+        function update() {
+            document.querySelectorAll('.card').forEach(c => {
+                const n = +c.dataset.n, isNum = c.classList.contains('num');
+                const p = isNum ? pairs[n] : pairs[pairOfName(n)];
+                c.classList.toggle('paired', !!p);
+                c.style.setProperty('--pc', p ? p.c : 'transparent');
+                c.classList.toggle('selected', isNum ? selNum === n : selName === n);
+            });
+            const joined = Object.keys(pairs).length;
+            $('joined').textContent = joined; $('round').textContent = round; $('score').textContent = score;
+            $('check-btn').disabled = joined < PER_ROUND || checked;
+        }
+        // coloured lines between joined cards
+        function drawLinks() {
+            const svg = $('links'), box = $('match-area').getBoundingClientRect();
+            svg.innerHTML = Object.entries(pairs).map(([n, p]) => {
+                const a = numCard(n).getBoundingClientRect(), b = nameCard(p.name).getBoundingClientRect();
+                return `<line data-n="${n}" x1="${a.right - box.left}" y1="${a.top + a.height / 2 - box.top}" x2="${b.left - box.left}" y2="${b.top + b.height / 2 - box.top}" stroke="${p.c}"/>`;
+            }).join('');
+        }
+        addEventListener('resize', drawLinks);
+
+        function check() {
+            if (checked || Object.keys(pairs).length < PER_ROUND) return;
+            checked = true; busy = true; $('check-btn').disabled = true;
+            let right = 0; const wrongs = [];
+            Object.entries(pairs).forEach(([n, p]) => {
+                n = +n;
+                const ok = n === p.name;
+                [numCard(n), nameCard(p.name)].forEach(c => { c.classList.add(ok ? 'good' : 'bad', 'locked'); });
+                if (ok) right++; else {
+                    wrongs.push(n);
+                    $('links').querySelector(`line[data-n="${n}"]`).classList.add('wrong');
+                }
+            });
+            score += right; update();
+            // show the right name on each wrong numeral's card, then fade the correct pairs
+            wrongs.forEach(n => { const c = nameCard(pairs[n].name); c.insertAdjacentHTML('beforeend', `<span class="fix">${pairs[n].name} = ${NUMBER_WORDS[pairs[n].name]}</span>`); });
+            setTimeout(() => {
+                Object.entries(pairs).forEach(([n, p]) => { if (+n === p.name) { numCard(n).classList.add('gone'); nameCard(p.name).classList.add('gone'); const l = $('links').querySelector(`line[data-n="${n}"]`); if (l) l.style.opacity = .25; } });
+            }, 1300);
+            let msg, say;
+            if (right === PER_ROUND) { msg = '🎉 Perfect! All correct!'; say = 'Perfect! All correct!'; feedback.className = 'feedback correct'; playSuccessSound(); confetti(40); }
+            else {
+                const fixes = wrongs.map(n => `${n} is ${NUMBER_WORDS[n]}`);
+                msg = `You got ${right} out of ${PER_ROUND}. Remember: ${fixes.join(', ')}.`;
+                say = `You got ${right} out of ${PER_ROUND}. Remember: ${fixes.join('. ')}.`;
+                feedback.className = right >= 3 ? 'feedback info' : 'feedback wrong';
+                right ? playSuccessSound() : playOopsSound();
+            }
+            feedback.textContent = msg;
+            const last = round >= ROUNDS;
+            speak(say, () => { busy = false; if (last) showResults(); }, last ? 900 : 0);
+            if (!last) { $('check-btn').classList.add('hidden'); $('next-btn').classList.remove('hidden'); busy = false; }
+            else $('check-btn').classList.add('hidden');
+        }
+
+        function confetti(n) {
+            const cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            for (let i = 0; i < n; i++) {
+                const c = document.createElement('div'); c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length];
+                c.style.animationDuration = (2.2 + Math.random() * 2) + 's'; c.style.animationDelay = Math.random() * .6 + 's';
+                document.body.appendChild(c); setTimeout(() => c.remove(), 5000);
+            }
+        }
+        function showResults() {
+            stopAll();
+            $('play').classList.add('hidden');
+            const total = ROUNDS * PER_ROUND, pct = Math.round(score / total * 100);
+            let medal, text, say;
+            if (pct >= 90) { medal = '<span class="medal gold">🏆 Gold Star!</span>'; text = 'Outstanding! You know your number names!'; say = 'Outstanding! You earned a gold star!'; confetti(80); }
+            else if (pct >= 70) { medal = '<span class="medal silver">⭐ Silver Star!</span>'; text = 'Great job! You did really well!'; say = 'Great job! You earned a silver star!'; confetti(40); }
+            else { medal = '<span class="medal bronze">🌟 Keep Practising!</span>'; text = 'Good effort! Play again to get even more right!'; say = 'Good effort! Keep practising!'; }
+            feedback.textContent = '🎊 Game complete! 🎊'; feedback.className = 'feedback correct';
+            $('summary').innerHTML = `<span class="big">🎯</span>You got <b>${score} out of ${total}</b> right (${pct}%)<br>${medal}<br>${text}`;
+            $('summary').classList.remove('hidden'); $('again-btn').classList.remove('hidden');
+            playLevelSound();
+            speak(`You got ${score} out of ${total}. ${say}`, null);
+        }
+        function restart() {
+            stopAll(); round = 1; score = 0;
+            $('play').classList.remove('hidden'); $('summary').classList.add('hidden'); $('again-btn').classList.add('hidden');
+            newRound();
+        }
+
+        speakerBtn.addEventListener('click', () => { initAudio(); speak(instructions(), null, 0, 0.85, speakerBtn); });
+        $('check-btn').addEventListener('click', () => { initAudio(); check(); });
+        $('next-btn').addEventListener('click', () => { initAudio(); stopAll(); round++; newRound(); });
+        $('again-btn').addEventListener('click', () => { initAudio(); restart(); });
+        newRound();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLinks);
     </script>
 </body>
 </html>
