@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
@@ -10,560 +9,329 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TCBV2GCV');</script>
 <!-- End Google Tag Manager -->
 
-    
-    
-    
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>I Learn Number Names</title>
-<style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Learn Number Names</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- font loads in the background so the board shows straight away -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #1E2A4A;
+            --wood: #8B5A2B;
+            --wood-dark: #5E3A17;
+            --wood-light: #E0A85C;
+            --frame: #C98B4B;
+            --board: #2F7D6D;
+            --board-dark: #23604F;
+            --chalk: #FFFDF2;
+            --font: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+            --n1: #FF5A5F; --n2: #FF9F1C; --n3: #FFD23F; --n4: #5BD36B; --n5: #3FA9F5;
+            --n6: #B07CFF; --n7: #FF6FB5; --n8: #2FD9C4; --n9: #FF8A3D; --n10: #7CD4FF;
         }
 
         body {
-            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: var(--font);
+            color: var(--ink);
+            background: linear-gradient(160deg, #C7F0EA 0%, #A9E3E6 55%, #9ED3EC 100%);
             min-height: 100vh;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            padding: 8px 14px 24px;
+            overflow-x: hidden;
         }
 
-         .home-button {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            background: white;
-            color: #667eea;
-            padding: 12px 24px;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', 'Arial', sans-serif;
-            font-weight: 800;
-            font-size: 26px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s ease;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        /* ---------- Decoration row ---------- */
+        .deco { max-width: 900px; margin: 0 auto 4px; display: flex; justify-content: space-around; font-size: 1.7rem; }
+        .deco span { animation: bob 3s ease-in-out infinite; }
+        .deco span:nth-child(2n) { animation-delay: -1.5s; }
+        @keyframes bob { 50% { transform: translateY(-4px); } }
+
+        /* ---------- Top bar ---------- */
+        .topbar { max-width: 900px; margin: 0 auto 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .topbar .spacer { flex: 1; }
+        .nav-btn, .big-btn, .speaker-button, .lvl-btn {
+            font-family: var(--font); font-weight: 600; color: var(--chalk);
+            background: linear-gradient(180deg, #A06A35 0%, var(--wood) 100%);
+            border: 3px solid var(--wood-light); cursor: pointer; text-decoration: none;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.25);
+            text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: transform .15s;
         }
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; padding: 7px 18px 7px 14px; border-radius: 14px; }
+        .nav-btn:hover, .big-btn:hover, .lvl-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active, .big-btn:active, .lvl-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood-dark); }
 
+        /* level picker (wooden tabs) */
+        .levels { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lvl-btn { font-size: 1rem; padding: 5px 12px; border-radius: 12px; }
+        .lvl-btn small { display: block; font-size: .72rem; font-weight: 500; color: #FFE9C9; text-shadow: none; }
+        .lvl-btn.on { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .lvl-btn.on small { color: #7A4A00; }
+        .lvl-btn.done::after { content: ' ⭐'; }
 
-        .floating-home-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-            background: #667eea;
-            color: white;
+        /* ---------- Wooden frame + chalkboard ---------- */
+        .frame {
+            max-width: 900px; margin: 0 auto; padding: 16px; border-radius: 22px;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(180deg, #DDA463 0%, var(--frame) 50%, #B97A3C 100%);
+            box-shadow: 0 10px 0 #8E5A27, 0 18px 34px rgba(30,42,74,.3), inset 0 2px 0 rgba(255,255,255,.35);
+            position: relative;
         }
-
         .container {
-            max-width: 900px;
-            width: 100%;
-            background: white;
-            border-radius: 30px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            margin-top: 40px;
+            border-radius: 12px; padding: 18px 22px 20px; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.10), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.06), transparent 50%),
+                linear-gradient(160deg, #3A8E7C 0%, var(--board) 45%, var(--board-dark) 100%);
+            box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), inset 0 6px 18px rgba(0,0,0,.35);
+            color: var(--chalk);
         }
+        .tray {
+            max-width: 900px; height: 18px; margin: 0 auto; border-radius: 0 0 12px 12px;
+            background: linear-gradient(180deg, #B97A3C, #8E5A27);
+            box-shadow: 0 6px 12px rgba(0,0,0,.25); position: relative; top: -2px;
+        }
+        .tray::before { content: ''; position: absolute; left: 14%; top: 4px; width: 46px; height: 8px; border-radius: 4px; background: #FFFDF2; box-shadow: 70px 0 0 #FFD9E8, 130px 0 0 #D9F2FF; }
 
-        h1 {
-            text-align: center;
-            color: #667eea;
-            font-size: 2.5em;
-            margin-bottom: 40px;
+        /* ---------- Name plaque ---------- */
+        .head { display: flex; justify-content: center; }
+        .plaque {
+            display: inline-block; padding: 6px 26px 8px; border-radius: 16px;
+            background: linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3);
         }
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-align: center; }
+        h1 .ch { display: inline-block; -webkit-text-stroke: 1px rgba(0,0,0,.25); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+        .subtitle { color: #E6FFF6; font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 8px; text-align: center; opacity: .9; }
 
-        /* Introduction Section */
-        .intro-section {
-            display: block;
+        /* ---------- Score plaques ---------- */
+        .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+        .pill {
+            border-radius: 14px; padding: 5px 6px; text-align: center;
+            background: linear-gradient(180deg, #A06A35, var(--wood)); border: 3px solid var(--wood-light);
+            box-shadow: 0 4px 0 var(--wood-dark);
         }
+        .pill .label { font-size: .95rem; color: #FFE9C9; font-weight: 500; }
+        .pill .value { font-size: clamp(1.4rem, 4.2vw, 1.9rem); font-weight: 700; color: #FFD23F; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 
-        .intro-section.hidden {
-            display: none;
+        /* ---------- Level box with tracker ---------- */
+        .level-box {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            border: 2px dashed rgba(255,255,255,.45); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px;
+            background: rgba(255,255,255,.06);
         }
+        .level-name { font-weight: 600; font-size: 1.1rem; color: var(--chalk); white-space: nowrap; }
+        .tracker { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; flex: 1; }
+        .chip { min-width: 40px; padding: 2px 6px; border-radius: 10px; text-align: center; border: 2px solid rgba(255,255,255,.4); background: rgba(0,0,0,.15); font-weight: 600; line-height: 1.1; }
+        .chip .d { display: block; font-size: .7rem; letter-spacing: 1px; color: rgba(255,255,255,.45); }
+        .chip.half .d { color: #FFE45C; }
+        .chip.done { border-color: #FFE45C; background: rgba(255,228,92,.18); }
+        .chip.done .d { color: #FFE45C; }
+
+        /* ---------- Listen area ---------- */
+        .listen { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 6px 0 2px; }
+        .question { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 600; color: var(--chalk); text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .speaker-button { width: 46px; height: 46px; border-radius: 14px; font-size: 1.3rem; flex: none; }
+        .speaker-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-dark); }
+
+        /* the big wooden play button */
+        .play-btn {
+            width: clamp(120px, min(26vw, 22vh), 170px); height: clamp(120px, min(26vw, 22vh), 170px);
+            border-radius: 50%; cursor: pointer; position: relative; flex: none;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+                radial-gradient(circle at 35% 30%, #B57A42 0%, var(--wood) 60%, #6E431D 100%);
+            border: 5px solid var(--wood-light);
+            box-shadow: 0 8px 0 var(--wood-dark), 0 12px 20px rgba(0,0,0,.3), inset 0 3px 0 rgba(255,255,255,.25);
+            display: grid; place-items: center; transition: transform .15s;
+        }
+        .play-btn:hover { transform: translateY(-3px) scale(1.03); }
+        .play-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--wood-dark); }
+        .play-btn .tri {
+            width: 0; height: 0; margin-left: 10px;
+            border-left: 46px solid #FFE45C; border-top: 28px solid transparent; border-bottom: 28px solid transparent;
+            filter: drop-shadow(0 3px 0 rgba(0,0,0,.35));
+        }
+        .play-btn .ear { position: absolute; top: -10px; right: -14px; font-size: 2.2rem; animation: wiggle 2s ease-in-out infinite; }
+        @keyframes wiggle { 50% { transform: rotate(14deg); } }
+        .play-btn.speaking { animation: ring 1s ease-in-out infinite; }
+        .play-btn.waiting { animation: glow 1.4s ease-in-out infinite; }
+        @keyframes ring { 50% { box-shadow: 0 0 0 12px rgba(255,228,92,.35), 0 8px 0 var(--wood-dark); } }
+        @keyframes glow { 50% { box-shadow: 0 0 0 10px rgba(155,245,176,.35), 0 8px 0 var(--wood-dark); transform: scale(1.04); } }
 
         .number-display {
-            background: linear-gradient(135deg, #a8e6cf 0%, #56ab2f 100%);
-            border-radius: 25px;
-            padding: 60px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            margin-bottom: 40px;
-            position: relative;
+            --nc: var(--chalk);
+            width: clamp(110px, min(24vw, 20vh), 160px); height: clamp(110px, min(24vw, 20vh), 160px);
+            border-radius: 22px; display: grid; place-items: center;
+            font-size: clamp(3.8rem, min(13vw, 11vh), 6rem); font-weight: 700; line-height: 1;
+            color: var(--nc); background: rgba(255,255,255,.08);
+            border: 4px dashed rgba(255,255,255,.55);
+            -webkit-text-stroke: 3px rgba(0,0,0,.35); paint-order: stroke fill;
+            text-shadow: 0 5px 0 rgba(0,0,0,.35);
         }
+        .number-display.q { color: rgba(255,253,242,.55); -webkit-text-stroke: 0; }
+        .number-display.pop { animation: pop .6s ease-out; }
+        @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); } 60% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1); } }
+        [data-n="1"] { --nc: var(--n1); } [data-n="2"] { --nc: var(--n2); } [data-n="3"] { --nc: var(--n3); } [data-n="4"] { --nc: var(--n4); } [data-n="5"] { --nc: var(--n5); }
+        [data-n="6"] { --nc: var(--n6); } [data-n="7"] { --nc: var(--n7); } [data-n="8"] { --nc: var(--n8); } [data-n="9"] { --nc: var(--n9); } [data-n="10"] { --nc: var(--n10); }
 
-        .speaker-icon {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
-            background: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            font-size: 24px;
-        }
+        .hint { text-align: center; color: #E6FFF6; font-size: 1.05rem; min-height: 1.4em; margin-top: 6px; }
+        .hint b { color: #FFE45C; }
+        .feedback { text-align: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; min-height: 1.5em; margin: 4px 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+        .feedback.correct { color: #9BF5B0; }
+        .feedback.wrong { color: #FFB3B3; }
+        .feedback.info { color: #FFE45C; font-size: clamp(1.2rem, 4vw, 1.6rem); }
 
-        .speaker-icon::after {
-            content: '👉';
-            position: absolute;
-            left: -45px;
-            font-size: 35px;
-            animation: pointBounce 1s ease-in-out infinite;
+        /* ---------- Wooden number tiles ---------- */
+        .options { display: grid; gap: 14px; margin: 8px auto 4px; justify-content: center; }
+        .options.n3 { grid-template-columns: repeat(3, minmax(90px, 130px)); }
+        .options.n5 { grid-template-columns: repeat(5, minmax(80px, 120px)); }
+        .options.n8 { grid-template-columns: repeat(4, minmax(80px, 120px)); }
+        .options.n10 { grid-template-columns: repeat(5, minmax(70px, 108px)); gap: 12px; }
+        .option-btn {
+            font-family: var(--font); font-size: clamp(2.2rem, 6.5vw, 3.2rem); font-weight: 700; line-height: 1;
+            aspect-ratio: 1 / 1; border-radius: 16px; cursor: pointer; position: relative;
+            color: var(--chalk); -webkit-text-stroke: 2px rgba(0,0,0,.35); paint-order: stroke fill;
+            text-shadow: 0 4px 0 rgba(0,0,0,.4);
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+                linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 7px 0 var(--wood-dark), 0 10px 16px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.2);
+            transition: transform .15s, box-shadow .15s, opacity .2s;
         }
+        .option-btn:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 11px 0 var(--wood-dark), 0 14px 20px rgba(0,0,0,.3); }
+        .option-btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 var(--wood-dark); }
+        .option-btn:disabled { cursor: default; }
+        .options.locked .option-btn:not(.correct):not(.wrong) { opacity: .5; }
+        .option-btn.correct { color: #FFE45C; border-color: #FFE45C; box-shadow: 0 0 0 5px rgba(255,228,92,.6), 0 0 22px 6px rgba(255,228,92,.55), 0 7px 0 var(--wood-dark); animation: celebrate .6s ease; }
+        .option-btn.correct::after { content: '✔'; position: absolute; top: 2px; right: 6px; font-size: 1rem; color: #9BF5B0; -webkit-text-stroke: 0; text-shadow: none; }
+        .option-btn.wrong { border-color: #FF5A5F; box-shadow: 0 0 0 5px rgba(255,90,95,.55), 0 7px 0 var(--wood-dark); animation: shake .5s ease; opacity: .55; }
+        @keyframes celebrate { 25% { transform: scale(1.15) rotate(-8deg); } 75% { transform: scale(1.15) rotate(8deg); } }
+        @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+        .option-btn:focus-visible, .nav-btn:focus-visible, .speaker-button:focus-visible, .big-btn:focus-visible, .play-btn:focus-visible, .lvl-btn:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
 
-        .speaker-icon.clicked::after {
-            display: none;
-        }
+        /* ---------- Buttons under the tiles ---------- */
+        .button-container { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .big-btn { font-size: clamp(1.1rem, 3vw, 1.35rem); border-radius: 14px; padding: 10px 26px; }
+        .next-btn, .again-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .hidden { display: none !important; }
 
-        @keyframes pointBounce {
-            0%, 100% {
-                transform: translateX(0);
-            }
-            50% {
-                transform: translateX(8px);
-            }
-        }
+        .summary { text-align: center; color: var(--chalk); font-size: clamp(1.1rem, 3.5vw, 1.4rem); line-height: 1.7; margin: 10px 0 6px; }
+        .summary b { color: #FFE45C; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1.2; display: block; animation: pop .7s ease-out; }
+        .summary .trophy-stars { font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: 4px; }
 
-        .speaker-icon:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-        }
+        /* confetti */
+        .confetti { position: fixed; top: -20px; width: 12px; height: 16px; border-radius: 3px; pointer-events: none; z-index: 50; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
-        .speaker-icon.playing {
-            animation: pulse 0.5s ease-in-out;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        .numeral {
-            font-size: 12em;
-            font-weight: bold;
-            color: white;
-            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
-            line-height: 1;
-            font-family: 'Gill Sans MT Condensed', 'Gill Sans MT', sans-serif;
-        }
-
-        .word-display {
-            font-size: 5em;
-            font-weight: 700;
-            color: white;
-            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', 'Arial', sans-serif;
-            letter-spacing: 0.08em;
-            margin-top: 30px;
-            text-transform: lowercase;
-            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        .continue-button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px 50px;
-            border-radius: 50px;
-            font-size: 1.8em;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            margin: 40px auto;
-            display: none;
-        }
-
-        .continue-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        .continue-button.show {
-            display: block;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Practice Section */
-        .practice-section {
-            display: none;
-        }
-
-        .practice-section.active {
-            display: block;
-        }
-
-        .practice-display {
-            background: linear-gradient(135deg, #a8e6cf 0%, #56ab2f 100%);
-            border-radius: 25px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            margin-bottom: 40px;
-            position: relative;
-        }
-
-        .practice-numeral {
-            font-size: 10em;
-            font-weight: bold;
-            color: white;
-            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
-            line-height: 1;
-            font-family: 'Gill Sans MT Condensed', 'Gill Sans MT', sans-serif;
-        }
-
-        .letter-boxes {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 40px 0;
-            flex-wrap: wrap;
-        }
-
-        .letter-box {
-            width: 100px;
-            height: 100px;
-            border: 4px dashed #667eea;
-            border-radius: 15px;
-            background: #f5f7fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4em;
-            font-weight: 700;
-            color: #2d3436;
-            transition: all 0.3s ease;
-            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', 'Arial', sans-serif;
-            text-transform: lowercase;
-        }
-
-        .letter-box.drag-over {
-            background: #e8f4f8;
-            border-color: #00b894;
-            transform: scale(1.05);
-        }
-
-        .letter-box.filled {
-            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
-            border: 4px solid #fdcb6e;
-        }
-
-        .letter-box.auto-filled {
-            background: linear-gradient(135deg, #a8e6cf 0%, #56ab2f 100%);
-            border: 4px solid #00b894;
-            animation: fillIn 0.5s ease-out;
-        }
-
-        @keyframes fillIn {
-            0% {
-                transform: scale(0);
-                opacity: 0;
-            }
-            50% {
-                transform: scale(1.2);
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .letter-bank {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin: 40px 0;
-            flex-wrap: wrap;
-            padding: 30px;
-            background: #f5f7fa;
-            border-radius: 20px;
-        }
-
-        .letter-bank-title {
-            width: 100%;
-            text-align: center;
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #2d3436;
-            margin-bottom: 20px;
-        }
-
-        .letter-tile {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3em;
-            font-weight: 700;
-            color: white;
-            cursor: grab;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            user-select: none;
-            font-family: 'Arial Rounded MT Bold', 'Helvetica Rounded', 'Arial', sans-serif;
-            text-transform: lowercase;
-        }
-
-        .letter-tile:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .letter-tile:active {
-            cursor: grabbing;
-        }
-
-        .letter-tile.dragging {
-            opacity: 0.5;
-            cursor: grabbing;
-        }
-
-        .feedback {
-            text-align: center;
-            font-size: 3em;
-            font-weight: bold;
-            margin-top: 30px;
-            padding: 30px;
-            border-radius: 20px;
-            display: none;
-            animation: slideDown 0.5s ease-out;
-            background: linear-gradient(135deg, #a8e6cf 0%, #56ab2f 100%);
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .feedback.retry {
-            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
-        }
-
-        .feedback.incorrect {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
-        }
-
-        .feedback.helper {
-            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .feedback.show {
-            display: block;
-        }
-
-        .progress-indicator {
-            text-align: center;
-            font-size: 1.5em;
-            color: #2d3436;
-            margin-top: 30px;
-            font-weight: bold;
-        }
-
-        /* Completion Screen */
-        .completion-section {
-            display: none;
-            text-align: center;
-        }
-
-        .completion-section.active {
-            display: block;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        .completion-display {
-            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
-            border-radius: 25px;
-            padding: 60px 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            margin-bottom: 40px;
-        }
-
-        .completion-icon {
-            font-size: 8em;
-            margin-bottom: 20px;
-            animation: bounce 1s ease-in-out infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .completion-title {
-            font-size: 3.5em;
-            font-weight: bold;
-            color: white;
-            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
-            margin-bottom: 20px;
-        }
-
-        .completion-message {
-            font-size: 1.8em;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-            margin-bottom: 10px;
-        }
-
-        .button-group {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 40px;
-        }
-
-        .action-button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px 50px;
-            border-radius: 50px;
-            font-size: 1.8em;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .action-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        .action-button.home {
-            background: linear-gradient(135deg, #a8e6cf 0%, #56ab2f 100%);
-        }
+        /* ---------- Dodo helper ---------- */
+        .helper { max-width: 900px; margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .helper svg { width: 70px; height: auto; flex: none; }
+        .bubble { position: relative; background: #fff; border-radius: 18px; padding: 10px 18px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .bubble::before { content: ''; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
 
         @media (max-width: 768px) {
-            .container {
-                padding: 25px;
-                margin-top: 20px;
-            }
+            .options.n3, .options.n5, .options.n8 { grid-template-columns: repeat(3, minmax(70px, 1fr)); }
+            .options.n10 { grid-template-columns: repeat(5, minmax(48px, 1fr)); gap: 8px; }
+            .options.n10 .option-btn { font-size: 1.8rem; border-width: 3px; border-radius: 12px; }
+            .frame { padding: 10px; }
+            .container { padding: 14px 12px 16px; }
+            .plaque { padding: 5px 14px 7px; }
+            .deco { font-size: 1.3rem; }
+            .button-container { flex-direction: column; align-items: center; }
+            .big-btn { width: 100%; max-width: 320px; }
+            .chip { min-width: 30px; font-size: .9rem; }
+            .level-box { justify-content: center; }
+        }
+        @media (max-width: 420px) { .status .label { font-size: .8rem; } .lvl-btn { font-size: .9rem; padding: 4px 9px; } }
+        @media (max-height: 940px) and (min-width: 769px) { .helper { display: none; } }
+        @media (max-height: 820px) and (min-width: 769px) {
+            body { padding-top: 4px; }
+            .deco { font-size: 1.3rem; margin-bottom: 0; }
+            .topbar { margin-bottom: 6px; }
+            .frame { padding: 12px; }
+            .container { padding: 12px 22px 14px; }
+            h1 { font-size: 1.6rem; }
+            .status { margin: 8px 0 6px; }
+            .pill { padding: 2px 6px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+            .pill .value { font-size: 1.4rem; }
+            .level-box { padding: 5px 14px; margin-bottom: 6px; }
+            .play-btn, .number-display { width: 112px; height: 112px; }
+            .number-display { font-size: 4rem; }
+            .options.n3 { grid-template-columns: repeat(3, minmax(90px, 104px)); }
+            .options.n5 { grid-template-columns: repeat(5, minmax(80px, 100px)); }
+            .options.n8 { grid-template-columns: repeat(4, minmax(80px, 96px)); }
+            .options.n10 { grid-template-columns: repeat(5, minmax(70px, 88px)); gap: 10px; }
+            .big-btn { padding: 6px 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    
+        
+        
+        .level-box .progress { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .level-box .bar { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; border: 2px solid rgba(255,255,255,.5); }
+        .level-box .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE45C, #FFB627); border-radius: 999px; transition: width .5s; }
 
-            h1 {
-                font-size: 2em;
-            }
+        
+        .chip.now { border-color: #9BF5B0; box-shadow: 0 0 0 3px rgba(155,245,176,.35); }
+        /* ---------- Learn card ---------- */
+        .learn { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 4px; }
+        .big-num { font-size: clamp(6rem, min(24vw, 22vh), 10rem); font-weight: 700; line-height: 1; color: var(--nc, #FFE45C);
+                   text-shadow: 0 6px 0 rgba(0,0,0,.25); -webkit-text-stroke: 3px rgba(255,255,255,.7); animation: pop .6s ease-out; }
+        .chalk-word { font-size: clamp(3rem, 11vw, 5rem); font-weight: 600; color: var(--chalk); letter-spacing: .08em; line-height: 1.1;
+                      text-shadow: 0 0 1px rgba(255,255,255,.8), 0 3px 0 rgba(0,0,0,.3); }
+        .chalk-word span { display: inline-block; transition: color .2s, transform .2s; }
+        .chalk-word span.lit { color: #FFE45C; transform: translateY(-6px) scale(1.1); }
+        .hear { display: flex; align-items: center; gap: 8px; }
+        .hand { font-size: 2rem; animation: point 1s ease-in-out infinite; }
+        .hand.off { visibility: hidden; }
+        @keyframes point { 50% { transform: translateX(8px); } }
+        .practice-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
 
-            .number-display, .practice-display {
-                padding: 30px 20px;
-            }
-
-            .numeral, .practice-numeral {
-                font-size: 8em;
-            }
-
-            .word-display {
-                font-size: 3em;
-            }
-
-            .speaker-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 20px;
-            }
-
-            .speaker-icon::after {
-                font-size: 28px;
-                left: -38px;
-            }
-
-            .continue-button {
-                font-size: 1.4em;
-                padding: 15px 40px;
-            }
-
-            .letter-box {
-                width: 70px;
-                height: 70px;
-                font-size: 2.5em;
-            }
-
-            .letter-tile {
-                width: 60px;
-                height: 60px;
-                font-size: 2em;
-            }
-
-            .letter-bank {
-                padding: 20px;
-            }
-
-            .letter-bank-title {
-                font-size: 1.2em;
-            }
-
-            .feedback {
-                font-size: 2em;
-                padding: 20px;
-            }
-
-            .progress-indicator {
-                font-size: 1.2em;
-            }
-
-            .completion-icon {
-                font-size: 5em;
-            }
-
-            .completion-title {
-                font-size: 2.5em;
-            }
-
-            .completion-message {
-                font-size: 1.3em;
-            }
-
-            .action-button {
-                font-size: 1.4em;
-                padding: 15px 40px;
-            }
-
-            .button-group {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .action-button {
-                width: 100%;
-                max-width: 300px;
-                justify-content: center;
-            }
+        /* ---------- Spelling ---------- */
+        .spell-top { display: flex; align-items: center; justify-content: center; gap: 14px; }
+        .number-display.small { width: clamp(90px, min(20vw, 15vh), 120px); height: clamp(90px, min(20vw, 15vh), 120px); font-size: clamp(3.4rem, min(11vw, 9vh), 5rem); border-radius: 18px; }
+        .boxes { display: flex; gap: clamp(6px, 1.6vw, 12px); justify-content: center; margin: 14px 0 6px; flex-wrap: nowrap; }
+        .box { width: clamp(52px, 14vw, 84px); height: clamp(62px, 16vw, 94px); border: 4px dashed rgba(255,253,242,.6); border-radius: 14px; background: rgba(0,0,0,.12);
+               display: grid; place-items: center; font-family: var(--font); font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 700; color: var(--chalk); line-height: 1; padding: 0; cursor: default; transition: transform .15s, background .15s; }
+        .box.next { border-color: #FFE45C; animation: glow 1.6s ease-in-out infinite; }
+        .box.over { background: rgba(255,228,92,.3); transform: scale(1.08); }
+        .box.filled { border-style: solid; border-color: var(--wood-light); cursor: pointer; color: var(--chalk); text-shadow: 0 3px 0 rgba(0,0,0,.35);
+                      background: repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px), linear-gradient(180deg, #9A6233, #7A4A22); box-shadow: 0 5px 0 var(--wood-dark); }
+        .box.good { border-color: #9BF5B0; box-shadow: 0 0 0 4px rgba(155,245,176,.6), 0 5px 0 var(--wood-dark); animation: celebrate .6s ease; }
+        .box.bad { border-color: #FF5A5F; box-shadow: 0 0 0 4px rgba(255,90,95,.6), 0 5px 0 var(--wood-dark); animation: shake .5s ease; }
+        .box.demo { border-style: solid; border-color: #B07CFF; color: #fff; background: rgba(176,124,255,.35); animation: pop .5s ease-out; }
+        @keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(255,228,92,.18); } }
+        .bank { background: rgba(0,0,0,.12); border: 2px dashed rgba(255,253,242,.3); border-radius: 18px; padding: 10px; max-width: 560px; margin: 8px auto 0; }
+        .bank-title { text-align: center; color: #FFE45C; font-weight: 600; margin-bottom: 2px; }
+        .bank .tiles { margin: 6px 0; min-height: 84px; }
+        .round-tag { text-align: center; color: #E6FFF6; font-weight: 500; min-height: 1.4em; }
+        
+        /* ---------- Letter tiles ---------- */
+        .tiles { display: flex; gap: clamp(10px, 3vw, 18px); justify-content: center; flex-wrap: wrap; margin: 16px 0 4px; min-height: 96px; }
+        .tile { width: clamp(68px, 17vw, 92px); height: clamp(76px, 18vw, 96px); border-radius: 16px; font-family: var(--font); font-weight: 700;
+                font-size: clamp(2.4rem, 8vw, 3.2rem); color: var(--chalk); text-shadow: 0 3px 0 rgba(0,0,0,.35); cursor: grab; touch-action: none; user-select: none;
+                background: repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px), linear-gradient(180deg, #9A6233, #7A4A22);
+                border: 4px solid var(--wood-light); box-shadow: 0 7px 0 var(--wood-dark), 0 10px 16px rgba(0,0,0,.3); transition: transform .15s, opacity .2s; padding: 0; }
+        .tile:hover { transform: translateY(-4px); }
+        .tile.used { visibility: hidden; }
+        .tile.wrong { opacity: .35; cursor: default; box-shadow: 0 0 0 4px rgba(255,90,95,.6), 0 7px 0 var(--wood-dark); }
+        .tile.flying { position: fixed; z-index: 60; pointer-events: none; transform: scale(1.12) rotate(-4deg); box-shadow: 0 14px 24px rgba(0,0,0,.4); transition: none; cursor: grabbing; }
+        .tile:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); display: block; line-height: 1.2; }
+        @media (max-width: 768px) {
+            .bank { padding: 8px 4px; }
+            .bank .tiles { gap: 6px; }
+            .bank .tile { width: 52px; height: 60px; font-size: 2.1rem; border-width: 3px; border-radius: 12px; }
         }
     </style>
 </head>
@@ -573,592 +341,388 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-    
-    
-    
-<body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TCBV2GCV"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+    <div class="deco" aria-hidden="true"><span>🔤</span><span>🌸</span><span>✏️</span><span>⭐</span><span>🟡</span><span>❤️</span><span>📝</span><span>💙</span><span>🔤</span></div>
 
-    <button class="home-button" onclick="window.location.href='../grade-1-math-index.html'">
-        <span>🏠</span>
-        <span>Home</span>
-    </button>
-<div class="container">
-<h1 id="mainTitle">🎯 I learn number names</h1>
-<!-- INTRODUCTION SECTION -->
-<div class="intro-section" id="introSection">
-<div class="number-display">
-<div class="speaker-icon" id="introSpeaker" title="Play sound">🔊</div>
-<div class="numeral" id="introNumeral">1</div>
-<div class="word-display" id="introWord">one</div>
-</div>
-<button class="continue-button" id="continueBtn">Let's Practice! 🎮</button>
-</div>
-<!-- PRACTICE SECTION -->
-<div class="practice-section" id="practiceSection">
-<div class="practice-display">
-<div class="speaker-icon" id="practiceSpeaker" title="Play sound">🔊</div>
-<div class="practice-numeral" id="practiceNumeral">1</div>
-</div>
-<div class="letter-boxes" id="letterBoxes">
-<!-- Boxes will be generated here -->
-</div>
-<div class="letter-bank" id="letterBank">
-<!-- Letters will be generated here -->
-</div>
-<div class="feedback" id="feedback"></div>
-</div>
-<!-- COMPLETION SECTION -->
-<div class="completion-section" id="completionSection">
-<div class="completion-display">
-<div class="completion-icon">🎉</div>
-<div class="completion-title">Congratulations!</div>
-<div class="completion-message">You've completed all the numbers!</div>
-<div class="completion-message">🌟 Great job learning 1-10! 🌟</div>
-</div>
-<div class="button-group">
-<button class="action-button" id="restartBtn">
-<span>🔄</span>
-<span>Play Again</span>
-</button>
-</div>
-</div>
-<div class="progress-indicator" id="progress">Number 1 of 10</div>
-</div>
-<script>
-        const numbers = [
-            { numeral: 1, word: 'one' },
-            { numeral: 2, word: 'two' },
-            { numeral: 3, word: 'three' },
-            { numeral: 4, word: 'four' },
-            { numeral: 5, word: 'five' },
-            { numeral: 6, word: 'six' },
-            { numeral: 7, word: 'seven' },
-            { numeral: 8, word: 'eight' },
-            { numeral: 9, word: 'nine' },
-            { numeral: 10, word: 'ten' }
-        ];
+    <div class="topbar">
+        <a class="nav-btn" href="../grade-1-math-index.html" aria-label="Back to Maths"><span>◀</span><span>Maths</span></a>
+    </div>
 
-        let currentIndex = 0;
-        let draggedElement = null;
-        let attemptCount = 0;
-        const maxAttempts = 2;
-        let errorCount = 0;
-        const maxErrors = 3;
-        let isProcessing = false;
-        let currentMode = 'intro'; // 'intro' or 'practice'
+    <div class="frame">
+    <div class="container">
+        <div class="head"><div class="plaque"><h1 id="title">Number Names</h1></div></div>
+        <div class="subtitle" id="subtitle">Listen to the number, then spell its name!</div>
 
-        const positiveFeedback = [
-            "🌟 Well done!",
-            "🎉 Excellent!",
-            "✨ Amazing work!",
-            "🏆 Perfect!",
-            "💫 Fantastic!",
-            "🎊 Brilliant!",
-            "⭐ Great job!",
-            "🌈 Outstanding!"
-        ];
+        <div class="status">
+            <div class="pill"><div class="label">🔢 Number</div><div class="value"><span id="numIdx">1</span> / 10</div></div>
+            <div class="pill"><div class="label">⭐ Spelled</div><div class="value" id="spelled">0</div></div>
+            <div class="pill"><div class="label">📖 Step</div><div class="value" id="step">Learn</div></div>
+        </div>
 
-        const incorrectFeedback = [
-            "🤔 Oops! Try again!",
-            "💭 Not quite! Give it another go!",
-            "🔄 Almost! Try once more!",
-            "💪 Keep trying! You can do it!"
-        ];
+        <div class="level-box">
+            <div class="tracker" id="tracker" aria-label="Numbers 1 to 10"></div>
+        </div>
 
-        // INTRODUCTION MODE
-        function showIntroduction() {
-            currentMode = 'intro';
-            const current = numbers[currentIndex];
-            
-            document.getElementById('mainTitle').textContent = '🎯 I learn number names';
-            document.getElementById('introSection').classList.remove('hidden');
-            document.getElementById('practiceSection').classList.remove('active');
-            document.getElementById('completionSection').classList.remove('active');
-            document.getElementById('progress').style.display = 'block';
-            
-            document.getElementById('introNumeral').textContent = current.numeral;
-            document.getElementById('introWord').textContent = current.word;
-            document.getElementById('progress').textContent = `Number ${currentIndex + 1} of ${numbers.length}`;
-            
-            document.getElementById('continueBtn').classList.remove('show');
-            
-            // Reset speaker to show pointing hand for new number
-            document.getElementById('introSpeaker').classList.remove('clicked');
-            
-            // Auto-play after a short delay
-            setTimeout(() => {
-                playIntroAudio();
-            }, 500);
+        <div class="game-area">
+            <!-- LEARN -->
+            <div class="learn" id="learn">
+                <div class="big-num" id="learn-num">1</div>
+                <div class="chalk-word" id="learn-word">one</div>
+                <div class="hear"><span class="hand" id="hand" aria-hidden="true">👉</span><button class="speaker-button" id="learn-speaker" aria-label="Hear the number">🔊</button></div>
+                <div class="button-container"><button class="big-btn practice-btn hidden" id="practice-btn">Let's Practise! 🎮</button></div>
+            </div>
+
+            <!-- SPELL -->
+            <div class="hidden" id="spell">
+                <div class="spell-top">
+                    <div class="number-display small" id="spell-num">1</div>
+                    <button class="speaker-button" id="spell-speaker" aria-label="Hear the number">🔊</button>
+                </div>
+                <div class="round-tag" id="round-tag"></div>
+                <div class="boxes" id="boxes" aria-label="Spell the word here"></div>
+                <div class="bank">
+                    <div class="bank-title">Drag or tap the letters:</div>
+                    <div class="tiles" id="tiles"></div>
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="summary hidden" id="summary"></div>
+            <div class="button-container">
+                <button class="big-btn again-btn hidden" id="again-btn">🔄 Play Again</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
+
+    <div class="helper" aria-hidden="true">
+        <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68 140 L64 160 M64 160 L54 164 M64 160 L72 165" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 140 L100 160 M100 160 L90 165 M100 160 L110 164" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M122 100 Q150 85 146 108 Q156 104 150 124 Q134 120 122 112 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/>
+            <ellipse cx="84" cy="108" rx="46" ry="40" fill="#8FA4C2"/>
+            <ellipse cx="78" cy="118" rx="28" ry="24" fill="#B7C6DB"/>
+            <path d="M60 86 Q52 60 62 40 Q74 26 92 32 Q102 40 96 58 Q90 72 96 86 Z" fill="#8FA4C2"/>
+            <path d="M66 42 Q34 40 22 56 Q18 66 30 66 Q32 58 42 58 Q56 58 68 56 Z" fill="#F5C64A"/>
+            <circle cx="78" cy="44" r="9" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#1E2A4A"/><circle cx="82" cy="43" r="1.8" fill="#fff"/>
+            <circle cx="86" cy="58" r="5" fill="#F7A1B0" opacity=".7"/>
+            <path d="M62 98 Q34 70 30 52 Q48 62 58 74 Q60 64 66 60 Q70 80 72 98 Z" fill="#6F86A8"/>
+        </svg>
+        <div class="bubble" id="bubble">Press 🔊 to hear the number. Then press <b>Let's Practise</b>!</div>
+    </div>
+
+    <script>
+        // Colourful title letters
+        (function () {
+            const t = document.getElementById('title'), cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            let k = 0;
+            t.innerHTML = t.textContent.split('').map(c => c === ' ' ? ' ' : `<span class="ch" style="color:${cols[k++ % cols.length]}">${c}</span>`).join('');
+        })();
+
+        // ================= Settings =================
+        const NUMBERS = [[1,'one'],[2,'two'],[3,'three'],[4,'four'],[5,'five'],[6,'six'],[7,'seven'],[8,'eight'],[9,'nine'],[10,'ten']];
+        const SPELL_TIMES = 2;          // spell each word twice before moving on
+        const MAX_ERRORS = 3;           // after 3 wrong tries, show how it's done
+        const NUM_COLOURS = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4','#FF8A3D','#7CD4FF'];
+        const praise = ["Well done!", "Excellent!", "Amazing work!", "Perfect!", "Fantastic!", "Brilliant!", "Great job!", "Outstanding!"];
+        const oops = ["Oops! Try again!", "Not quite! Give it another go!", "Almost! Try once more!", "Keep trying! You can do it!"];
+
+        let idx = 0, mode = 'learn', spellCount = 0, errors = 0, totalSpelled = 0, done = [];
+        let busy = false, waitTimer = null, speechToken = 0, qid = 0;
+        const $ = id => document.getElementById(id);
+        const feedback = $('feedback');
+        const speakerBtn = $('learn-speaker');      // used by speak() to stop the speaking glow
+
+        // ================= Sounds =================
+        let audioContext = null;
+        function initAudio() {
+            try { if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                  if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {}
         }
-
-        // COMPLETION MODE
-        function showCompletion() {
-            currentMode = 'completion';
-            
-            document.getElementById('mainTitle').textContent = '🏆 Well Done!';
-            document.getElementById('introSection').classList.add('hidden');
-            document.getElementById('practiceSection').classList.remove('active');
-            document.getElementById('completionSection').classList.add('active');
-            document.getElementById('progress').style.display = 'none';
-            
-            // Play congratulations audio
-            setTimeout(() => {
-                const utterance = new SpeechSynthesisUtterance("Congratulations! You've completed all the numbers! Great job!");
-                utterance.rate = 0.8;
-                utterance.pitch = 1.2;
-                utterance.volume = 1;
-                speechSynthesis.speak(utterance);
-            }, 500);
+        function tone(notes, type, vol, len) {
+            initAudio(); if (!audioContext) return;
+            const now = audioContext.currentTime, o = audioContext.createOscillator(), g = audioContext.createGain();
+            o.connect(g); g.connect(audioContext.destination); o.type = type;
+            notes.forEach(([f, t]) => o.frequency.setValueAtTime(f, now + t));
+            g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.01, now + len);
+            o.start(now); o.stop(now + len);
         }
+        const playSuccessSound = () => { tone([[523.25, 0], [659.25, .1], [783.99, .2]], 'sine', .3, .4);
+                                         tone([[659.25, 0], [783.99, .1], [1046.5, .2]], 'triangle', .15, .4); };
+        const playOopsSound    = () => tone([[392.00, 0], [349.23, .15]], 'sine', .2, .3);
+        const playLevelSound   = () => { [0, .15, .3, .45].forEach((t, i) => setTimeout(() => tone([[[523.25, 659.25, 783.99, 1046.5][i], 0]], 'triangle', .25, .35), t * 1000)); };
 
-        function playIntroAudio() {
-            const current = numbers[currentIndex];
-            const speakerIcon = document.getElementById('introSpeaker');
-            
-            speakerIcon.classList.add('playing');
-            speechSynthesis.cancel();
-            
-            // First say the number
-            const numberUtterance = new SpeechSynthesisUtterance(current.numeral.toString());
-            numberUtterance.rate = 0.7;
-            numberUtterance.pitch = 1.2;
-            numberUtterance.volume = 1;
-            
-            numberUtterance.onend = () => {
-                // Then say the word after a brief pause
-                setTimeout(() => {
-                    const wordUtterance = new SpeechSynthesisUtterance(current.word);
-                    wordUtterance.rate = 0.7;
-                    wordUtterance.pitch = 1.2;
-                    wordUtterance.volume = 1;
-                    
-                    wordUtterance.onend = () => {
-                        // Show continue button after audio finishes
-                        setTimeout(() => {
-                            document.getElementById('continueBtn').classList.add('show');
-                            speakerIcon.classList.remove('playing');
-                        }, 500);
-                    };
-                    
-                    speechSynthesis.speak(wordUtterance);
-                }, 800);
+        // ================= Speech =================
+        const canSpeak = 'speechSynthesis' in window;
+        function englishVoice() {
+            if (!canSpeak) return null;
+            const v = speechSynthesis.getVoices();
+            return v.find(x => /^en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+        }
+        if (canSpeak) speechSynthesis.onvoiceschanged = () => {};
+        function clean(text) { return text.replace(/[^\w\s!?.,'-]/g, '').replace(/\s+/g, ' ').trim(); }
+        // Speak, then call `done` once the words have really finished (+ a pause), so feedback is never cut off.
+        function speak(text, done, pause = 0, rate = 0.9, btn = null) {
+            const token = ++speechToken;
+            let finished = false;
+            const started = Date.now(), minTime = 600 + clean(text).length * 65 / rate;   // some phones report 'finished' too early
+            if (btn) btn.classList.add('speaking');
+            const finish = () => {
+                if (finished || token !== speechToken) return;
+                const left = minTime - (Date.now() - started);
+                if (left > 50) { waitTimer = setTimeout(finish, left); return; }
+                finished = true; speakerBtn.classList.remove('speaking'); if (btn) btn.classList.remove('speaking');
+                if (done) waitTimer = setTimeout(done, pause);
             };
-            
-            speechSynthesis.speak(numberUtterance);
+            const words = clean(text).split(' ').length;
+            const backup = 1200 + words * 520 / rate;
+            if (!canSpeak) { waitTimer = setTimeout(finish, Math.min(backup, 900)); return; }
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(clean(text));
+            const v = englishVoice(); if (v) u.voice = v;
+            u.lang = v ? v.lang : 'en-GB'; u.rate = rate; u.pitch = 1.1; u.volume = 1;
+            u.onend = finish; u.onerror = finish;
+            waitTimer = setTimeout(finish, backup);
+            // Chrome can drop speech that starts right after cancel(), so wait a moment
+            setTimeout(() => { if (token !== speechToken) return; try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { finish(); } }, 80);
+        }
+        function stopAll() { clearTimeout(waitTimer); speechToken++; if (canSpeak) speechSynthesis.cancel(); speakerBtn.classList.remove('speaking'); }
+
+        // ================= Shapes (drawn in SVG so they look the same everywhere) =================
+        function shapeSVG(type, colour) {
+            const st = `fill="${colour}" stroke="rgba(0,0,0,.35)" stroke-width="3"`;
+            const inner = {
+                circle:    `<circle cx="50" cy="50" r="42" ${st}/>`,
+                square:    `<rect x="10" y="10" width="80" height="80" rx="6" ${st}/>`,
+                triangle:  `<path d="M50 8 L94 90 L6 90 Z" stroke-linejoin="round" ${st}/>`,
+                rectangle: `<rect x="2" y="26" width="96" height="48" rx="6" ${st}/>`,
+                dot:       `<circle cx="50" cy="50" r="22" ${st}/>`
+            }[type];
+            return `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}<ellipse cx="38" cy="32" rx="12" ry="7" fill="rgba(255,255,255,.35)"/></svg>`;
         }
 
-        document.getElementById('introSpeaker').addEventListener('click', playIntroAudio);
-
-        document.getElementById('introSpeaker').addEventListener('click', function() {
-            this.classList.add('clicked');
-        });
-
-        document.getElementById('continueBtn').addEventListener('click', () => {
-            showPractice();
-        });
-
-        // PRACTICE MODE
-        function showPractice() {
-            currentMode = 'practice';
-            const current = numbers[currentIndex];
-            
-            document.getElementById('mainTitle').textContent = '🎯 Drag the letters to spell';
-            document.getElementById('introSection').classList.add('hidden');
-            document.getElementById('practiceSection').classList.add('active');
-            
-            document.getElementById('practiceNumeral').textContent = current.numeral;
-            
-            // Reset speaker to show pointing hand for practice
-            document.getElementById('practiceSpeaker').classList.remove('clicked');
-            
-            attemptCount = 0;
-            errorCount = 0;
-            createLetterBoxes(current.word);
-            createLetterBank(current.word);
-            hideFeedback();
-        }
-
-        function createLetterBoxes(word) {
-            const container = document.getElementById('letterBoxes');
-            container.innerHTML = '';
-            
-            for (let i = 0; i < word.length; i++) {
-                const box = document.createElement('div');
-                box.className = 'letter-box';
-                box.dataset.index = i;
-                box.dataset.correctLetter = word[i].toLowerCase();
-                
-                box.addEventListener('dragover', handleDragOver);
-                box.addEventListener('drop', handleDrop);
-                box.addEventListener('dragleave', handleDragLeave);
-                
-                container.appendChild(box);
+        
+        
+        
+        // ================= Helpers =================
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        const cur = () => ({ n: NUMBERS[idx][0], w: NUMBERS[idx][1] });
+        const later = (fn, ms) => { const my = qid; setTimeout(() => { if (my === qid) fn(); }, ms); };   // cancelled when the screen changes
+        function confetti(n) {
+            const cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            for (let i = 0; i < n; i++) {
+                const c = document.createElement('div'); c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length];
+                c.style.animationDuration = (2.2 + Math.random() * 2) + 's'; c.style.animationDelay = Math.random() * .6 + 's';
+                document.body.appendChild(c); setTimeout(() => c.remove(), 5000);
             }
         }
-
-        function createLetterBank(word) {
-            const container = document.getElementById('letterBank');
-            container.innerHTML = '<div class="letter-bank-title">Drag the letters:</div>';
-            
-            const letters = word.split('');
-            
-            // Fisher-Yates shuffle
-            for (let i = letters.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [letters[i], letters[j]] = [letters[j], letters[i]];
-            }
-            
-            letters.forEach((letter, index) => {
-                const letterTile = document.createElement('div');
-                letterTile.className = 'letter-tile';
-                letterTile.textContent = letter.toLowerCase();
-                letterTile.draggable = true;
-                letterTile.dataset.letter = letter.toLowerCase();
-                letterTile.dataset.id = `tile-${index}`;
-                
-                letterTile.addEventListener('dragstart', handleDragStart);
-                letterTile.addEventListener('dragend', handleDragEnd);
-                letterTile.addEventListener('click', () => {
-                    playLetterSound(letter);
-                });
-                
-                container.appendChild(letterTile);
+        function buildTracker() { $('tracker').innerHTML = NUMBERS.map(([n], i) => `<div class="chip" id="chip${i}">${n}<span class="d" id="dot${i}">☆</span></div>`).join(''); }
+        function updateStats() {
+            NUMBERS.forEach((x, i) => {
+                $('dot' + i).textContent = done[i] ? '★' : '☆';
+                $('chip' + i).className = 'chip' + (done[i] ? ' done' : '') + (i === idx && !done[i] ? ' now' : '');
             });
+            $('numIdx').textContent = Math.min(idx + 1, 10); $('spelled').textContent = totalSpelled;
+            $('step').textContent = mode === 'learn' ? 'Learn' : mode === 'spell' ? `✏️ ${Math.min(spellCount + 1, SPELL_TIMES)}/${SPELL_TIMES}` : '🏆';
+        }
+        function show(which) {
+            ['learn', 'spell'].forEach(id => $(id).classList.toggle('hidden', id !== which));
+            $('summary').classList.add('hidden'); $('again-btn').classList.add('hidden');
         }
 
-        function handleDragStart(e) {
-            draggedElement = e.target;
-            e.target.classList.add('dragging');
-            e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/html', e.target.innerHTML);
+        // ================= LEARN: see and hear the number =================
+        function learnText() { const { n, w } = cur(); return `${n}. ${w}.`; }
+        function showLearn(sayIt) {
+            stopAll(); qid++; busy = false; mode = 'learn';
+            const { n, w } = cur();
+            show('learn');
+            const num = $('learn-num'); num.textContent = n; num.style.setProperty('--nc', NUM_COLOURS[idx % NUM_COLOURS.length]);
+            num.style.animation = 'none'; void num.offsetWidth; num.style.animation = '';
+            $('learn-word').innerHTML = w.split('').map(c => `<span>${c}</span>`).join('');
+            $('hand').classList.remove('off'); $('practice-btn').classList.add('hidden');
+            feedback.textContent = ''; feedback.className = 'feedback';
+            $('bubble').innerHTML = 'Press 🔊 to hear the number. Then press <b>Let\'s Practise</b>!';
+            updateStats();
+            if (sayIt) later(playLearn, 700);
+        }
+        function playLearn() {
+            const { n, w } = cur();
+            $('hand').classList.add('off');
+            speak(String(n), () => {
+                // light up the word, then say it
+                const spans = $('learn-word').querySelectorAll('span');
+                spans.forEach((s, i) => later(() => { s.classList.add('lit'); later(() => s.classList.remove('lit'), 500); }, i * 140));
+                speak(w, () => $('practice-btn').classList.remove('hidden'), 400, 0.7);
+            }, 600, 0.7, speakerBtn);
         }
 
-        function handleDragEnd(e) {
-            e.target.classList.remove('dragging');
+        // ================= SPELL: put the letters in order =================
+        function showSpell(sayIt) {
+            stopAll(); qid++; busy = false; mode = 'spell'; errors = 0;
+            const { n } = cur();
+            show('spell');
+            const d = $('spell-num'); d.textContent = n; d.dataset.n = n;
+            d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop');
+            $('round-tag').textContent = spellCount === 0 ? 'Spell the number name' : 'Spell it one more time!';
+            $('bubble').innerHTML = 'Put the letters in the boxes to spell the number. Tap a letter in a box to take it back.';
+            buildWord(); updateStats();
+            if (sayIt) later(() => speak(`Spell ${cur().w}.`, null, 0, 0.8), 600);
         }
+        function buildWord() {
+            const { w } = cur();
+            $('boxes').innerHTML = w.split('').map((c, i) => `<button class="box" data-i="${i}" aria-label="Box ${i + 1}"></button>`).join('');
+            $('boxes').querySelectorAll('.box').forEach(b => b.addEventListener('click', () => { initAudio(); takeBack(b); }));
+            let letters = shuffle(w.split(''));
+            while (w.length > 2 && letters.join('') === w) letters = shuffle(w.split(''));   // never already in order
+            $('tiles').innerHTML = '';
+            letters.forEach(l => addTile(l));
+            feedback.textContent = ''; feedback.className = 'feedback';
+            markNext();
+        }
+        function addTile(l) {
+            const b = document.createElement('button'); b.className = 'tile'; b.textContent = l; b.dataset.l = l; b.setAttribute('aria-label', 'Letter ' + l);
+            b.addEventListener('pointerdown', e => startDrag(e, b));
+            b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); initAudio(); drop(b, null); } });
+            $('tiles').appendChild(b);
+        }
+        const boxes = () => [...$('boxes').querySelectorAll('.box')];
+        function markNext() { const e = boxes().find(b => !b.textContent); boxes().forEach(b => b.classList.toggle('next', b === e)); }
 
-        function handleDragOver(e) {
-            if (e.preventDefault) {
-                e.preventDefault();
+        // drag with mouse or finger; a quick tap puts the letter in the next empty box
+        let drag = null;
+        function startDrag(e, tile) {
+            if (busy) return;
+            initAudio(); e.preventDefault();
+            const r = tile.getBoundingClientRect();
+            drag = { tile, sx: e.clientX, sy: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false, ghost: null };
+            tile.setPointerCapture(e.pointerId);
+            tile.addEventListener('pointermove', moveDrag); tile.addEventListener('pointerup', endDrag); tile.addEventListener('pointercancel', cleanupDrag);
+        }
+        function boxAt(x, y) { return boxes().find(b => { const r = b.getBoundingClientRect(), m = 10; return !b.textContent && x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m; }); }
+        function moveDrag(e) {
+            if (!drag) return;
+            if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 8) return;
+            if (!drag.moved) {
+                drag.moved = true;
+                const g = drag.tile.cloneNode(true); g.classList.add('flying');
+                const r = drag.tile.getBoundingClientRect(); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+                document.body.appendChild(g); drag.ghost = g; drag.tile.style.opacity = '.25';
             }
-            e.dataTransfer.dropEffect = 'move';
-            e.target.classList.add('drag-over');
-            return false;
+            drag.ghost.style.left = (e.clientX - drag.dx) + 'px'; drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+            const over = boxAt(e.clientX, e.clientY); boxes().forEach(b => b.classList.toggle('over', b === over));
+        }
+        function cleanupDrag() {
+            if (!drag) return;
+            const t = drag.tile; t.style.opacity = '';
+            t.removeEventListener('pointermove', moveDrag); t.removeEventListener('pointerup', endDrag); t.removeEventListener('pointercancel', cleanupDrag);
+            if (drag.ghost) drag.ghost.remove();
+            boxes().forEach(b => b.classList.remove('over'));
+            drag = null;
+        }
+        function endDrag(e) {
+            if (!drag) return;
+            const t = drag.tile, wasDrag = drag.moved, target = boxAt(e.clientX, e.clientY);
+            cleanupDrag();
+            if (!wasDrag) drop(t, null); else if (target) drop(t, target);
+        }
+        function drop(tile, box) {
+            if (busy) return;
+            box = box || boxes().find(b => !b.textContent);
+            if (!box || box.textContent) return;
+            const l = tile.dataset.l;
+            box.textContent = l; box.classList.add('filled'); tile.remove();
+            tone([[660, 0]], 'triangle', .12, .08);
+            speak(l, null, 0, 0.6);
+            markNext();
+            if (boxes().every(b => b.textContent)) { busy = true; later(check, 650); }
+        }
+        function takeBack(box) {
+            if (busy || !box.textContent) return;
+            addTile(box.textContent); box.textContent = ''; box.className = 'box';
+            tone([[480, 0]], 'triangle', .12, .08); markNext();
         }
 
-        function handleDragLeave(e) {
-            e.target.classList.remove('drag-over');
-        }
-
-        function handleDrop(e) {
-            if (e.stopPropagation) {
-                e.stopPropagation();
-            }
-            e.preventDefault();
-            
-            const box = e.target;
-            box.classList.remove('drag-over');
-            
-            if (box.children.length === 0 && draggedElement && !isProcessing) {
-                const letter = draggedElement.dataset.letter;
-                box.textContent = letter;
-                box.classList.add('filled');
-                
-                playLetterSoundSync(letter);
-                
-                draggedElement.remove();
-                draggedElement = null;
-                
-                setTimeout(checkWord, 700);
-            }
-            
-            return false;
-        }
-
-        function checkWord() {
-            if (isProcessing) return;
-            
-            const boxes = document.querySelectorAll('.letter-box');
-            let complete = true;
-            let correct = true;
-            
-            boxes.forEach(box => {
-                if (box.textContent === '') {
-                    complete = false;
-                } else if (box.textContent !== box.dataset.correctLetter) {
-                    correct = false;
-                }
-            });
-            
-            if (complete && correct) {
-                setTimeout(() => {
-                    showSuccess();
-                }, 500);
-            } else if (complete && !correct) {
-                showIncorrectFeedback();
-            }
-        }
-
-        function showIncorrectFeedback() {
-            if (isProcessing) return;
-            isProcessing = true;
-            
-            errorCount++;
-            
-            if (errorCount >= maxErrors) {
-                showCorrectAnswer();
+        function check() {
+            const { w } = cur(), bs = boxes();
+            const typed = bs.map(b => b.textContent).join('');
+            if (typed === w) {
+                bs.forEach((b, i) => later(() => b.classList.add('good'), i * 90));
+                spellCount++; totalSpelled++;
+                const msg = praise[Math.floor(Math.random() * praise.length)];
+                feedback.textContent = `🌟 ${msg}`; feedback.className = 'feedback correct';
+                playSuccessSound(); confetti(30); updateStats();
+                speak(`${w}! ${msg}`, () => {
+                    if (spellCount < SPELL_TIMES) {
+                        feedback.textContent = "🔄 Let's spell it again!"; feedback.className = 'feedback info';
+                        speak("Let's spell it again!", () => showSpell(false), 500);
+                    } else {
+                        done[idx] = true; idx++; spellCount = 0;
+                        if (idx >= NUMBERS.length) showCompletion(); else showLearn(true);
+                    }
+                }, 900, 0.85);
             } else {
-                const feedback = document.getElementById('feedback');
-                const message = incorrectFeedback[Math.floor(Math.random() * incorrectFeedback.length)];
-                
-                feedback.textContent = message;
-                feedback.className = 'feedback show incorrect';
-                
-                speakFeedback(message, () => {
-                    setTimeout(() => {
-                        clearIncorrectLetters();
-                        isProcessing = false;
-                    }, 1500);
-                });
+                errors++;
+                bs.forEach((b, i) => { if (b.textContent !== w[i]) b.classList.add('bad'); else b.classList.add('good'); });
+                playOopsSound();
+                if (errors >= MAX_ERRORS) { showMe(); return; }
+                const msg = oops[Math.floor(Math.random() * oops.length)];
+                feedback.textContent = `🤔 ${msg}`; feedback.className = 'feedback wrong';
+                speak(msg, () => {
+                    // wrong letters go back to the letter bank, right ones stay
+                    bs.forEach((b, i) => { if (b.textContent !== w[i]) { addTile(b.textContent); b.textContent = ''; b.className = 'box'; } else b.className = 'box filled good'; });
+                    feedback.textContent = ''; feedback.className = 'feedback';
+                    markNext(); busy = false;
+                }, 500);
             }
         }
-
-        function clearIncorrectLetters() {
-            const boxes = document.querySelectorAll('.letter-box');
-            const lettersToReturn = [];
-            
-            boxes.forEach(box => {
-                if (box.textContent !== '' && box.textContent !== box.dataset.correctLetter) {
-                    lettersToReturn.push(box.textContent);
-                    box.textContent = '';
-                    box.classList.remove('filled');
-                }
-            });
-            
-            const letterBank = document.getElementById('letterBank');
-            lettersToReturn.forEach((letter, index) => {
-                const letterTile = document.createElement('div');
-                letterTile.className = 'letter-tile';
-                letterTile.textContent = letter;
-                letterTile.draggable = true;
-                letterTile.dataset.letter = letter;
-                letterTile.dataset.id = `returned-tile-${index}`;
-                
-                letterTile.addEventListener('dragstart', handleDragStart);
-                letterTile.addEventListener('dragend', handleDragEnd);
-                letterTile.addEventListener('click', () => {
-                    playLetterSound(letter);
-                });
-                
-                letterBank.appendChild(letterTile);
-            });
-            
-            hideFeedback();
+        // after 3 wrong tries: fill the boxes one letter at a time, then let the child try again
+        function showMe() {
+            const { w } = cur();
+            feedback.textContent = '👀 Watch carefully!'; feedback.className = 'feedback info';
+            speak('Watch carefully!', () => {
+                boxes().forEach(b => { b.textContent = ''; b.className = 'box'; });
+                $('tiles').innerHTML = '';
+                const bs = boxes();
+                w.split('').forEach((c, i) => later(() => { bs[i].textContent = c; bs[i].className = 'box demo'; speak(c, null, 0, 0.6); }, 400 + i * 1100));
+                later(() => speak(w, () => {
+                    feedback.textContent = '🔄 Now you try!'; feedback.className = 'feedback info';
+                    speak('Now you try!', () => { busy = false; errors = 0; buildWord(); }, 900);
+                }, 600, 0.7), 400 + w.length * 1100 + 300);
+            }, 300);
         }
 
-        function showCorrectAnswer() {
-            const current = numbers[currentIndex];
-            const feedback = document.getElementById('feedback');
-            
-            feedback.textContent = "👀 Watch carefully!";
-            feedback.className = 'feedback show helper';
-            
-            speakFeedback("Watch carefully!", () => {
-                setTimeout(() => {
-                    const boxes = document.querySelectorAll('.letter-box');
-                    boxes.forEach(box => {
-                        box.textContent = '';
-                        box.classList.remove('filled', 'auto-filled');
-                    });
-                    
-                    setTimeout(() => {
-                        fillLettersSequentially(boxes, current.word, () => {
-                            setTimeout(() => {
-                                playWordSound(current.word, () => {
-                                    setTimeout(() => {
-                                        feedback.textContent = "🔄 Now you try!";
-                                        feedback.className = 'feedback show retry';
-                                        speakFeedback("Now you try!", () => {
-                                            setTimeout(() => {
-                                                errorCount = 0;
-                                                resetCurrentNumber();
-                                                isProcessing = false;
-                                            }, 2000);
-                                        });
-                                    }, 1000);
-                                });
-                            }, 500);
-                        });
-                    }, 500);
-                }, 1500);
-            });
+        // ================= Finish =================
+        function showCompletion() {
+            stopAll(); qid++; mode = 'done'; busy = false;
+            ['learn', 'spell'].forEach(id => $(id).classList.add('hidden'));
+            updateStats();
+            feedback.textContent = '🎉 Congratulations! 🎉'; feedback.className = 'feedback correct';
+            $('summary').innerHTML = `<span class="big">🏆</span>You've learned all the number names from <b>one</b> to <b>ten</b>!<br>🌟 Great job! 🌟`;
+            $('summary').classList.remove('hidden'); $('again-btn').classList.remove('hidden');
+            $('bubble').innerHTML = 'You can spell <b>one</b> to <b>ten</b>! 🎉';
+            playLevelSound(); confetti(90);
+            speak("Congratulations! You've completed all the numbers! Great job!", null);
         }
+        function restart() { idx = 0; spellCount = 0; totalSpelled = 0; done = []; buildTracker(); showLearn(true); }
 
-        function fillLettersSequentially(boxes, word, callback) {
-            let index = 0;
-            
-            function fillNext() {
-                if (index < boxes.length) {
-                    const box = boxes[index];
-                    box.textContent = box.dataset.correctLetter;
-                    box.classList.add('auto-filled');
-                    
-                    playLetterSoundSync(box.dataset.correctLetter);
-                    
-                    index++;
-                    setTimeout(fillNext, 1200);
-                } else if (callback) {
-                    callback();
-                }
-            }
-            
-            fillNext();
-        }
+        $('learn-speaker').addEventListener('click', () => { initAudio(); stopAll(); qid++; playLearn(); });
+        $('learn-num').addEventListener('click', () => { initAudio(); stopAll(); qid++; playLearn(); });
+        $('practice-btn').addEventListener('click', () => { initAudio(); showSpell(true); });
+        $('spell-speaker').addEventListener('click', () => { initAudio(); if (!busy) speak(`${cur().n}. ${cur().w}.`, null, 0, 0.75, $('spell-speaker')); });
+        $('again-btn').addEventListener('click', () => { initAudio(); restart(); });
 
-        function showSuccess() {
-            if (isProcessing) return;
-            isProcessing = true;
-            
-            const current = numbers[currentIndex];
-            const feedback = document.getElementById('feedback');
-            const message = positiveFeedback[Math.floor(Math.random() * positiveFeedback.length)];
-            
-            feedback.textContent = message;
-            feedback.className = 'feedback show';
-            
-            playWordSound(current.word, () => {
-                setTimeout(() => {
-                    speakFeedback(message, () => {
-                        attemptCount++;
-                        
-                        if (attemptCount < maxAttempts) {
-                            setTimeout(() => {
-                                feedback.textContent = "🔄 Let's try again!";
-                                feedback.className = 'feedback show retry';
-                                speakFeedback("Let's try again!", () => {
-                                    setTimeout(() => {
-                                        resetCurrentNumber();
-                                        isProcessing = false;
-                                    }, 1500);
-                                });
-                            }, 2000);
-                        } else {
-                            setTimeout(() => {
-                                currentIndex++;
-                                
-                                // Check if we've completed all numbers
-                                if (currentIndex >= numbers.length) {
-                                    isProcessing = false;
-                                    showCompletion();
-                                } else {
-                                    isProcessing = false;
-                                    showIntroduction();
-                                }
-                            }, 2500);
-                        }
-                    });
-                }, 1000);
-            });
-        }
+        buildTracker(); showLearn(false);
+        // show the button anyway after a moment, in case speech is not available
+        setTimeout(() => { if (mode === 'learn' && !canSpeak) $('practice-btn').classList.remove('hidden'); }, 400);
 
-        function resetCurrentNumber() {
-            const current = numbers[currentIndex];
-            createLetterBoxes(current.word);
-            createLetterBank(current.word);
-            hideFeedback();
-        }
-
-        function hideFeedback() {
-            const feedback = document.getElementById('feedback');
-            feedback.className = 'feedback';
-        }
-
-        function playLetterSoundSync(letter) {
-            speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(letter);
-            utterance.rate = 0.5;
-            utterance.pitch = 1.3;
-            utterance.volume = 1;
-            speechSynthesis.speak(utterance);
-        }
-
-        function playLetterSound(letter) {
-            playLetterSoundSync(letter);
-        }
-
-        function playWordSound(word, callback) {
-            speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(word);
-            utterance.rate = 0.7;
-            utterance.pitch = 1.2;
-            utterance.volume = 1;
-            
-            if (callback) {
-                utterance.onend = callback;
-            }
-            
-            speechSynthesis.speak(utterance);
-        }
-
-        function speakFeedback(message, callback) {
-            const textOnly = message.replace(/[^\w\s!]/g, '');
-            speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(textOnly);
-            utterance.rate = 0.9;
-            utterance.pitch = 1.3;
-            utterance.volume = 1;
-            
-            if (callback) {
-                utterance.onend = callback;
-            }
-            
-            speechSynthesis.speak(utterance);
-        }
-
-        function playNumberSound() {
-            const current = numbers[currentIndex];
-            const speakerIcon = document.getElementById('practiceSpeaker');
-            speakerIcon.classList.add('playing');
-            
-            const utterance = new SpeechSynthesisUtterance(current.numeral.toString());
-            utterance.rate = 0.7;
-            utterance.pitch = 1.2;
-            utterance.volume = 1;
-            
-            utterance.onend = () => {
-                speakerIcon.classList.remove('playing');
-            };
-            
-            speechSynthesis.cancel();
-            speechSynthesis.speak(utterance);
-        }
-
-        document.getElementById('practiceSpeaker').addEventListener('click', playNumberSound);
-
-        document.getElementById('practiceSpeaker').addEventListener('click', function() {
-            this.classList.add('clicked');
-        });
-
-        // Restart button - start from beginning
-        document.getElementById('restartBtn').addEventListener('click', function() {
-            currentIndex = 0;
-            attemptCount = 0;
-            errorCount = 0;
-            isProcessing = false;
-            showIntroduction();
-        });
-
-        // Floating Home button - navigate back to index
-        document.getElementById('floatingHomeBtn').addEventListener('click', function() {
-            window.parent.location.href = '/';
-        });
-
-        // Initialize
-        showIntroduction();
+        // Browsers only allow sound after a tap: the first tap anywhere plays the first number
+        let firstTap = true;
+        document.addEventListener('pointerdown', (e) => {
+            if (!firstTap) return; firstTap = false; initAudio();
+            if (!e.target.closest('#learn-speaker, #learn-num, .nav-btn, .big-btn') && mode === 'learn' && idx === 0)
+                setTimeout(playLearn, 250);
+        }, true);
     </script>
 </body>
 </html>
