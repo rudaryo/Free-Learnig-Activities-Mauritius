@@ -9,403 +9,330 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TCBV2GCV');</script>
 <!-- End Google Tag Manager -->
 
-    
-    
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ordinal Numbers Race Game</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- font loads in the background so the board shows straight away -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #1E2A4A;
+            --wood: #8B5A2B;
+            --wood-dark: #5E3A17;
+            --wood-light: #E0A85C;
+            --frame: #C98B4B;
+            --board: #2F7D6D;
+            --board-dark: #23604F;
+            --chalk: #FFFDF2;
+            --font: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+            --n1: #FF5A5F; --n2: #FF9F1C; --n3: #FFD23F; --n4: #5BD36B; --n5: #3FA9F5;
+            --n6: #B07CFF; --n7: #FF6FB5; --n8: #2FD9C4; --n9: #FF8A3D; --n10: #7CD4FF;
         }
 
         body {
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-            background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 100%);
+            font-family: var(--font);
+            color: var(--ink);
+            background: linear-gradient(160deg, #C7F0EA 0%, #A9E3E6 55%, #9ED3EC 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 8px 14px 24px;
             overflow-x: hidden;
         }
 
+        /* ---------- Decoration row ---------- */
+        .deco { max-width: 900px; margin: 0 auto 4px; display: flex; justify-content: space-around; font-size: 1.7rem; }
+        .deco span { animation: bob 3s ease-in-out infinite; }
+        .deco span:nth-child(2n) { animation-delay: -1.5s; }
+        @keyframes bob { 50% { transform: translateY(-4px); } }
+
+        /* ---------- Top bar ---------- */
+        .topbar { max-width: 900px; margin: 0 auto 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .topbar .spacer { flex: 1; }
+        .nav-btn, .big-btn, .speaker-button, .lvl-btn {
+            font-family: var(--font); font-weight: 600; color: var(--chalk);
+            background: linear-gradient(180deg, #A06A35 0%, var(--wood) 100%);
+            border: 3px solid var(--wood-light); cursor: pointer; text-decoration: none;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.25);
+            text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: transform .15s;
+        }
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; padding: 7px 18px 7px 14px; border-radius: 14px; }
+        .nav-btn:hover, .big-btn:hover, .lvl-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active, .big-btn:active, .lvl-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood-dark); }
+
+        /* level picker (wooden tabs) */
+        .levels { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lvl-btn { font-size: 1rem; padding: 5px 12px; border-radius: 12px; }
+        .lvl-btn small { display: block; font-size: .72rem; font-weight: 500; color: #FFE9C9; text-shadow: none; }
+        .lvl-btn.on { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .lvl-btn.on small { color: #7A4A00; }
+        .lvl-btn.done::after { content: ' ⭐'; }
+
+        /* ---------- Wooden frame + chalkboard ---------- */
+        .frame {
+            max-width: 900px; margin: 0 auto; padding: 16px; border-radius: 22px;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(180deg, #DDA463 0%, var(--frame) 50%, #B97A3C 100%);
+            box-shadow: 0 10px 0 #8E5A27, 0 18px 34px rgba(30,42,74,.3), inset 0 2px 0 rgba(255,255,255,.35);
+            position: relative;
+        }
         .container {
-            max-width: 1200px;
-            margin: 0 auto;
+            border-radius: 12px; padding: 18px 22px 20px; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.10), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.06), transparent 50%),
+                linear-gradient(160deg, #3A8E7C 0%, var(--board) 45%, var(--board-dark) 100%);
+            box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), inset 0 6px 18px rgba(0,0,0,.35);
+            color: var(--chalk);
         }
-
-        h1 {
-            text-align: center;
-            color: #FF6B35;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+        .tray {
+            max-width: 900px; height: 18px; margin: 0 auto; border-radius: 0 0 12px 12px;
+            background: linear-gradient(180deg, #B97A3C, #8E5A27);
+            box-shadow: 0 6px 12px rgba(0,0,0,.25); position: relative; top: -2px;
         }
+        .tray::before { content: ''; position: absolute; left: 14%; top: 4px; width: 46px; height: 8px; border-radius: 4px; background: #FFFDF2; box-shadow: 70px 0 0 #FFD9E8, 130px 0 0 #D9F2FF; }
 
-        .instructions {
-            text-align: center;
-            font-size: 1.3em;
-            color: #2C3E50;
-            margin-bottom: 30px;
-            font-weight: bold;
+        /* ---------- Name plaque ---------- */
+        .head { display: flex; justify-content: center; }
+        .plaque {
+            display: inline-block; padding: 6px 26px 8px; border-radius: 16px;
+            background: linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3);
         }
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-align: center; }
+        h1 .ch { display: inline-block; -webkit-text-stroke: 1px rgba(0,0,0,.25); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+        .subtitle { color: #E6FFF6; font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 8px; text-align: center; opacity: .9; }
 
-        .race-track {
-            background: linear-gradient(to bottom, #90EE90 0%, #7CCD7C 100%);
-            border: 5px solid #8B4513;
-            border-radius: 20px;
-            padding: 30px 20px;
-            position: relative;
-            min-height: 500px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        /* ---------- Score plaques ---------- */
+        .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+        .pill {
+            border-radius: 14px; padding: 5px 6px; text-align: center;
+            background: linear-gradient(180deg, #A06A35, var(--wood)); border: 3px solid var(--wood-light);
+            box-shadow: 0 4px 0 var(--wood-dark);
         }
+        .pill .label { font-size: .95rem; color: #FFE9C9; font-weight: 500; }
+        .pill .value { font-size: clamp(1.4rem, 4.2vw, 1.9rem); font-weight: 700; color: #FFD23F; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 
-        .finish-line {
-            position: absolute;
-            right: 20px;
-            top: 0;
-            bottom: 0;
-            width: 80px;
-            background: repeating-linear-gradient(
-                45deg,
-                #000,
-                #000 10px,
-                #FFF 10px,
-                #FFF 20px
-            );
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* ---------- Level box with tracker ---------- */
+        .level-box {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            border: 2px dashed rgba(255,255,255,.45); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px;
+            background: rgba(255,255,255,.06);
         }
+        .level-name { font-weight: 600; font-size: 1.1rem; color: var(--chalk); white-space: nowrap; }
+        .tracker { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; flex: 1; }
+        .chip { min-width: 40px; padding: 2px 6px; border-radius: 10px; text-align: center; border: 2px solid rgba(255,255,255,.4); background: rgba(0,0,0,.15); font-weight: 600; line-height: 1.1; }
+        .chip .d { display: block; font-size: .7rem; letter-spacing: 1px; color: rgba(255,255,255,.45); }
+        .chip.half .d { color: #FFE45C; }
+        .chip.done { border-color: #FFE45C; background: rgba(255,228,92,.18); }
+        .chip.done .d { color: #FFE45C; }
 
-        .finish-flag {
-            position: absolute;
-            top: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 3em;
-            animation: wave 1s ease-in-out infinite;
+        /* ---------- Listen area ---------- */
+        .listen { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 6px 0 2px; }
+        .question { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 600; color: var(--chalk); text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .speaker-button { width: 46px; height: 46px; border-radius: 14px; font-size: 1.3rem; flex: none; }
+        .speaker-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-dark); }
+
+        /* the big wooden play button */
+        .play-btn {
+            width: clamp(120px, min(26vw, 22vh), 170px); height: clamp(120px, min(26vw, 22vh), 170px);
+            border-radius: 50%; cursor: pointer; position: relative; flex: none;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+                radial-gradient(circle at 35% 30%, #B57A42 0%, var(--wood) 60%, #6E431D 100%);
+            border: 5px solid var(--wood-light);
+            box-shadow: 0 8px 0 var(--wood-dark), 0 12px 20px rgba(0,0,0,.3), inset 0 3px 0 rgba(255,255,255,.25);
+            display: grid; place-items: center; transition: transform .15s;
         }
-
-        @keyframes wave {
-            0%, 100% { transform: translateX(-50%) rotate(-5deg); }
-            50% { transform: translateX(-50%) rotate(5deg); }
+        .play-btn:hover { transform: translateY(-3px) scale(1.03); }
+        .play-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--wood-dark); }
+        .play-btn .tri {
+            width: 0; height: 0; margin-left: 10px;
+            border-left: 46px solid #FFE45C; border-top: 28px solid transparent; border-bottom: 28px solid transparent;
+            filter: drop-shadow(0 3px 0 rgba(0,0,0,.35));
         }
+        .play-btn .ear { position: absolute; top: -10px; right: -14px; font-size: 2.2rem; animation: wiggle 2s ease-in-out infinite; }
+        @keyframes wiggle { 50% { transform: rotate(14deg); } }
+        .play-btn.speaking { animation: ring 1s ease-in-out infinite; }
+        .play-btn.waiting { animation: glow 1.4s ease-in-out infinite; }
+        @keyframes ring { 50% { box-shadow: 0 0 0 12px rgba(255,228,92,.35), 0 8px 0 var(--wood-dark); } }
+        @keyframes glow { 50% { box-shadow: 0 0 0 10px rgba(155,245,176,.35), 0 8px 0 var(--wood-dark); transform: scale(1.04); } }
 
-        .lane {
-            margin: 20px 0;
-            height: 80px;
-            position: relative;
-            border-bottom: 3px dashed #8B7355;
+        .number-display {
+            --nc: var(--chalk);
+            width: clamp(110px, min(24vw, 20vh), 160px); height: clamp(110px, min(24vw, 20vh), 160px);
+            border-radius: 22px; display: grid; place-items: center;
+            font-size: clamp(3.8rem, min(13vw, 11vh), 6rem); font-weight: 700; line-height: 1;
+            color: var(--nc); background: rgba(255,255,255,.08);
+            border: 4px dashed rgba(255,255,255,.55);
+            -webkit-text-stroke: 3px rgba(0,0,0,.35); paint-order: stroke fill;
+            text-shadow: 0 5px 0 rgba(0,0,0,.35);
         }
+        .number-display.q { color: rgba(255,253,242,.55); -webkit-text-stroke: 0; }
+        .number-display.pop { animation: pop .6s ease-out; }
+        @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); } 60% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1); } }
+        [data-n="1"] { --nc: var(--n1); } [data-n="2"] { --nc: var(--n2); } [data-n="3"] { --nc: var(--n3); } [data-n="4"] { --nc: var(--n4); } [data-n="5"] { --nc: var(--n5); }
+        [data-n="6"] { --nc: var(--n6); } [data-n="7"] { --nc: var(--n7); } [data-n="8"] { --nc: var(--n8); } [data-n="9"] { --nc: var(--n9); } [data-n="10"] { --nc: var(--n10); }
 
-        .animal {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 3em;
-            transition: left 2s ease-in-out;
-            cursor: pointer;
-            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
-        }
+        .hint { text-align: center; color: #E6FFF6; font-size: 1.05rem; min-height: 1.4em; margin-top: 6px; }
+        .hint b { color: #FFE45C; }
+        .feedback { text-align: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; min-height: 1.5em; margin: 4px 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+        .feedback.correct { color: #9BF5B0; }
+        .feedback.wrong { color: #FFB3B3; }
+        .feedback.info { color: #FFE45C; font-size: clamp(1.2rem, 4vw, 1.6rem); }
 
-        .animal:hover {
-            transform: translateY(-50%) scale(1.2);
-        }
-
-        .position-badge {
-            position: absolute;
-            top: 50%;
-            right: -90px;
-            transform: translateY(-50%);
-            background: #FF6B35;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 1.2em;
-            border: 3px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            white-space: nowrap;
-        }
-
-        .controls {
-            text-align: center;
-            margin: 30px 0;
-        }
-
-        .btn {
-            background: #4CAF50;
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 1.3em;
-            border-radius: 50px;
-            cursor: pointer;
-            margin: 10px;
-            font-weight: bold;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-            transition: all 0.3s;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-        }
-
-        .btn:active {
-            transform: translateY(0);
-        }
-
-        .btn-race {
-            background: #FF6B35;
-        }
-
-        .btn-reset {
-            background: #3498DB;
-        }
-
-        .question-section {
-            background: white;
-            border-radius: 20px;
-            padding: 25px;
-            margin: 30px 0;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-        }
-
-        .question {
-            font-size: 1.5em;
-            color: #2C3E50;
-            margin-bottom: 20px;
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
+        /* ---------- Wooden number tiles ---------- */
+        .options { display: grid; gap: 14px; margin: 8px auto 4px; justify-content: center; }
+        .options.n3 { grid-template-columns: repeat(3, minmax(90px, 130px)); }
+        .options.n5 { grid-template-columns: repeat(5, minmax(80px, 120px)); }
+        .options.n8 { grid-template-columns: repeat(4, minmax(80px, 120px)); }
+        .options.n10 { grid-template-columns: repeat(5, minmax(70px, 108px)); gap: 12px; }
         .option-btn {
-            background: #ECF0F1;
-            border: 4px solid #BDC3C7;
-            padding: 20px;
-            font-size: 1.3em;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: bold;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-family: var(--font); font-size: clamp(2.2rem, 6.5vw, 3.2rem); font-weight: 700; line-height: 1;
+            aspect-ratio: 1 / 1; border-radius: 16px; cursor: pointer; position: relative;
+            color: var(--chalk); -webkit-text-stroke: 2px rgba(0,0,0,.35); paint-order: stroke fill;
+            text-shadow: 0 4px 0 rgba(0,0,0,.4);
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+                linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 7px 0 var(--wood-dark), 0 10px 16px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.2);
+            transition: transform .15s, box-shadow .15s, opacity .2s;
         }
+        .option-btn:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 11px 0 var(--wood-dark), 0 14px 20px rgba(0,0,0,.3); }
+        .option-btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 var(--wood-dark); }
+        .option-btn:disabled { cursor: default; }
+        .options.locked .option-btn:not(.correct):not(.wrong) { opacity: .5; }
+        .option-btn.correct { color: #FFE45C; border-color: #FFE45C; box-shadow: 0 0 0 5px rgba(255,228,92,.6), 0 0 22px 6px rgba(255,228,92,.55), 0 7px 0 var(--wood-dark); animation: celebrate .6s ease; }
+        .option-btn.correct::after { content: '✔'; position: absolute; top: 2px; right: 6px; font-size: 1rem; color: #9BF5B0; -webkit-text-stroke: 0; text-shadow: none; }
+        .option-btn.wrong { border-color: #FF5A5F; box-shadow: 0 0 0 5px rgba(255,90,95,.55), 0 7px 0 var(--wood-dark); animation: shake .5s ease; opacity: .55; }
+        @keyframes celebrate { 25% { transform: scale(1.15) rotate(-8deg); } 75% { transform: scale(1.15) rotate(8deg); } }
+        @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+        .option-btn:focus-visible, .nav-btn:focus-visible, .speaker-button:focus-visible, .big-btn:focus-visible, .play-btn:focus-visible, .lvl-btn:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
 
-        .option-btn:hover {
-            background: #D5DBDB;
-            transform: scale(1.05);
-        }
+        /* ---------- Buttons under the tiles ---------- */
+        .button-container { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .big-btn { font-size: clamp(1.1rem, 3vw, 1.35rem); border-radius: 14px; padding: 10px 26px; }
+        .next-btn, .again-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .hidden { display: none !important; }
 
-        .option-btn.correct {
-            background: #2ECC71;
-            border-color: #27AE60;
-            color: white;
-            animation: celebrate 0.5s;
-        }
+        .summary { text-align: center; color: var(--chalk); font-size: clamp(1.1rem, 3.5vw, 1.4rem); line-height: 1.7; margin: 10px 0 6px; }
+        .summary b { color: #FFE45C; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1.2; display: block; animation: pop .7s ease-out; }
+        .summary .trophy-stars { font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: 4px; }
 
-        .option-btn.wrong {
-            background: #E74C3C;
-            border-color: #C0392B;
-            color: white;
-            animation: shake 0.5s;
-        }
+        /* confetti */
+        .confetti { position: fixed; top: -20px; width: 12px; height: 16px; border-radius: 3px; pointer-events: none; z-index: 50; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
-        @keyframes celebrate {
-            0%, 100% { transform: scale(1); }
-            25% { transform: scale(1.1) rotate(-5deg); }
-            75% { transform: scale(1.1) rotate(5deg); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-
-        .score-board {
-            background: #34495E;
-            color: white;
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-            font-size: 1.5em;
-            margin-bottom: 20px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-
-        .score {
-            font-size: 2em;
-            color: #F1C40F;
-            font-weight: bold;
-        }
-
-        .celebration {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 5em;
-            animation: pop 0.5s;
-            pointer-events: none;
-            z-index: 1000;
-        }
-
-        @keyframes pop {
-            0% { transform: translate(-50%, -50%) scale(0); }
-            50% { transform: translate(-50%, -50%) scale(1.3); }
-            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
-        }
-
-        .hidden {
-            display: none;
-        }
+        /* ---------- Dodo helper ---------- */
+        .helper { max-width: 900px; margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .helper svg { width: 70px; height: auto; flex: none; }
+        .bubble { position: relative; background: #fff; border-radius: 18px; padding: 10px 18px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .bubble::before { content: ''; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
 
         @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-
-            h1 {
-                font-size: 1.6em;
-                margin-bottom: 8px;
-            }
-
-            .instructions {
-                font-size: 1em;
-                margin-bottom: 15px;
-            }
-
-            .score-board {
-                padding: 12px;
-                font-size: 1.2em;
-                margin-bottom: 15px;
-            }
-
-            .score {
-                font-size: 1.6em;
-            }
-
-            .race-track {
-                padding: 20px 10px;
-                min-height: 350px;
-            }
-
-            .lane {
-                margin: 15px 0;
-                height: 60px;
-            }
-
-            .animal {
-                font-size: 2.2em;
-            }
-
-            .position-badge {
-                font-size: 0.8em;
-                padding: 4px 8px;
-                right: -70px;
-            }
-
-            .finish-line {
-                width: 40px;
-                right: 10px;
-            }
-
-            .finish-flag {
-                font-size: 1.5em;
-                top: -40px;
-            }
-
-            .controls {
-                margin: 20px 0;
-            }
-
-            .btn {
-                padding: 12px 25px;
-                font-size: 1em;
-                margin: 5px;
-            }
-
-            .question-section {
-                padding: 15px;
-                margin: 20px 0;
-            }
-
-            .question {
-                font-size: 1.1em;
-                margin-bottom: 15px;
-            }
-
-            .option-btn {
-                font-size: 0.9em;
-                padding: 12px 8px;
-            }
-
-            /* Specific adjustments for fill-in-blank sections */
-            .question-section > div > div:first-child {
-                font-size: 1.1em !important;
-            }
-
-            .question-section > div > div:last-child {
-                grid-template-columns: repeat(5, 1fr) !important;
-                gap: 5px !important;
-            }
+            .options.n3, .options.n5, .options.n8 { grid-template-columns: repeat(3, minmax(70px, 1fr)); }
+            .options.n10 { grid-template-columns: repeat(5, minmax(48px, 1fr)); gap: 8px; }
+            .options.n10 .option-btn { font-size: 1.8rem; border-width: 3px; border-radius: 12px; }
+            .frame { padding: 10px; }
+            .container { padding: 14px 12px 16px; }
+            .plaque { padding: 5px 14px 7px; }
+            .deco { font-size: 1.3rem; }
+            .button-container { flex-direction: column; align-items: center; }
+            .big-btn { width: 100%; max-width: 320px; }
+            .chip { min-width: 30px; font-size: .9rem; }
+            .level-box { justify-content: center; }
         }
+        @media (max-width: 420px) { .status .label { font-size: .8rem; } .lvl-btn { font-size: .9rem; padding: 4px 9px; } }
+        @media (max-height: 940px) and (min-width: 769px) { .helper { display: none; } }
+        @media (max-height: 820px) and (min-width: 769px) {
+            body { padding-top: 4px; }
+            .deco { font-size: 1.3rem; margin-bottom: 0; }
+            .topbar { margin-bottom: 6px; }
+            .frame { padding: 12px; }
+            .container { padding: 12px 22px 14px; }
+            h1 { font-size: 1.6rem; }
+            .status { margin: 8px 0 6px; }
+            .pill { padding: 2px 6px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+            .pill .value { font-size: 1.4rem; }
+            .level-box { padding: 5px 14px; margin-bottom: 6px; }
+            .play-btn, .number-display { width: 112px; height: 112px; }
+            .number-display { font-size: 4rem; }
+            .options.n3 { grid-template-columns: repeat(3, minmax(90px, 104px)); }
+            .options.n5 { grid-template-columns: repeat(5, minmax(80px, 100px)); }
+            .options.n8 { grid-template-columns: repeat(4, minmax(80px, 96px)); }
+            .options.n10 { grid-template-columns: repeat(5, minmax(70px, 88px)); gap: 10px; }
+            .big-btn { padding: 6px 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    
+        
+        
+        .level-box .progress { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .level-box .bar { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; border: 2px solid rgba(255,255,255,.5); }
+        .level-box .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE45C, #FFB627); border-radius: 999px; transition: width .5s; }
 
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.4em;
-            }
+        
+        
+        /* ---------- Race track ---------- */
+        .track { position: relative; border-radius: 18px; padding: 10px 0; margin: 8px auto 0; max-width: 820px;
+                 background: linear-gradient(180deg, #D9674A, #C4553A); border: 5px solid var(--wood-light); box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3); overflow: hidden; }
+        .start-line { position: absolute; top: 0; bottom: 0; left: 64px; width: 4px; background: rgba(255,255,255,.85); }
+        .finish { position: absolute; top: 0; bottom: 0; right: 16px; width: 34px;
+                  background: repeating-conic-gradient(#222 0 25%, #fff 0 50%) 0 0 / 17px 17px; box-shadow: -3px 0 0 rgba(0,0,0,.2); }
+        .lane { position: relative; height: clamp(52px, 8vw, 70px); border-bottom: 3px dashed rgba(255,255,255,.6); }
+        .lane:last-of-type { border-bottom: none; }
+        .lane-no { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 46px; text-align: center; font-weight: 700; color: #fff; font-size: .85rem; text-shadow: 0 1px 0 rgba(0,0,0,.3); }
+        .runner { position: absolute; top: 50%; left: 64px; transform: translate(-30%, -50%); font-size: clamp(2.2rem, 5.6vw, 3.2rem); line-height: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+        .runner .face { display: inline-block; transform: scaleX(-1); }   /* the animals face the finish line */
+        .runner.running .face { animation: hop .28s ease-in-out infinite alternate; }
+        @keyframes hop { to { transform: scaleX(-1) translateY(-7px) rotate(-6deg); } }
+        .runner.say { animation: sayRunner .8s ease-in-out; filter: drop-shadow(0 0 6px #FFE45C) drop-shadow(0 0 14px rgba(255,190,0,.95)); }
+        @keyframes sayRunner { 0% { transform: translate(-30%, -50%) scale(1); } 40% { transform: translate(-30%, -50%) scale(.55); } 75% { transform: translate(-30%, -50%) scale(1.18); } 100% { transform: translate(-30%, -50%) scale(1); } }
+        .runner .tag { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); font-size: .8rem; font-weight: 700; color: #5E3A17; background: #FFE45C;
+                       border-radius: 999px; padding: 0 8px; white-space: nowrap; opacity: 0; transition: opacity .3s; }
+        .runner.show-tag .tag { opacity: 1; }
+        .go-row { display: flex; gap: 12px; justify-content: center; margin-top: 12px; }
+        .go-btn { color: #fff; background: linear-gradient(180deg, #FF8A5B, #E5532E); border-color: #FFD3C2; box-shadow: 0 5px 0 #A8381C, 0 8px 14px rgba(0,0,0,.25); }
 
-            .instructions {
-                font-size: 0.9em;
-            }
-
-            .animal {
-                font-size: 1.8em;
-            }
-
-            .position-badge {
-                font-size: 0.7em;
-                padding: 3px 6px;
-                right: -60px;
-            }
-
-            .race-track {
-                min-height: 300px;
-            }
-
-            .lane {
-                height: 50px;
-                margin: 12px 0;
-            }
-
-            .btn {
-                padding: 10px 20px;
-                font-size: 0.95em;
-            }
-
-            .question-section > div > div:first-child {
-                font-size: 1em !important;
-                margin-bottom: 10px !important;
-            }
-
-            .option-btn {
-                font-size: 0.8em;
-                padding: 10px 5px;
-            }
+        /* ---------- Fill in the blanks ---------- */
+        .blanks { display: grid; gap: 10px; max-width: 760px; margin: 12px auto 0; }
+        .sent { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 10px 12px; border-radius: 16px; background: rgba(0,0,0,.14); border: 2px dashed rgba(255,253,242,.3); }
+        .sent .txt { color: var(--chalk); font-weight: 600; font-size: clamp(1.15rem, 3.4vw, 1.45rem); display: flex; align-items: center; gap: 8px; min-width: 230px; }
+        .sent .txt .em { font-size: 1.7em; line-height: 1; }
+        .sent .blank { display: inline-grid; place-items: center; min-width: 66px; height: 44px; border-radius: 10px; border: 3px dashed #FFE45C; color: #FFE45C; font-weight: 700; }
+        .sent .blank.filled { border-style: solid; background: rgba(255,228,92,.15); }
+        .ords { display: flex; gap: 6px; }
+        .ord-btn { min-width: 54px; height: 46px; border-radius: 12px; font-family: var(--font); font-weight: 700; font-size: 1.15rem; cursor: pointer; padding: 0 6px;
+                   color: #5E3A17; background: linear-gradient(180deg, #FFFDF2, #F1E4C3); border: 3px solid #E7D3A2; box-shadow: 0 4px 0 #B89A5E; transition: transform .12s; }
+        .ord-btn:hover { transform: translateY(-2px); }
+        .ord-btn.picked { background: linear-gradient(180deg, #FFE45C, #FFB627); border-color: #FFF6C4; box-shadow: 0 4px 0 #C68400; }
+        .ord-btn.right { background: linear-gradient(180deg, #9BF5B0, #4CC36A); border-color: #E3FFE9; box-shadow: 0 4px 0 #2E8B47; color: #1E5631; }
+        .ord-btn.wrongpick { background: linear-gradient(180deg, #FF9A9A, #E5484D); border-color: #FFD0D0; box-shadow: 0 4px 0 #A92D31; color: #fff; animation: shake .5s ease; }
+        .ord-btn:disabled { cursor: default; }
+        .sent.good { border-color: #9BF5B0; background: rgba(155,245,176,.12); }
+        .sent.bad { border-color: #FF8A8A; background: rgba(255,90,95,.12); }
+        .sent.say { box-shadow: 0 0 0 4px #FFE45C, 0 0 18px 4px rgba(255,228,92,.5); }
+        .check-btn { color: #1E5631; text-shadow: none; background: linear-gradient(180deg, #9BF5B0, #4CC36A); border-color: #E3FFE9; box-shadow: 0 5px 0 #2E8B47, 0 8px 14px rgba(0,0,0,.25); }
+        .big-btn:disabled { opacity: .5; cursor: default; transform: none; }
+        @media (max-width: 768px) {
+            .start-line { left: 40px; } .lane-no { width: 30px; left: 4px; font-size: .7rem; }
+            .runner { left: 40px; }
+            .finish { width: 22px; right: 8px; background-size: 11px 11px; }
+            .sent { gap: 6px; padding: 8px 6px; }
+            .sent .txt { min-width: 0; font-size: 1.1rem; }
+            .ord-btn { min-width: 50px; height: 42px; font-size: 1rem; }
+            .button-container { flex-direction: row; }
+            .button-container .big-btn { width: auto; flex: 1 1 0; padding: 10px 8px; }
         }
     </style>
 </head>
@@ -415,313 +342,295 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-    
-    
-    
+    <div class="deco" aria-hidden="true"><span>🏁</span><span>🐰</span><span>🥇</span><span>🐱</span><span>🥈</span><span>🐶</span><span>🥉</span><span>🐑</span><span>🐌</span></div>
+
+    <div class="topbar">
+        <a class="nav-btn" href="../grade-1-math-index.html" aria-label="Back to Maths"><span>◀</span><span>Maths</span></a>
+    </div>
+
+    <div class="frame">
     <div class="container">
-        <h1>🏁 Ordinal Numbers Race! 🏁</h1>
-        <div class="instructions">Watch the animals race and learn their positions!</div>
-        
-        <div class="score-board">
-            <div>Score: <span class="score" id="score">0</span> / <span id="total">0</span></div>
+        <div class="head"><div class="plaque"><h1 id="title">Animal Race</h1></div></div>
+        <div class="subtitle">Watch the animals race, then say who came first, second, third…</div>
+
+        <div class="status">
+            <div class="pill"><div class="label">🏁 Race</div><div class="value" id="race-no">1</div></div>
+            <div class="pill"><div class="label">⭐ Score</div><div class="value"><span id="score">0</span> / <span id="total">0</span></div></div>
+            <div class="pill"><div class="label">🏆 Perfect races</div><div class="value" id="perfect">0</div></div>
         </div>
 
-        <div class="race-track">
-            <div class="finish-line">
-                <div class="finish-flag">🏁</div>
+        <div class="game-area">
+            <div class="question"><span id="question">Press Start Race to begin!</span><button class="speaker-button" id="speaker" aria-label="Hear the instructions">🔊</button></div>
+            <div class="track" id="track" aria-label="Race track">
+                <div class="start-line"></div><div class="finish"></div>
             </div>
-
-            <div class="lane" id="lane1">
-                <div class="animal" data-animal="rabbit">🐰</div>
+            <div class="go-row">
+                <button class="big-btn go-btn" id="go-btn">🏃 Start Race!</button>
             </div>
-            <div class="lane" id="lane2">
-                <div class="animal" data-animal="cat">🐱</div>
-            </div>
-            <div class="lane" id="lane3">
-                <div class="animal" data-animal="dog">🐶</div>
-            </div>
-            <div class="lane" id="lane4">
-                <div class="animal" data-animal="sheep">🐑</div>
-            </div>
-            <div class="lane" id="lane5">
-                <div class="animal" data-animal="snail">🐌</div>
+            <div class="blanks hidden" id="blanks"></div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="button-container">
+                <button class="big-btn check-btn hidden" id="check-btn" disabled>✔ Check My Answers</button>
+                <button class="big-btn next-btn hidden" id="again-btn">🔄 Race Again</button>
             </div>
         </div>
+    </div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
 
-        <div class="controls">
-            <button class="btn btn-race" onclick="startRace()">🏃 Start Race!</button>
-            <button class="btn btn-reset" onclick="resetRace()">🔄 Reset</button>
-        </div>
-
-        <div class="question-section" id="questionSection">
-            <div class="question" id="question">Click "Start Race" to begin!</div>
-            <div class="options" id="options"></div>
-        </div>
+    <div class="helper" aria-hidden="true">
+        <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68 140 L64 160 M64 160 L54 164 M64 160 L72 165" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 140 L100 160 M100 160 L90 165 M100 160 L110 164" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M122 100 Q150 85 146 108 Q156 104 150 124 Q134 120 122 112 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/>
+            <ellipse cx="84" cy="108" rx="46" ry="40" fill="#8FA4C2"/>
+            <ellipse cx="78" cy="118" rx="28" ry="24" fill="#B7C6DB"/>
+            <path d="M60 86 Q52 60 62 40 Q74 26 92 32 Q102 40 96 58 Q90 72 96 86 Z" fill="#8FA4C2"/>
+            <path d="M66 42 Q34 40 22 56 Q18 66 30 66 Q32 58 42 58 Q56 58 68 56 Z" fill="#F5C64A"/>
+            <circle cx="78" cy="44" r="9" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#1E2A4A"/><circle cx="82" cy="43" r="1.8" fill="#fff"/>
+            <circle cx="86" cy="58" r="5" fill="#F7A1B0" opacity=".7"/>
+            <path d="M62 98 Q34 70 30 52 Q48 62 58 74 Q60 64 66 60 Q70 80 72 98 Z" fill="#6F86A8"/>
+        </svg>
+        <div class="bubble" id="bubble">The one nearest the <b>finish line</b> 🏁 is <b>first</b>. Then second, third, fourth and fifth!</div>
     </div>
 
     <script>
-        let score = 0;
-        let totalQuestions = 0;
-        let raceFinished = false;
-        let positions = [];
+        // Colourful title letters
+        (function () {
+            const t = document.getElementById('title'), cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            let k = 0;
+            t.innerHTML = t.textContent.split('').map(c => c === ' ' ? ' ' : `<span class="ch" style="color:${cols[k++ % cols.length]}">${c}</span>`).join('');
+        })();
 
-        const animals = [
-            { emoji: '🐰', name: 'rabbit', label: 'Rabbit' },
-            { emoji: '🐱', name: 'cat', label: 'Cat' },
-            { emoji: '🐶', name: 'dog', label: 'Dog' },
-            { emoji: '🐑', name: 'sheep', label: 'Lamb' },
-            { emoji: '🐌', name: 'snail', label: 'Snail' }
+        // ================= Settings (same 5 animals as before) =================
+        const ANIMALS = [
+            { e: '🐰', name: 'rabbit' }, { e: '🐱', name: 'cat' }, { e: '🐶', name: 'dog' }, { e: '🐑', name: 'lamb' }, { e: '🐌', name: 'snail' }
         ];
+        const ORD = ['first', 'second', 'third', 'fourth', 'fifth'];
+        const ORD_SHORT = ['1st', '2nd', '3rd', '4th', '5th'];
+        const FINAL = [0.88, 0.70, 0.52, 0.34, 0.16];   // how far along the track each place ends (1st is at the finish line)
+        const RACE_MS = 4200;
 
-        const ordinalWords = ['1st', '2nd', '3rd', '4th', '5th'];
-        const ordinalFull = ['first', 'second', 'third', 'fourth', 'fifth'];
+        let place = {}, picks = {}, raceNo = 1, score = 0, total = 0, perfect = 0, state = 'ready';
+        let busy = false, waitTimer = null, speechToken = 0, qid = 0;
+        const $ = id => document.getElementById(id);
+        const feedback = $('feedback'), speakerBtn = $('speaker'), track = $('track');
 
-        function speak(text) {
-            if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.rate = 0.9;
-                utterance.pitch = 1.2;
-                utterance.volume = 1;
-                speechSynthesis.speak(utterance);
+        // ================= Sounds =================
+        let audioContext = null;
+        function initAudio() {
+            try { if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                  if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {}
+        }
+        function tone(notes, type, vol, len) {
+            initAudio(); if (!audioContext) return;
+            const now = audioContext.currentTime, o = audioContext.createOscillator(), g = audioContext.createGain();
+            o.connect(g); g.connect(audioContext.destination); o.type = type;
+            notes.forEach(([f, t]) => o.frequency.setValueAtTime(f, now + t));
+            g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.01, now + len);
+            o.start(now); o.stop(now + len);
+        }
+        const playSuccessSound = () => { tone([[523.25, 0], [659.25, .1], [783.99, .2]], 'sine', .3, .4);
+                                         tone([[659.25, 0], [783.99, .1], [1046.5, .2]], 'triangle', .15, .4); };
+        const playOopsSound    = () => tone([[392.00, 0], [349.23, .15]], 'sine', .2, .3);
+        const playLevelSound   = () => { [0, .15, .3, .45].forEach((t, i) => setTimeout(() => tone([[[523.25, 659.25, 783.99, 1046.5][i], 0]], 'triangle', .25, .35), t * 1000)); };
+
+        // ================= Speech =================
+        const canSpeak = 'speechSynthesis' in window;
+        function englishVoice() {
+            if (!canSpeak) return null;
+            const v = speechSynthesis.getVoices();
+            return v.find(x => /^en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+        }
+        if (canSpeak) speechSynthesis.onvoiceschanged = () => {};
+        function clean(text) { return text.replace(/[^\w\s!?.,'-]/g, '').replace(/\s+/g, ' ').trim(); }
+        // Speak, then call `done` once the words have really finished (+ a pause), so feedback is never cut off.
+        function speak(text, done, pause = 0, rate = 0.9, btn = null) {
+            const token = ++speechToken;
+            let finished = false;
+            const started = Date.now(), minTime = 600 + clean(text).length * 65 / rate;   // some phones report 'finished' too early
+            if (btn) btn.classList.add('speaking');
+            const finish = () => {
+                if (finished || token !== speechToken) return;
+                const left = minTime - (Date.now() - started);
+                if (left > 50) { waitTimer = setTimeout(finish, left); return; }
+                finished = true; speakerBtn.classList.remove('speaking');
+                if (done) waitTimer = setTimeout(done, pause);
+            };
+            const words = clean(text).split(' ').length;
+            const backup = 1200 + words * 520 / rate;
+            if (!canSpeak) { waitTimer = setTimeout(finish, Math.min(backup, 900)); return; }
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(clean(text));
+            const v = englishVoice(); if (v) u.voice = v;
+            u.lang = v ? v.lang : 'en-GB'; u.rate = rate; u.pitch = 1.1; u.volume = 1;
+            u.onend = finish; u.onerror = finish;
+            waitTimer = setTimeout(finish, backup);
+            // Chrome can drop speech that starts right after cancel(), so wait a moment
+            setTimeout(() => { if (token !== speechToken) return; try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { finish(); } }, 80);
+        }
+        function stopAll() { clearTimeout(waitTimer); speechToken++; if (canSpeak) speechSynthesis.cancel(); speakerBtn.classList.remove('speaking'); }
+
+        // ================= Shapes (drawn in SVG so they look the same everywhere) =================
+        function shapeSVG(type, colour) {
+            const st = `fill="${colour}" stroke="rgba(0,0,0,.35)" stroke-width="3"`;
+            const inner = {
+                circle:    `<circle cx="50" cy="50" r="42" ${st}/>`,
+                square:    `<rect x="10" y="10" width="80" height="80" rx="6" ${st}/>`,
+                triangle:  `<path d="M50 8 L94 90 L6 90 Z" stroke-linejoin="round" ${st}/>`,
+                rectangle: `<rect x="2" y="26" width="96" height="48" rx="6" ${st}/>`,
+                dot:       `<circle cx="50" cy="50" r="22" ${st}/>`
+            }[type];
+            return `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}<ellipse cx="38" cy="32" rx="12" ry="7" fill="rgba(255,255,255,.35)"/></svg>`;
+        }
+
+        
+        
+        
+        
+        
+        
+        // ================= Helpers =================
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        const cap = w => w[0].toUpperCase() + w.slice(1);
+        function confetti(n) {
+            const cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            for (let i = 0; i < n; i++) {
+                const d = document.createElement('div'); d.className = 'confetti';
+                d.style.left = Math.random() * 100 + 'vw'; d.style.background = cols[i % cols.length];
+                d.style.animationDuration = (2.2 + Math.random() * 2) + 's'; d.style.animationDelay = Math.random() * .6 + 's';
+                document.body.appendChild(d); setTimeout(() => d.remove(), 5000);
             }
         }
+        function glow(el) { el.classList.remove('say'); void el.offsetWidth; el.classList.add('say'); setTimeout(() => el.classList.remove('say'), 850); }
+        function instructionText() {
+            return state === 'ready' ? 'Press start race. Watch the animals race to the finish line!'
+                 : state === 'answer' ? 'The race is finished! Who came first, second, third, fourth and fifth? Fill in the blanks.'
+                 : 'Press race again for a new race!';
+        }
+        function updateStats() { $('race-no').textContent = raceNo; $('score').textContent = score; $('total').textContent = total; $('perfect').textContent = perfect; }
+
+        // ================= Track =================
+        function buildTrack() {
+            track.querySelectorAll('.lane').forEach(l => l.remove());
+            ANIMALS.forEach((a, i) => {
+                const lane = document.createElement('div'); lane.className = 'lane';
+                lane.innerHTML = `<span class="lane-no">${cap(a.name)}</span><div class="runner" id="run-${a.name}"><span class="face">${a.e}</span><span class="tag"></span></div>`;
+                track.appendChild(lane);
+            });
+        }
+        // how far (in px) a runner can go: from the start line to the finish line
+        function trackSpan() { const w = track.clientWidth, start = innerWidth <= 768 ? 40 : 64, finishX = w - (innerWidth <= 768 ? 30 : 50); return { start, len: finishX - start }; }
+        function setPos(a, f) { const { start, len } = trackSpan(); $('run-' + a.name).style.left = (start + f * len) + 'px'; }
 
         function startRace() {
-            raceFinished = false;
-            document.getElementById('questionSection').classList.add('hidden');
-            
-            speak("Get ready! The race is starting!");
-
-            // Generate clear, evenly-spaced positions with winner touching finish line
-            // 1st place: 85% (at finish line), 2nd: 68%, 3rd: 51%, 4th: 34%, 5th: 17%
-            const fixedDistances = [85, 68, 51, 34, 17];
-            
-            // Shuffle animals to get random winners
-            const shuffledAnimals = [...animals].sort(() => Math.random() - 0.5);
-            
-            positions = shuffledAnimals.map((animal, idx) => ({
-                animal: animal,
-                distance: fixedDistances[idx]
-            }));
-
-            // Animate animals
-            const animalElements = document.querySelectorAll('.animal');
-            animalElements.forEach((elem, idx) => {
-                const animalData = animals.find(a => a.name === elem.getAttribute('data-animal'));
-                const position = positions.findIndex(p => p.animal.name === animalData.name);
-                const distance = positions[position].distance;
-                
-                // Remove old badge
-                const oldBadge = elem.parentElement.querySelector('.position-badge');
-                if (oldBadge) oldBadge.remove();
-                
-                // Animate movement
-                setTimeout(() => {
-                    elem.style.left = distance + '%';
-                }, 100);
-            });
-
-            // Show positions after race
-            setTimeout(() => {
-                showPositions();
-                raceFinished = true;
-                speak("The race is finished! Now fill in the blanks!");
-                setTimeout(askAllQuestions, 1000);
-            }, 2500);
-        }
-
-        function showPositions() {
-            positions.forEach((pos, idx) => {
-                const animalElements = document.querySelectorAll('.animal');
-                animalElements.forEach(elem => {
-                    if (elem.getAttribute('data-animal') === pos.animal.name) {
-                        const badge = document.createElement('div');
-                        badge.className = 'position-badge';
-                        badge.textContent = pos.animal.label;
-                        elem.parentElement.appendChild(badge);
-                    }
-                });
-            });
-        }
-
-        function resetRace() {
-            raceFinished = false;
-            userAnswers = {};
-            document.getElementById('questionSection').classList.add('hidden');
-            
-            const animalElements = document.querySelectorAll('.animal');
-            animalElements.forEach(elem => {
-                elem.style.left = '0';
-                const badge = elem.parentElement.querySelector('.position-badge');
-                if (badge) badge.remove();
-            });
-
-            document.getElementById('question').textContent = 'Click "Start Race" to begin!';
-            const optionsDiv = document.getElementById('options');
-            optionsDiv.innerHTML = '';
-            optionsDiv.style.display = '';
-            optionsDiv.style.gridTemplateColumns = '';
-            optionsDiv.style.gap = '';
-        }
-
-        function askAllQuestions() {
-            if (!raceFinished) return;
-
-            document.getElementById('questionSection').classList.remove('hidden');
-            document.getElementById('question').textContent = 'Fill in the blanks with the correct positions:';
-            
-            const optionsDiv = document.getElementById('options');
-            optionsDiv.innerHTML = '';
-            optionsDiv.style.display = 'block';
-            optionsDiv.style.gridTemplateColumns = '1fr';
-            optionsDiv.style.gap = '20px';
-
-            // Shuffle the positions array so questions appear in random order
-            const shuffledPositions = [...positions].sort(() => Math.random() - 0.5);
-
-            // Create a sentence for each animal with their position options
-            shuffledPositions.forEach((pos) => {
-                // Find the actual index in the original positions array to get correct answer
-                const actualIndex = positions.findIndex(p => p.animal.name === pos.animal.name);
-                
-                const sentenceDiv = document.createElement('div');
-                sentenceDiv.style.background = '#F8F9FA';
-                sentenceDiv.style.padding = '20px';
-                sentenceDiv.style.borderRadius = '15px';
-                sentenceDiv.style.border = '3px solid #BDC3C7';
-
-                const sentenceText = document.createElement('div');
-                sentenceText.style.fontSize = '1.4em';
-                sentenceText.style.fontWeight = 'bold';
-                sentenceText.style.marginBottom = '15px';
-                sentenceText.style.color = '#2C3E50';
-                sentenceText.innerHTML = `The ${pos.animal.label} ${pos.animal.emoji} is <span style="color: #E74C3C;">_____</span>`;
-                sentenceDiv.appendChild(sentenceText);
-
-                const buttonContainer = document.createElement('div');
-                buttonContainer.style.display = 'grid';
-                buttonContainer.style.gridTemplateColumns = 'repeat(5, 1fr)';
-                buttonContainer.style.gap = '10px';
-
-                // Create buttons for each ordinal option
-                ordinalWords.forEach(option => {
-                    const optionBtn = document.createElement('button');
-                    optionBtn.className = 'option-btn';
-                    optionBtn.textContent = option;
-                    optionBtn.style.padding = '15px 10px';
-                    optionBtn.style.fontSize = '1.2em';
-                    optionBtn.setAttribute('data-animal-name', pos.animal.name);
-                    optionBtn.setAttribute('data-correct', ordinalWords[actualIndex]);
-                    optionBtn.onclick = () => selectAnswer(optionBtn, option, ordinalWords[actualIndex], pos.animal.name);
-                    buttonContainer.appendChild(optionBtn);
-                });
-
-                sentenceDiv.appendChild(buttonContainer);
-                optionsDiv.appendChild(sentenceDiv);
-            });
-
-            // Add submit button
-            const submitBtn = document.createElement('button');
-            submitBtn.className = 'btn btn-race';
-            submitBtn.id = 'submitAnswersBtn';
-            submitBtn.textContent = '✓ Check My Answers';
-            submitBtn.style.marginTop = '20px';
-            submitBtn.style.width = '100%';
-            submitBtn.onclick = checkAllAnswers;
-            optionsDiv.appendChild(submitBtn);
-        }
-
-        let userAnswers = {};
-
-        function selectAnswer(button, selected, correct, animalName) {
-            // Deselect other buttons in this sentence
-            const allButtons = button.parentElement.querySelectorAll('.option-btn');
-            allButtons.forEach(btn => {
-                btn.style.background = '#ECF0F1';
-                btn.style.borderColor = '#BDC3C7';
-                btn.style.color = '#2C3E50';
-            });
-
-            // Select this button
-            button.style.background = '#3498DB';
-            button.style.borderColor = '#2980B9';
-            button.style.color = 'white';
-
-            // Store the answer using animal name as key
-            userAnswers[animalName] = selected;
-        }
-
-        function checkAllAnswers() {
-            // Check if all 5 answers are provided
-            if (Object.keys(userAnswers).length < 5) {
-                speak("Please fill in all the blanks!");
-                return;
-            }
-
-            totalQuestions++;
-            document.getElementById('total').textContent = totalQuestions;
-
-            let correctCount = 0;
-
-            // Check each answer
-            positions.forEach((pos, idx) => {
-                const correctAnswer = ordinalWords[idx];
-                const userAnswer = userAnswers[pos.animal.name];
-                const buttons = document.querySelectorAll(`[data-animal-name="${pos.animal.name}"]`);
-
-                buttons.forEach(btn => {
-                    btn.disabled = true;
-                    if (btn.textContent === correctAnswer) {
-                        btn.classList.add('correct');
-                        btn.style.background = '#2ECC71';
-                        btn.style.borderColor = '#27AE60';
-                        btn.style.color = 'white';
-                    }
-                    if (btn.textContent === userAnswer && userAnswer !== correctAnswer) {
-                        btn.classList.add('wrong');
-                    }
-                });
-
-                if (userAnswer === correctAnswer) {
-                    correctCount++;
+            if (busy) return;
+            busy = true; state = 'racing'; qid++;
+            $('go-btn').classList.add('hidden'); $('blanks').classList.add('hidden'); $('again-btn').classList.add('hidden'); $('check-btn').classList.add('hidden');
+            feedback.textContent = ''; feedback.className = 'feedback';
+            $('question').textContent = 'Ready, steady, go!';
+            // random finishing order
+            const order = shuffle([...ANIMALS]); place = {}; order.forEach((a, i) => place[a.name] = i);
+            ANIMALS.forEach(a => { const r = $('run-' + a.name); r.classList.remove('show-tag'); r.querySelector('.tag').textContent = ''; setPos(a, 0); });
+            speak('Ready, steady, go!', () => {
+                ANIMALS.forEach(a => $('run-' + a.name).classList.add('running'));
+                tone([[523, 0], [659, .12], [784, .24]], 'square', .12, .2);
+                const t0 = performance.now();
+                // each animal speeds up and slows down a little, but ends in its place
+                const wob = ANIMALS.map(() => ({ p: Math.random() * 6, s: .05 + Math.random() * .05 }));
+                function frame(now) {
+                    const t = Math.min(1, (now - t0) / RACE_MS), ease = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                    ANIMALS.forEach((a, i) => {
+                        const target = FINAL[place[a.name]];
+                        const wobble = Math.sin(t * 9 + wob[i].p) * wob[i].s * Math.sin(Math.PI * t);
+                        setPos(a, Math.max(0, target * ease + wobble));
+                    });
+                    if (t < 1) requestAnimationFrame(frame); else finished();
                 }
+                requestAnimationFrame(frame);
+            }, 0, 1);
+        }
+        function finished() {
+            ANIMALS.forEach(a => $('run-' + a.name).classList.remove('running'));
+            playLevelSound();
+            state = 'answer'; busy = false;
+            $('question').textContent = 'Who came first? Fill in the blanks!';
+            buildBlanks();
+            speak('The race is finished! Now fill in the blanks!', null, 0, 0.9);
+        }
+
+        // ================= Fill in the blanks =================
+        function buildBlanks() {
+            picks = {};
+            const box = $('blanks'); box.innerHTML = '';
+            shuffle([...ANIMALS]).forEach(a => {
+                const row = document.createElement('div'); row.className = 'sent'; row.id = 'sent-' + a.name;
+                row.innerHTML = `<span class="txt">The <span class="em">${a.e}</span> ${a.name} is <span class="blank" id="blank-${a.name}">____</span></span><span class="ords"></span>`;
+                ORD_SHORT.forEach((o, i) => {
+                    const b = document.createElement('button'); b.className = 'ord-btn'; b.textContent = o; b.dataset.i = i; b.setAttribute('aria-label', `${a.name} is ${ORD[i]}`);
+                    b.addEventListener('click', () => { initAudio(); pick(a, i, b); });
+                    row.querySelector('.ords').appendChild(b);
+                });
+                box.appendChild(row);
             });
-
-            // Update score
-            score += correctCount;
-            document.getElementById('score').textContent = score;
-
-            // Give feedback
-            if (correctCount === 5) {
-                speak("Perfect! All correct! You're amazing!");
-                showCelebration('🎉');
-            } else if (correctCount >= 3) {
-                speak(`Good job! You got ${correctCount} out of 5 correct!`);
-                showCelebration('👏');
-            } else {
-                speak(`You got ${correctCount} out of 5. Keep trying!`);
-            }
-
-            // Remove submit button immediately
-            const submitBtn = document.getElementById('submitAnswersBtn');
-            if (submitBtn) submitBtn.remove();
-            
-            // Reset for next race
-            setTimeout(() => {
-                userAnswers = {};
-            }, 3000);
+            box.classList.remove('hidden');
+            $('check-btn').classList.remove('hidden'); $('check-btn').disabled = true;
+        }
+        function pick(a, i, b) {
+            if (state !== 'answer') return;
+            picks[a.name] = i;
+            b.parentElement.querySelectorAll('.ord-btn').forEach(x => x.classList.toggle('picked', x === b));
+            const bl = $('blank-' + a.name); bl.textContent = ORD_SHORT[i]; bl.classList.add('filled');
+            glow($('run-' + a.name));
+            speak(`The ${a.name} is ${ORD[i]}.`, null, 0, 0.95);
+            $('check-btn').disabled = Object.keys(picks).length < ANIMALS.length;
+        }
+        function check() {
+            if (state !== 'answer' || Object.keys(picks).length < ANIMALS.length) return;
+            state = 'done'; busy = true; total += 5;
+            let right = 0;
+            ANIMALS.forEach(a => {
+                const row = $('sent-' + a.name), ok = picks[a.name] === place[a.name];
+                if (ok) right++;
+                row.classList.add(ok ? 'good' : 'bad');
+                row.querySelectorAll('.ord-btn').forEach(b => {
+                    b.disabled = true;
+                    if (+b.dataset.i === place[a.name]) b.classList.add('right');
+                    else if (+b.dataset.i === picks[a.name]) b.classList.add('wrongpick');
+                    b.classList.remove('picked');
+                });
+                $('blank-' + a.name).textContent = ORD_SHORT[place[a.name]];
+                const r = $('run-' + a.name); r.querySelector('.tag').textContent = ORD_SHORT[place[a.name]]; r.classList.add('show-tag');
+            });
+            score += right; if (right === 5) perfect++;
+            $('check-btn').classList.add('hidden'); updateStats();
+            const msg = right === 5 ? "Perfect! All correct! You're amazing!" : right >= 3 ? `Good job! You got ${right} out of 5 correct!` : `You got ${right} out of 5. Keep trying!`;
+            feedback.textContent = (right === 5 ? '🎉 ' : right >= 3 ? '👏 ' : '💪 ') + msg; feedback.className = 'feedback ' + (right >= 3 ? 'correct' : 'wrong');
+            right >= 3 ? (playSuccessSound(), confetti(right === 5 ? 60 : 25)) : playOopsSound();
+            // read the results in order: each animal glows on the track as its place is said
+            const byPlace = [...ANIMALS].sort((x, y) => place[x.name] - place[y.name]);
+            const my = qid;
+            const step = k => {
+                if (my !== qid) return;
+                if (k >= byPlace.length) { busy = false; $('again-btn').classList.remove('hidden'); return; }
+                const a = byPlace[k]; glow($('run-' + a.name)); glow($('sent-' + a.name));
+                speak(`The ${a.name} is ${ORD[k]}.`, () => step(k + 1), 150, 0.9);
+            };
+            speak(msg, () => step(0), 300, 0.95);
+        }
+        function raceAgain() {
+            stopAll(); qid++; busy = false; raceNo++; state = 'ready'; updateStats();
+            $('blanks').classList.add('hidden'); $('again-btn').classList.add('hidden');
+            feedback.textContent = ''; feedback.className = 'feedback';
+            startRace();
         }
 
-        function showCelebration(emoji) {
-            const celebration = document.createElement('div');
-            celebration.className = 'celebration';
-            celebration.textContent = emoji;
-            document.body.appendChild(celebration);
-            setTimeout(() => celebration.remove(), 500);
-        }
-
-        // Initialize
-        document.getElementById('question').textContent = 'Click "Start Race" to begin!';
+        speakerBtn.addEventListener('click', () => { initAudio(); if (!busy) speak(instructionText(), null, 0, 0.85, speakerBtn); });
+        $('go-btn').addEventListener('click', () => { initAudio(); startRace(); });
+        $('check-btn').addEventListener('click', () => { initAudio(); check(); });
+        $('again-btn').addEventListener('click', () => { initAudio(); raceAgain(); });
+        addEventListener('resize', () => { if (state !== 'racing') ANIMALS.forEach(a => setPos(a, state === 'ready' ? 0 : FINAL[place[a.name]])); });
+        buildTrack(); ANIMALS.forEach(a => setPos(a, 0)); updateStats();
     </script>
 </body>
 </html>
