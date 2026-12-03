@@ -308,7 +308,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .bin.total .item { cursor: default; animation: pop .35s ease-out; }
         .bin.total .item:hover { transform: none; }
         .item.flying { position: fixed; z-index: 60; pointer-events: none; transform: scale(1.2); transition: none; }
-        .item.say { animation: sayIt .7s ease-in-out; }
+        /* the picture being counted glows and shrinks, then grows back */
+        .bin .item.say, .bin.total .item.say { animation: sayIt .8s ease-in-out; filter: drop-shadow(0 0 6px #FFE45C) drop-shadow(0 0 14px rgba(255,190,0,.9)); }
         @keyframes sayIt { 0% { transform: scale(1); } 40% { transform: scale(.55); } 75% { transform: scale(1.15); } 100% { transform: scale(1); } }
         .num { width: 70px; height: 70px; border-radius: 16px; display: grid; place-items: center; font-size: 2.6rem; font-weight: 700; color: var(--chalk);
                background: linear-gradient(180deg, #9A6233, #7A4A22); border: 4px solid var(--wood-light); box-shadow: 0 5px 0 var(--wood-dark); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
@@ -606,6 +607,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             moved++;
             sizeItems(from); sizeItems(binT);
             bump('num-total', moved);
+            s.classList.remove('say'); void s.offsetWidth; s.classList.add('say'); setTimeout(() => s.classList.remove('say'), 850);
             tone([[440 + moved * 40, 0]], 'triangle', .14, .1);
             if (moved >= total()) { busy = true; speak(NUMBER_WORDS[moved], () => complete(), 250, 0.9); }
             else speak(NUMBER_WORDS[moved], null, 0, 0.9);
@@ -627,8 +629,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     speak(`${NUMBER_WORDS[cfg.a]} ${word(cfg.a)} and ${NUMBER_WORDS[cfg.b]} ${word(cfg.b)} make ${NUMBER_WORDS[total()]} ${word(total())}! ${msg}`, afterChallenge, 900, 0.85);
                     return;
                 }
-                const it = items[i]; it.classList.remove('say'); void it.offsetWidth; it.classList.add('say'); setTimeout(() => it.classList.remove('say'), 750);
-                speak(NUMBER_WORDS[i + 1], () => step(i + 1), 80, 1);
+                const it = items[i]; it.classList.remove('say'); void it.offsetWidth; it.classList.add('say'); setTimeout(() => it.classList.remove('say'), 850);
+                speak(NUMBER_WORDS[i + 1], () => step(i + 1), 150, 0.9);
             };
             setTimeout(() => step(0), 500);
         }
