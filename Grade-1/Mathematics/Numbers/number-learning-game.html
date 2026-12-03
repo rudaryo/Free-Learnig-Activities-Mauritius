@@ -633,9 +633,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             const l = tile.dataset.l;
             box.textContent = l; box.classList.add('filled'); tile.remove();
             tone([[660, 0]], 'triangle', .12, .08);
-            speak(l, null, 0, 0.6);
             markNext();
-            if (boxes().every(b => b.textContent)) { busy = true; later(check, 650); }
+            if (boxes().every(b => b.textContent)) {
+                // last letter: let the child hear it first, then check the word
+                busy = true; const my = qid;
+                speak(l, () => { if (my === qid) check(); }, 350, 0.6);
+            } else speak(l, null, 0, 0.6);
         }
         function takeBack(box) {
             if (busy || !box.textContent) return;
