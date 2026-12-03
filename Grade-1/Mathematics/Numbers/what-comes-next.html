@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <!-- Google Tag Manager -->
@@ -10,273 +9,332 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TCBV2GCV');</script>
 <!-- End Google Tag Manager -->
 
-    
-    
-    
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>What Number Comes Next?</title>
-<style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Number Comes Next?</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>➡️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- font loads in the background so the board shows straight away -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #1E2A4A;
+            --wood: #8B5A2B;
+            --wood-dark: #5E3A17;
+            --wood-light: #E0A85C;
+            --frame: #C98B4B;
+            --board: #2F7D6D;
+            --board-dark: #23604F;
+            --chalk: #FFFDF2;
+            --font: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+            --n1: #FF5A5F; --n2: #FF9F1C; --n3: #FFD23F; --n4: #5BD36B; --n5: #3FA9F5;
+            --n6: #B07CFF; --n7: #FF6FB5; --n8: #2FD9C4; --n9: #FF8A3D; --n10: #7CD4FF;
         }
 
         body {
-            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: var(--font);
+            color: var(--ink);
+            background: linear-gradient(160deg, #C7F0EA 0%, #A9E3E6 55%, #9ED3EC 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            touch-action: manipulation;
+            padding: 8px 14px 24px;
+            overflow-x: hidden;
         }
 
-        .game-container {
-            background: white;
-            border-radius: 30px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 900px;
-            width: 100%;
-            text-align: center;
-        }
+        /* ---------- Decoration row ---------- */
+        .deco { max-width: 900px; margin: 0 auto 4px; display: flex; justify-content: space-around; font-size: 1.7rem; }
+        .deco span { animation: bob 3s ease-in-out infinite; }
+        .deco span:nth-child(2n) { animation-delay: -1.5s; }
+        @keyframes bob { 50% { transform: translateY(-4px); } }
 
-        h1 {
-            color: #667eea;
-            font-size: 3em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        /* ---------- Top bar ---------- */
+        .topbar { max-width: 900px; margin: 0 auto 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .topbar .spacer { flex: 1; }
+        .nav-btn, .big-btn, .speaker-button, .lvl-btn {
+            font-family: var(--font); font-weight: 600; color: var(--chalk);
+            background: linear-gradient(180deg, #A06A35 0%, var(--wood) 100%);
+            border: 3px solid var(--wood-light); cursor: pointer; text-decoration: none;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.25);
+            text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: transform .15s;
         }
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; padding: 7px 18px 7px 14px; border-radius: 14px; }
+        .nav-btn:hover, .big-btn:hover, .lvl-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active, .big-btn:active, .lvl-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood-dark); }
 
-        .instruction {
-            font-size: 1.5em;
-            color: #2d3436;
-            margin-bottom: 40px;
-            font-weight: bold;
-        }
+        /* level picker (wooden tabs) */
+        .levels { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lvl-btn { font-size: 1rem; padding: 5px 12px; border-radius: 12px; }
+        .lvl-btn small { display: block; font-size: .72rem; font-weight: 500; color: #FFE9C9; text-shadow: none; }
+        .lvl-btn.on { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .lvl-btn.on small { color: #7A4A00; }
+        .lvl-btn.done::after { content: ' ⭐'; }
 
-        .sequence-display {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 25px;
-            margin-bottom: 60px;
-            flex-wrap: wrap;
+        /* ---------- Wooden frame + chalkboard ---------- */
+        .frame {
+            max-width: 900px; margin: 0 auto; padding: 16px; border-radius: 22px;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(180deg, #DDA463 0%, var(--frame) 50%, #B97A3C 100%);
+            box-shadow: 0 10px 0 #8E5A27, 0 18px 34px rgba(30,42,74,.3), inset 0 2px 0 rgba(255,255,255,.35);
+            position: relative;
         }
+        .container {
+            border-radius: 12px; padding: 18px 22px 20px; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.10), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.06), transparent 50%),
+                linear-gradient(160deg, #3A8E7C 0%, var(--board) 45%, var(--board-dark) 100%);
+            box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), inset 0 6px 18px rgba(0,0,0,.35);
+            color: var(--chalk);
+        }
+        .tray {
+            max-width: 900px; height: 18px; margin: 0 auto; border-radius: 0 0 12px 12px;
+            background: linear-gradient(180deg, #B97A3C, #8E5A27);
+            box-shadow: 0 6px 12px rgba(0,0,0,.25); position: relative; top: -2px;
+        }
+        .tray::before { content: ''; position: absolute; left: 14%; top: 4px; width: 46px; height: 8px; border-radius: 4px; background: #FFFDF2; box-shadow: 70px 0 0 #FFD9E8, 130px 0 0 #D9F2FF; }
 
-        .number-box {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            font-size: 2.5em;
-            font-weight: normal;
-            width: 90px;
-            height: 90px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 20px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        /* ---------- Name plaque ---------- */
+        .head { display: flex; justify-content: center; }
+        .plaque {
+            display: inline-block; padding: 6px 26px 8px; border-radius: 16px;
+            background: linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3);
         }
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-align: center; }
+        h1 .ch { display: inline-block; -webkit-text-stroke: 1px rgba(0,0,0,.25); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+        .subtitle { color: #E6FFF6; font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 8px; text-align: center; opacity: .9; }
 
-        .question-mark {
-            background: #ffeaa7;
-            color: #e17055;
-            font-size: 3em;
+        /* ---------- Score plaques ---------- */
+        .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+        .pill {
+            border-radius: 14px; padding: 5px 6px; text-align: center;
+            background: linear-gradient(180deg, #A06A35, var(--wood)); border: 3px solid var(--wood-light);
+            box-shadow: 0 4px 0 var(--wood-dark);
         }
+        .pill .label { font-size: .95rem; color: #FFE9C9; font-weight: 500; }
+        .pill .value { font-size: clamp(1.4rem, 4.2vw, 1.9rem); font-weight: 700; color: #FFD23F; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 
-        .drop-zone {
-            background: #f0f3ff;
-            border: 4px dashed #667eea;
-            width: 90px;
-            height: 90px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 20px;
-            font-size: 2.5em;
-            font-weight: normal;
-            color: #999;
-            transition: all 0.3s ease;
+        /* ---------- Level box with tracker ---------- */
+        .level-box {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            border: 2px dashed rgba(255,255,255,.45); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px;
+            background: rgba(255,255,255,.06);
         }
+        .level-name { font-weight: 600; font-size: 1.1rem; color: var(--chalk); white-space: nowrap; }
+        .tracker { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; flex: 1; }
+        .chip { min-width: 40px; padding: 2px 6px; border-radius: 10px; text-align: center; border: 2px solid rgba(255,255,255,.4); background: rgba(0,0,0,.15); font-weight: 600; line-height: 1.1; }
+        .chip .d { display: block; font-size: .7rem; letter-spacing: 1px; color: rgba(255,255,255,.45); }
+        .chip.half .d { color: #FFE45C; }
+        .chip.done { border-color: #FFE45C; background: rgba(255,228,92,.18); }
+        .chip.done .d { color: #FFE45C; }
 
-        .drop-zone.drag-over {
-            background: #e8edff;
-            border-color: #764ba2;
-            transform: scale(1.05);
-        }
+        /* ---------- Listen area ---------- */
+        .listen { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; margin: 6px 0 2px; }
+        .question { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 600; color: var(--chalk); text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .speaker-button { width: 46px; height: 46px; border-radius: 14px; font-size: 1.3rem; flex: none; }
+        .speaker-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-dark); }
 
-        .drop-zone.filled {
-            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
-            color: white;
-            border: 4px solid #00b894;
+        /* the big wooden play button */
+        .play-btn {
+            width: clamp(120px, min(26vw, 22vh), 170px); height: clamp(120px, min(26vw, 22vh), 170px);
+            border-radius: 50%; cursor: pointer; position: relative; flex: none;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+                radial-gradient(circle at 35% 30%, #B57A42 0%, var(--wood) 60%, #6E431D 100%);
+            border: 5px solid var(--wood-light);
+            box-shadow: 0 8px 0 var(--wood-dark), 0 12px 20px rgba(0,0,0,.3), inset 0 3px 0 rgba(255,255,255,.25);
+            display: grid; place-items: center; transition: transform .15s;
         }
+        .play-btn:hover { transform: translateY(-3px) scale(1.03); }
+        .play-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--wood-dark); }
+        .play-btn .tri {
+            width: 0; height: 0; margin-left: 10px;
+            border-left: 46px solid #FFE45C; border-top: 28px solid transparent; border-bottom: 28px solid transparent;
+            filter: drop-shadow(0 3px 0 rgba(0,0,0,.35));
+        }
+        .play-btn .ear { position: absolute; top: -10px; right: -14px; font-size: 2.2rem; animation: wiggle 2s ease-in-out infinite; }
+        @keyframes wiggle { 50% { transform: rotate(14deg); } }
+        .play-btn.speaking { animation: ring 1s ease-in-out infinite; }
+        .play-btn.waiting { animation: glow 1.4s ease-in-out infinite; }
+        @keyframes ring { 50% { box-shadow: 0 0 0 12px rgba(255,228,92,.35), 0 8px 0 var(--wood-dark); } }
+        @keyframes glow { 50% { box-shadow: 0 0 0 10px rgba(155,245,176,.35), 0 8px 0 var(--wood-dark); transform: scale(1.04); } }
 
-        .choices-container {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
+        .number-display {
+            --nc: var(--chalk);
+            width: clamp(110px, min(24vw, 20vh), 160px); height: clamp(110px, min(24vw, 20vh), 160px);
+            border-radius: 22px; display: grid; place-items: center;
+            font-size: clamp(3.8rem, min(13vw, 11vh), 6rem); font-weight: 700; line-height: 1;
+            color: var(--nc); background: rgba(255,255,255,.08);
+            border: 4px dashed rgba(255,255,255,.55);
+            -webkit-text-stroke: 3px rgba(0,0,0,.35); paint-order: stroke fill;
+            text-shadow: 0 5px 0 rgba(0,0,0,.35);
         }
+        .number-display.q { color: rgba(255,253,242,.55); -webkit-text-stroke: 0; }
+        .number-display.pop { animation: pop .6s ease-out; }
+        @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); } 60% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1); } }
+        [data-n="1"] { --nc: var(--n1); } [data-n="2"] { --nc: var(--n2); } [data-n="3"] { --nc: var(--n3); } [data-n="4"] { --nc: var(--n4); } [data-n="5"] { --nc: var(--n5); }
+        [data-n="6"] { --nc: var(--n6); } [data-n="7"] { --nc: var(--n7); } [data-n="8"] { --nc: var(--n8); } [data-n="9"] { --nc: var(--n9); } [data-n="10"] { --nc: var(--n10); }
 
-        .choice-number {
-            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
-            color: white;
-            font-size: 1.8em;
-            font-weight: normal;
-            width: 70px;
-            height: 70px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 50%;
-            cursor: grab;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s ease;
-            touch-action: none;
-        }
+        .hint { text-align: center; color: #E6FFF6; font-size: 1.05rem; min-height: 1.4em; margin-top: 6px; }
+        .hint b { color: #FFE45C; }
+        .feedback { text-align: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; min-height: 1.5em; margin: 4px 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+        .feedback.correct { color: #9BF5B0; }
+        .feedback.wrong { color: #FFB3B3; }
+        .feedback.info { color: #FFE45C; font-size: clamp(1.2rem, 4vw, 1.6rem); }
 
-        .choice-number:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        /* ---------- Wooden number tiles ---------- */
+        .options { display: grid; gap: 14px; margin: 8px auto 4px; justify-content: center; }
+        .options.n3 { grid-template-columns: repeat(3, minmax(90px, 130px)); }
+        .options.n5 { grid-template-columns: repeat(5, minmax(80px, 120px)); }
+        .options.n8 { grid-template-columns: repeat(4, minmax(80px, 120px)); }
+        .options.n10 { grid-template-columns: repeat(5, minmax(70px, 108px)); gap: 12px; }
+        .option-btn {
+            font-family: var(--font); font-size: clamp(2.2rem, 6.5vw, 3.2rem); font-weight: 700; line-height: 1;
+            aspect-ratio: 1 / 1; border-radius: 16px; cursor: pointer; position: relative;
+            color: var(--chalk); -webkit-text-stroke: 2px rgba(0,0,0,.35); paint-order: stroke fill;
+            text-shadow: 0 4px 0 rgba(0,0,0,.4);
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+                linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 7px 0 var(--wood-dark), 0 10px 16px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.2);
+            transition: transform .15s, box-shadow .15s, opacity .2s;
         }
+        .option-btn:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 11px 0 var(--wood-dark), 0 14px 20px rgba(0,0,0,.3); }
+        .option-btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 var(--wood-dark); }
+        .option-btn:disabled { cursor: default; }
+        .options.locked .option-btn:not(.correct):not(.wrong) { opacity: .5; }
+        .option-btn.correct { color: #FFE45C; border-color: #FFE45C; box-shadow: 0 0 0 5px rgba(255,228,92,.6), 0 0 22px 6px rgba(255,228,92,.55), 0 7px 0 var(--wood-dark); animation: celebrate .6s ease; }
+        .option-btn.correct::after { content: '✔'; position: absolute; top: 2px; right: 6px; font-size: 1rem; color: #9BF5B0; -webkit-text-stroke: 0; text-shadow: none; }
+        .option-btn.wrong { border-color: #FF5A5F; box-shadow: 0 0 0 5px rgba(255,90,95,.55), 0 7px 0 var(--wood-dark); animation: shake .5s ease; opacity: .55; }
+        @keyframes celebrate { 25% { transform: scale(1.15) rotate(-8deg); } 75% { transform: scale(1.15) rotate(8deg); } }
+        @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+        .option-btn:focus-visible, .nav-btn:focus-visible, .speaker-button:focus-visible, .big-btn:focus-visible, .play-btn:focus-visible, .lvl-btn:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
 
-        .choice-number.dragging {
-            opacity: 0.5;
-            cursor: grabbing;
-        }
+        /* ---------- Buttons under the tiles ---------- */
+        .button-container { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .big-btn { font-size: clamp(1.1rem, 3vw, 1.35rem); border-radius: 14px; padding: 10px 26px; }
+        .next-btn, .again-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .hidden { display: none !important; }
 
-        .choice-number.hidden {
-            visibility: hidden;
-        }
+        .summary { text-align: center; color: var(--chalk); font-size: clamp(1.1rem, 3.5vw, 1.4rem); line-height: 1.7; margin: 10px 0 6px; }
+        .summary b { color: #FFE45C; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1.2; display: block; animation: pop .7s ease-out; }
+        .summary .trophy-stars { font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: 4px; }
 
-        .controls {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
+        /* confetti */
+        .confetti { position: fixed; top: -20px; width: 12px; height: 16px; border-radius: 3px; pointer-events: none; z-index: 50; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
-        button {
-            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
-            color: white;
-            border: none;
-            padding: 18px 40px;
-            font-size: 1.4em;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
-        }
-
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        button:disabled {
-            background: #b2bec3;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .next-btn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: none;
-        }
-
-        .feedback {
-            font-size: 2.5em;
-            font-weight: bold;
-            margin: 20px 0;
-            min-height: 60px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .feedback.correct {
-            color: #00b894;
-        }
-
-        .feedback.incorrect {
-            color: #d63031;
-        }
-
-        .score {
-            font-size: 1.8em;
-            color: #2d3436;
-            font-weight: bold;
-            margin-top: 20px;
-        }
-
-        .celebration {
-            display: none;
-            font-size: 4em;
-            animation: bounce 1s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .home-button {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            background: white;
-            color: #667eea;
-            padding: 12px 24px;
-            border-radius: 50px;
-            font-weight: 800px;
-            font-size: 26px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        .home-button:hover {
-            transform: translateY(-2px);
-            background: #667eea;
-            color: white;
-        }
+        /* ---------- Dodo helper ---------- */
+        .helper { max-width: 900px; margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .helper svg { width: 70px; height: auto; flex: none; }
+        .bubble { position: relative; background: #fff; border-radius: 18px; padding: 10px 18px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .bubble::before { content: ''; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
 
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
-            }
+            .options.n3, .options.n5, .options.n8 { grid-template-columns: repeat(3, minmax(70px, 1fr)); }
+            .options.n10 { grid-template-columns: repeat(5, minmax(48px, 1fr)); gap: 8px; }
+            .options.n10 .option-btn { font-size: 1.8rem; border-width: 3px; border-radius: 12px; }
+            .frame { padding: 10px; }
+            .container { padding: 14px 12px 16px; }
+            .plaque { padding: 5px 14px 7px; }
+            .deco { font-size: 1.3rem; }
+            .button-container { flex-direction: column; align-items: center; }
+            .big-btn { width: 100%; max-width: 320px; }
+            .chip { min-width: 30px; font-size: .9rem; }
+            .level-box { justify-content: center; }
+        }
+        @media (max-width: 420px) { .status .label { font-size: .8rem; } .lvl-btn { font-size: .9rem; padding: 4px 9px; } }
+        @media (max-height: 940px) and (min-width: 769px) { .helper { display: none; } }
+        @media (max-height: 820px) and (min-width: 769px) {
+            body { padding-top: 4px; }
+            .deco { font-size: 1.3rem; margin-bottom: 0; }
+            .topbar { margin-bottom: 6px; }
+            .frame { padding: 12px; }
+            .container { padding: 12px 22px 14px; }
+            h1 { font-size: 1.6rem; }
+            .status { margin: 8px 0 6px; }
+            .pill { padding: 2px 6px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+            .pill .value { font-size: 1.4rem; }
+            .level-box { padding: 5px 14px; margin-bottom: 6px; }
+            .play-btn, .number-display { width: 112px; height: 112px; }
+            .number-display { font-size: 4rem; }
+            .options.n3 { grid-template-columns: repeat(3, minmax(90px, 104px)); }
+            .options.n5 { grid-template-columns: repeat(5, minmax(80px, 100px)); }
+            .options.n8 { grid-template-columns: repeat(4, minmax(80px, 96px)); }
+            .options.n10 { grid-template-columns: repeat(5, minmax(70px, 88px)); gap: 10px; }
+            .big-btn { padding: 6px 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    
+        
+        
+        .level-box .progress { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .level-box .bar { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; border: 2px solid rgba(255,255,255,.5); }
+        .level-box .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE45C, #FFB627); border-radius: 999px; transition: width .5s; }
 
-            .instruction {
-                font-size: 1.2em;
-            }
+        
+        .chip.now { border-color: #9BF5B0; box-shadow: 0 0 0 3px rgba(155,245,176,.35); }
+        .challenge-tag { text-align: center; color: #FFE45C; font-weight: 600; font-size: clamp(1.05rem, 3.2vw, 1.3rem); min-height: 1.4em; }
+        .challenge-tag.back { color: #FFB38A; }
+        .row-label { text-align: center; color: #E6FFF6; font-weight: 500; margin: 10px 0 6px; }
 
-            .number-box, .drop-zone {
-                width: 70px;
-                height: 70px;
-                font-size: 2em;
-            }
+        
+        /* ---------- The sequence ---------- */
+        .seq { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 1.6vw, 14px); flex-wrap: wrap; margin: 10px auto 0;
+               padding: 14px 18px; border-radius: 16px; border: 2px dashed rgba(255,253,242,.35); background: rgba(0,0,0,.1); width: fit-content; --cell: clamp(64px, 9vw, 92px); }
+        .arrow { color: rgba(255,253,242,.6); font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 700; }
+        .gap { width: calc(var(--cell) * .86); height: calc(var(--cell) * .86); border-radius: 50%; border: 4px dashed #FFE45C; display: grid; place-items: center;
+               color: #FFE45C; font-size: calc(var(--cell) * .42); font-weight: 700; background: rgba(255,228,92,.1); animation: glow 1.4s ease-in-out infinite; }
+        .gap.over { background: rgba(255,228,92,.32); transform: scale(1.08); }
+        .gap.filled { border: none; background: none; animation: none; }
+        @keyframes glow { 50% { box-shadow: 0 0 0 8px rgba(255,228,92,.16); } }
 
-            .choice-number {
-                width: 60px;
-                height: 60px;
-                font-size: 1.5em;
-            }
-
-            .game-container {
-                padding: 25px;
-            }
-
-            button {
-                padding: 15px 30px;
-                font-size: 1.2em;
-            }
+        /* ---------- Number balls ---------- */
+        .ball { width: calc(var(--cell, 76px) * .86); height: calc(var(--cell, 76px) * .86); border-radius: 50%; display: grid; place-items: center; font-family: var(--font); font-weight: 700;
+                font-size: calc(var(--cell, 76px) * .42); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); background: var(--bc); border: 3px solid rgba(255,255,255,.75);
+                box-shadow: 0 4px 0 rgba(0,0,0,.28), inset 0 -5px 0 rgba(0,0,0,.14), inset 5px 5px 0 rgba(255,255,255,.28); padding: 0; user-select: none; touch-action: none; }
+        .seq .ball.placed { cursor: pointer; animation: pop .35s ease-out; }
+        .ball.good { box-shadow: 0 0 0 5px #9BF5B0, 0 0 22px 6px rgba(155,245,176,.55); animation: celebrate .6s ease; }
+        .ball.bad { box-shadow: 0 0 0 5px #FF5A5F; animation: shake .5s ease; opacity: .55; }
+        .ball.say { animation: sayIt .8s ease-in-out; box-shadow: 0 0 0 5px #FFE45C, 0 0 18px 6px rgba(255,228,92,.6); }
+        @keyframes sayIt { 0% { transform: scale(1); } 40% { transform: scale(.55); } 75% { transform: scale(1.12); } 100% { transform: scale(1); } }
+        .tray-box { background: repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px), linear-gradient(180deg, #9A6233, #7A4A22);
+                    border: 4px solid var(--wood-light); border-radius: 18px; box-shadow: 0 6px 0 var(--wood-dark), 0 9px 14px rgba(0,0,0,.3); padding: 14px; max-width: 520px; margin: 0 auto; }
+        .pool { display: flex; flex-wrap: wrap; gap: clamp(12px, 3vw, 22px); justify-content: center; min-height: calc(var(--cell) * .86); --cell: clamp(64px, 9vw, 88px); }
+        .pool .ball { cursor: grab; transition: transform .15s; }
+        .pool .ball:hover { transform: translateY(-4px); }
+        .pool .ball.used { visibility: hidden; }
+        .pool .ball.answer { box-shadow: 0 0 0 5px #9BF5B0, 0 0 22px 6px rgba(155,245,176,.55); animation: celebrate .6s ease infinite; }
+        .ball.flying { position: fixed; z-index: 60; pointer-events: none; transform: scale(1.12); box-shadow: 0 12px 22px rgba(0,0,0,.4); transition: none; }
+        .ball:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
+        .row-label { text-align: center; color: #E6FFF6; font-weight: 500; margin: 14px 0 6px; }
+        .check-btn { color: #1E5631; text-shadow: none; background: linear-gradient(180deg, #9BF5B0, #4CC36A); border-color: #E3FFE9; box-shadow: 0 5px 0 #2E8B47, 0 8px 14px rgba(0,0,0,.25); }
+        .big-btn:disabled { opacity: .5; cursor: default; transform: none; }
+        .medal { display: inline-block; margin: 8px 0; padding: 10px 26px; border-radius: 16px; font-weight: 700; font-size: clamp(1.4rem, 4vw, 1.9rem); box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+        .medal.gold { background: linear-gradient(180deg, #FFE45C, #F2A900); color: #5E3A17; }
+        .medal.silver { background: linear-gradient(180deg, #F1F4F7, #B8C2CC); color: #2D3436; }
+        .medal.bronze { background: linear-gradient(180deg, #F7A072, #D2602E); color: #fff; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); display: block; line-height: 1.2; }
+        .level-box .progress { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .level-box .bar { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; border: 2px solid rgba(255,255,255,.5); }
+        .level-box .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE45C, #FFB627); border-radius: 999px; transition: width .5s; }
+        @media (max-width: 768px) {
+            .seq { --cell: 54px; padding: 8px 6px; gap: 3px; flex-wrap: nowrap; }
+            .arrow { font-size: .9rem; }
+            .pool { --cell: 62px; gap: 10px; }
+            .tray-box { padding: 10px 6px; }
+            .level-box { flex-direction: column; gap: 6px; } .level-box .progress { width: 100%; }
+            .button-container { flex-direction: row; }
+            .button-container .big-btn { width: auto; flex: 1 1 0; padding: 10px 8px; }
         }
     </style>
 </head>
@@ -286,361 +344,344 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-    
-    
-    
-<button class="home-button" onclick="window.location.href='../grade-1-math-index.html'">🏠 Home</button>
-<div class="game-container">
-<h1>🔢 What Number Comes Next?</h1>
-<p class="instruction">Drag the correct number to complete the sequence!</p>
-<div class="sequence-display">
-<div class="number-box" id="num1">1</div>
-<div class="number-box" id="num2">2</div>
-<div class="number-box" id="num3">3</div>
-<div class="number-box" id="num4">4</div>
-<div class="drop-zone" id="dropZone">?</div>
-</div>
-<div class="choices-container" id="choicesContainer">
-<!-- Choices will be generated here -->
-</div>
-<div class="feedback" id="feedback"></div>
-<div class="controls">
-<button disabled="" id="checkBtn" onclick="checkAnswer()">Check Answer</button>
-<button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question</button>
-</div>
-<div class="score" id="score">Questions: 0 / 20</div>
-<div class="celebration" id="celebration">🎉</div>
-</div>
-<audio id="correctSound" preload="auto"></audio>
-<audio id="incorrectSound" preload="auto"></audio>
-<script>
-        let currentAnswer;
-        let score = 0;
-        let questionsAsked = 0;
-        let maxQuestions = 20;
-        let isAnswered = false;
-        let draggedElement = null;
+    <div class="deco" aria-hidden="true"><span>🔢</span><span>🌸</span><span>🔵</span><span>⭐</span><span>🟡</span><span>❤️</span><span>🟢</span><span>💙</span><span>🔢</span></div>
 
-        // Function to play audio feedback
-        function playAudioFeedback(text) {
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'en-US';
-            utterance.rate = 0.9;
-            utterance.pitch = 1.2;
-            utterance.volume = 1.0;
-            window.speechSynthesis.speak(utterance);
+    <div class="topbar">
+        <a class="nav-btn" href="../grade-1-math-index.html" aria-label="Back to Maths"><span>◀</span><span>Maths</span></a>
+    </div>
+
+    <div class="frame">
+    <div class="container">
+        <div class="head"><div class="plaque"><h1 id="title">What Comes Next?</h1></div></div>
+        <div class="subtitle">Count on! Which number comes next?</div>
+
+        <div class="status">
+            <div class="pill"><div class="label">❓ Question</div><div class="value"><span id="qnum">1</span> / 20</div></div>
+            <div class="pill"><div class="label">⭐ Score</div><div class="value"><span id="score">0</span></div></div>
+            <div class="pill"><div class="label">🔥 Streak</div><div class="value" id="streak">0</div></div>
+        </div>
+
+        <div class="level-box">
+            <div class="level-name">Question <b id="qnum2">1</b> of 20</div>
+            <div class="progress"><div class="bar"><span id="bar"></span></div></div>
+        </div>
+
+        <div class="game-area">
+            <div id="play">
+                <div class="question"><span>What number comes next?</span><button class="speaker-button" id="speaker" aria-label="Hear the numbers">🔊</button></div>
+                <div class="seq" id="seq" aria-label="Number pattern"></div>
+                <div class="row-label">👇 Drag or tap the number that comes next:</div>
+                <div class="tray-box"><div class="pool" id="pool"></div></div>
+            </div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="summary hidden" id="summary"></div>
+            <div class="button-container">
+                <button class="big-btn check-btn" id="check-btn" disabled>✔ Check</button>
+                <button class="big-btn next-btn hidden" id="next-btn">➡️ Next Question</button>
+                <button class="big-btn again-btn hidden" id="again-btn">🔄 Play Again</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
+
+    <div class="helper" aria-hidden="true">
+        <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68 140 L64 160 M64 160 L54 164 M64 160 L72 165" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 140 L100 160 M100 160 L90 165 M100 160 L110 164" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M122 100 Q150 85 146 108 Q156 104 150 124 Q134 120 122 112 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/>
+            <ellipse cx="84" cy="108" rx="46" ry="40" fill="#8FA4C2"/>
+            <ellipse cx="78" cy="118" rx="28" ry="24" fill="#B7C6DB"/>
+            <path d="M60 86 Q52 60 62 40 Q74 26 92 32 Q102 40 96 58 Q90 72 96 86 Z" fill="#8FA4C2"/>
+            <path d="M66 42 Q34 40 22 56 Q18 66 30 66 Q32 58 42 58 Q56 58 68 56 Z" fill="#F5C64A"/>
+            <circle cx="78" cy="44" r="9" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#1E2A4A"/><circle cx="82" cy="43" r="1.8" fill="#fff"/>
+            <circle cx="86" cy="58" r="5" fill="#F7A1B0" opacity=".7"/>
+            <path d="M62 98 Q34 70 30 52 Q48 62 58 74 Q60 64 66 60 Q70 80 72 98 Z" fill="#6F86A8"/>
+        </svg>
+        <div class="bubble">Say the numbers out loud, then keep counting! Put the next number in the <b style="color:#E0A800">yellow circle</b>.</div>
+    </div>
+
+    <script>
+        // Colourful title letters
+        (function () {
+            const t = document.getElementById('title'), cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            let k = 0;
+            t.innerHTML = t.textContent.split('').map(c => c === ' ' ? ' ' : `<span class="ch" style="color:${cols[k++ % cols.length]}">${c}</span>`).join('');
+        })();
+
+        // ================= Settings =================
+        const QUESTIONS = 20;
+        const BALL_COLOURS = ['#7A8BA0','#FF5A5F','#FF9F1C','#E6B800','#4CC36A','#3FA9F5','#B07CFF','#FF6FB5','#20BFA9','#FF8A3D','#5C8DF6'];   // 0 to 10
+        const NUMBER_WORDS = ['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+        const praise = ["Excellent!", "Well done!", "Brilliant!", "Super counting!", "Fantastic!", "Great job!"];
+
+        let q = 0, score = 0, streak = 0, shown = [], answer = 0, chosen = null, checked = false;
+        let busy = false, waitTimer = null, speechToken = 0, qid = 0;
+        const $ = id => document.getElementById(id);
+        const feedback = $('feedback'), speakerBtn = $('speaker'), seqEl = $('seq'), pool = $('pool');
+
+        // ================= Sounds =================
+        let audioContext = null;
+        function initAudio() {
+            try { if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                  if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {}
+        }
+        function tone(notes, type, vol, len) {
+            initAudio(); if (!audioContext) return;
+            const now = audioContext.currentTime, o = audioContext.createOscillator(), g = audioContext.createGain();
+            o.connect(g); g.connect(audioContext.destination); o.type = type;
+            notes.forEach(([f, t]) => o.frequency.setValueAtTime(f, now + t));
+            g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.01, now + len);
+            o.start(now); o.stop(now + len);
+        }
+        const playSuccessSound = () => { tone([[523.25, 0], [659.25, .1], [783.99, .2]], 'sine', .3, .4);
+                                         tone([[659.25, 0], [783.99, .1], [1046.5, .2]], 'triangle', .15, .4); };
+        const playOopsSound    = () => tone([[392.00, 0], [349.23, .15]], 'sine', .2, .3);
+        const playLevelSound   = () => { [0, .15, .3, .45].forEach((t, i) => setTimeout(() => tone([[[523.25, 659.25, 783.99, 1046.5][i], 0]], 'triangle', .25, .35), t * 1000)); };
+
+        // ================= Speech =================
+        const canSpeak = 'speechSynthesis' in window;
+        function englishVoice() {
+            if (!canSpeak) return null;
+            const v = speechSynthesis.getVoices();
+            return v.find(x => /^en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+        }
+        if (canSpeak) speechSynthesis.onvoiceschanged = () => {};
+        function clean(text) { return text.replace(/[^\w\s!?.,'-]/g, '').replace(/\s+/g, ' ').trim(); }
+        // Speak, then call `done` once the words have really finished (+ a pause), so feedback is never cut off.
+        function speak(text, done, pause = 0, rate = 0.9, btn = null) {
+            const token = ++speechToken;
+            let finished = false;
+            const started = Date.now(), minTime = 600 + clean(text).length * 65 / rate;   // some phones report 'finished' too early
+            if (btn) btn.classList.add('speaking');
+            const finish = () => {
+                if (finished || token !== speechToken) return;
+                const left = minTime - (Date.now() - started);
+                if (left > 50) { waitTimer = setTimeout(finish, left); return; }
+                finished = true; speakerBtn.classList.remove('speaking');
+                if (done) waitTimer = setTimeout(done, pause);
+            };
+            const words = clean(text).split(' ').length;
+            const backup = 1200 + words * 520 / rate;
+            if (!canSpeak) { waitTimer = setTimeout(finish, Math.min(backup, 900)); return; }
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(clean(text));
+            const v = englishVoice(); if (v) u.voice = v;
+            u.lang = v ? v.lang : 'en-GB'; u.rate = rate; u.pitch = 1.1; u.volume = 1;
+            u.onend = finish; u.onerror = finish;
+            waitTimer = setTimeout(finish, backup);
+            // Chrome can drop speech that starts right after cancel(), so wait a moment
+            setTimeout(() => { if (token !== speechToken) return; try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) { finish(); } }, 80);
+        }
+        function stopAll() { clearTimeout(waitTimer); speechToken++; if (canSpeak) speechSynthesis.cancel(); speakerBtn.classList.remove('speaking'); }
+
+        // ================= Shapes (drawn in SVG so they look the same everywhere) =================
+        function shapeSVG(type, colour) {
+            const st = `fill="${colour}" stroke="rgba(0,0,0,.35)" stroke-width="3"`;
+            const inner = {
+                circle:    `<circle cx="50" cy="50" r="42" ${st}/>`,
+                square:    `<rect x="10" y="10" width="80" height="80" rx="6" ${st}/>`,
+                triangle:  `<path d="M50 8 L94 90 L6 90 Z" stroke-linejoin="round" ${st}/>`,
+                rectangle: `<rect x="2" y="26" width="96" height="48" rx="6" ${st}/>`,
+                dot:       `<circle cx="50" cy="50" r="22" ${st}/>`
+            }[type];
+            return `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}<ellipse cx="38" cy="32" rx="12" ry="7" fill="rgba(255,255,255,.35)"/></svg>`;
         }
 
-        function generateQuestion() {
-            isAnswered = false;
-            document.getElementById('feedback').textContent = '';
-            document.getElementById('celebration').style.display = 'none';
-            document.getElementById('checkBtn').disabled = true;
-            document.getElementById('nextBtn').style.display = 'none';
-
-            // Reset drop zone
-            const dropZone = document.getElementById('dropZone');
-            dropZone.textContent = '?';
-            dropZone.classList.remove('filled');
-
-            // Randomly choose pattern: 2 numbers or 4 numbers
-            const patternType = Math.random() < 0.5 ? 2 : 4;
-            
-            const num1 = document.getElementById('num1');
-            const num2 = document.getElementById('num2');
-            const num3 = document.getElementById('num3');
-            const num4 = document.getElementById('num4');
-            
-            if (patternType === 2) {
-                // Pattern A: 1, 2, __ (show 2 numbers)
-                const start = Math.floor(Math.random() * 9); // 0-8, so answer can be up to 10
-                currentAnswer = start + 2;
-                
-                num1.textContent = start;
-                num1.style.display = 'flex';
-                num2.textContent = start + 1;
-                num2.style.display = 'flex';
-                num3.style.display = 'none';
-                num4.style.display = 'none';
-            } else {
-                // Pattern B: 2, 3, 4, 5, __ (show 4 numbers)
-                const start = Math.floor(Math.random() * 7); // 0-6, so answer can be up to 10
-                currentAnswer = start + 4;
-                
-                num1.textContent = start;
-                num1.style.display = 'flex';
-                num2.textContent = start + 1;
-                num2.style.display = 'flex';
-                num3.textContent = start + 2;
-                num3.style.display = 'flex';
-                num4.textContent = start + 3;
-                num4.style.display = 'flex';
+        
+        
+        
+        
+        // ================= Helpers =================
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        const ball = (n, cls = '') => `<span class="ball ${cls}" data-n="${n}" style="--bc:${BALL_COLOURS[n]}">${n}</span>`;
+        const gap = () => $('gap');
+        function confetti(n) {
+            const cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            for (let i = 0; i < n; i++) {
+                const d = document.createElement('div'); d.className = 'confetti';
+                d.style.left = Math.random() * 100 + 'vw'; d.style.background = cols[i % cols.length];
+                d.style.animationDuration = (2.2 + Math.random() * 2) + 's'; d.style.animationDelay = Math.random() * .6 + 's';
+                document.body.appendChild(d); setTimeout(() => d.remove(), 5000);
             }
-
-            // Generate choices (correct answer + 3 distractors)
-            const choices = generateChoices(currentAnswer);
-            displayChoices(choices);
+        }
+        function questionText() { return `${shown.map(n => NUMBER_WORDS[n]).join(', ')}. What comes next?`; }
+        function updateStats() {
+            $('qnum').textContent = Math.min(q + 1, QUESTIONS); $('qnum2').textContent = Math.min(q + 1, QUESTIONS);
+            $('score').textContent = score; $('streak').textContent = streak;
+            $('bar').style.width = (q / QUESTIONS * 100) + '%';
+            $('check-btn').disabled = chosen === null || checked || busy;
         }
 
-        function generateChoices(correctAnswer) {
-            const choices = new Set([correctAnswer]);
-            
-            // Add distractors
-            while (choices.size < 4) {
-                const distractor = Math.floor(Math.random() * 11); // 0-10
-                if (distractor !== correctAnswer) {
-                    choices.add(distractor);
-                }
-            }
-
-            // Convert to array and shuffle
-            return shuffleArray(Array.from(choices));
+        // ================= Questions (same as before: 2 or 4 numbers shown, answer up to 10) =================
+        function makeQuestion() {
+            const four = Math.random() < 0.5;
+            const start = four ? Math.floor(Math.random() * 7) : Math.floor(Math.random() * 9);
+            shown = four ? [start, start + 1, start + 2, start + 3] : [start, start + 1];
+            answer = start + shown.length;
+            // 4 choices: the answer, a near number, and others from 0 to 10
+            const opts = new Set([answer]);
+            const near = [answer - 1, answer + 1].filter(n => n >= 0 && n <= 10);
+            opts.add(near[Math.floor(Math.random() * near.length)]);
+            while (opts.size < 4) opts.add(Math.floor(Math.random() * 11));
+            return shuffle([...opts]);
         }
-
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-        }
-
-        function displayChoices(choices) {
-            const container = document.getElementById('choicesContainer');
-            container.innerHTML = '';
-
-            choices.forEach(num => {
-                const choiceDiv = document.createElement('div');
-                choiceDiv.className = 'choice-number';
-                choiceDiv.textContent = num;
-                choiceDiv.draggable = true;
-                choiceDiv.dataset.number = num;
-
-                // Desktop drag events
-                choiceDiv.addEventListener('dragstart', handleDragStart);
-                choiceDiv.addEventListener('dragend', handleDragEnd);
-
-                // Touch events for mobile
-                choiceDiv.addEventListener('touchstart', handleTouchStart, {passive: false});
-                choiceDiv.addEventListener('touchmove', handleTouchMove, {passive: false});
-                choiceDiv.addEventListener('touchend', handleTouchEnd);
-
-                container.appendChild(choiceDiv);
+        function loadQuestion(sayIt) {
+            stopAll(); qid++; busy = false; checked = false; chosen = null;
+            const opts = makeQuestion();
+            seqEl.innerHTML = shown.map(n => ball(n, 'shown')).join('<span class="arrow">›</span>') +
+                '<span class="arrow">›</span><span class="gap" id="gap" aria-label="Next number">?</span>';
+            pool.innerHTML = '';
+            opts.forEach(n => {
+                pool.insertAdjacentHTML('beforeend', ball(n));
+                const b = pool.lastElementChild; b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', 'Number ' + n);
+                b.addEventListener('pointerdown', e => startDrag(e, b));
+                b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); initAudio(); choose(b); } });
             });
+            gap().addEventListener('click', () => { initAudio(); takeBack(); });
+            feedback.textContent = ''; feedback.className = 'feedback';
+            $('check-btn').classList.remove('hidden'); $('next-btn').classList.add('hidden');
+            updateStats();
+            const my = qid;
+            if (sayIt) setTimeout(() => { if (my === qid && chosen === null && !checked) readNumbers(null); }, 700);
+        }
+        // read the numbers shown, each ball shrinking as its name is said
+        function readNumbers(after) {
+            const balls = [...seqEl.querySelectorAll('.ball')];
+            const my = qid;
+            const step = i => {
+                if (my !== qid) return;
+                if (i >= balls.length) { if (after) after(); else speak('What comes next?', null, 0, 0.9); return; }
+                const b = balls[i];
+                b.classList.remove('say'); void b.offsetWidth; b.classList.add('say'); setTimeout(() => b.classList.remove('say'), 850);
+                speak(NUMBER_WORDS[+b.dataset.n], () => step(i + 1), 100, 0.9);
+            };
+            step(0);
         }
 
-        // Desktop drag and drop
-        function handleDragStart(e) {
-            if (isAnswered) return;
-            this.classList.add('dragging');
-            draggedElement = this;
-            e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/html', this.dataset.number);
+        // ================= Drag (mouse or finger) and tap =================
+        let drag = null;
+        function startDrag(e, b) {
+            if (busy || checked || b.classList.contains('used')) return;
+            initAudio(); e.preventDefault();
+            const r = b.getBoundingClientRect();
+            drag = { b, sx: e.clientX, sy: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false, ghost: null };
+            b.setPointerCapture(e.pointerId);
+            b.addEventListener('pointermove', moveDrag); b.addEventListener('pointerup', endDrag); b.addEventListener('pointercancel', cleanupDrag);
         }
-
-        function handleDragEnd(e) {
-            this.classList.remove('dragging');
-        }
-
-        const dropZone = document.getElementById('dropZone');
-
-        dropZone.addEventListener('dragover', (e) => {
-            if (isAnswered) return;
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-            dropZone.classList.add('drag-over');
-        });
-
-        dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('drag-over');
-        });
-
-        dropZone.addEventListener('drop', (e) => {
-            if (isAnswered) return;
-            e.preventDefault();
-            dropZone.classList.remove('drag-over');
-            
-            const number = e.dataTransfer.getData('text/html');
-            dropZone.textContent = number;
-            dropZone.classList.add('filled');
-            dropZone.dataset.answer = number;
-            
-            if (draggedElement) {
-                draggedElement.classList.add('hidden');
+        function overGap(x, y) { const r = gap().getBoundingClientRect(), m = 20; return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m; }
+        function moveDrag(e) {
+            if (!drag) return;
+            if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 8) return;
+            if (!drag.moved) {
+                drag.moved = true;
+                const g = drag.b.cloneNode(true); g.classList.add('flying');
+                const r = drag.b.getBoundingClientRect(); g.style.width = r.width + 'px'; g.style.height = r.height + 'px'; g.style.fontSize = getComputedStyle(drag.b).fontSize;
+                document.body.appendChild(g); drag.ghost = g; drag.b.style.opacity = '.25';
             }
-            
-            document.getElementById('checkBtn').disabled = false;
-        });
-
-        // Touch events for mobile
-        let touchElement = null;
-        let touchClone = null;
-
-        function handleTouchStart(e) {
-            if (isAnswered) return;
-            e.preventDefault();
-            touchElement = this;
-            this.classList.add('dragging');
-            
-            // Create a clone for visual feedback
-            touchClone = this.cloneNode(true);
-            touchClone.style.position = 'fixed';
-            touchClone.style.pointerEvents = 'none';
-            touchClone.style.zIndex = '1000';
-            touchClone.style.opacity = '0.8';
-            document.body.appendChild(touchClone);
-            
-            const touch = e.touches[0];
-            touchClone.style.left = (touch.clientX - 50) + 'px';
-            touchClone.style.top = (touch.clientY - 50) + 'px';
+            drag.ghost.style.left = (e.clientX - drag.dx) + 'px'; drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+            gap().classList.toggle('over', overGap(e.clientX, e.clientY));
+        }
+        function cleanupDrag() {
+            if (!drag) return;
+            const b = drag.b; b.style.opacity = '';
+            b.removeEventListener('pointermove', moveDrag); b.removeEventListener('pointerup', endDrag); b.removeEventListener('pointercancel', cleanupDrag);
+            if (drag.ghost) drag.ghost.remove();
+            gap().classList.remove('over');
+            drag = null;
+        }
+        function endDrag(e) {
+            if (!drag) return;
+            const b = drag.b, wasDrag = drag.moved, hit = overGap(e.clientX, e.clientY);
+            cleanupDrag();
+            if (!wasDrag || hit) choose(b);
+        }
+        // put a number in the circle (a different one replaces it)
+        function choose(b) {
+            if (busy || checked) return;
+            pool.querySelectorAll('.ball.used').forEach(x => x.classList.remove('used'));
+            b.classList.add('used');
+            chosen = +b.dataset.n;
+            const g = gap(); g.innerHTML = ball(chosen, 'placed'); g.classList.add('filled');
+            tone([[660, 0]], 'triangle', .12, .08);
+            speak(NUMBER_WORDS[chosen], null, 0, 0.9);
+            updateStats();
+        }
+        function takeBack() {
+            if (busy || checked || chosen === null) return;
+            pool.querySelectorAll('.ball.used').forEach(x => x.classList.remove('used'));
+            chosen = null; const g = gap(); g.innerHTML = '?'; g.classList.remove('filled');
+            tone([[480, 0]], 'triangle', .12, .08); updateStats();
         }
 
-        function handleTouchMove(e) {
-            if (!touchElement || isAnswered) return;
-            e.preventDefault();
-            
-            const touch = e.touches[0];
-            if (touchClone) {
-                touchClone.style.left = (touch.clientX - 50) + 'px';
-                touchClone.style.top = (touch.clientY - 50) + 'px';
-            }
-            
-            // Check if over drop zone
-            const dropZoneRect = dropZone.getBoundingClientRect();
-            if (touch.clientX >= dropZoneRect.left && 
-                touch.clientX <= dropZoneRect.right &&
-                touch.clientY >= dropZoneRect.top && 
-                touch.clientY <= dropZoneRect.bottom) {
-                dropZone.classList.add('drag-over');
+        // ================= Check (one try, like before) =================
+        function check() {
+            if (busy || checked || chosen === null) return;
+            checked = true; busy = true;
+            const placed = gap().querySelector('.ball');
+            const last = q >= QUESTIONS - 1;
+            const next = () => { busy = false; updateStats(); if (last) showResults(); else $('next-btn').classList.remove('hidden'); };
+            $('check-btn').classList.add('hidden');
+            if (chosen === answer) {
+                score++; streak++;
+                placed.classList.add('good');
+                const msg = praise[Math.floor(Math.random() * praise.length)];
+                feedback.textContent = `🎉 ${msg} ${answer} comes next!`; feedback.className = 'feedback correct';
+                playSuccessSound(); confetti(25); updateStats();
+                if (!last) $('next-btn').classList.remove('hidden');
+                speak(msg, () => readNumbers(() => next()), 200, 0.95);
             } else {
-                dropZone.classList.remove('drag-over');
-            }
-        }
-
-        function handleTouchEnd(e) {
-            if (!touchElement || isAnswered) return;
-            e.preventDefault();
-            
-            touchElement.classList.remove('dragging');
-            
-            if (touchClone) {
-                document.body.removeChild(touchClone);
-                touchClone = null;
-            }
-            
-            const touch = e.changedTouches[0];
-            const dropZoneRect = dropZone.getBoundingClientRect();
-            
-            // Check if dropped on drop zone
-            if (touch.clientX >= dropZoneRect.left && 
-                touch.clientX <= dropZoneRect.right &&
-                touch.clientY >= dropZoneRect.top && 
-                touch.clientY <= dropZoneRect.bottom) {
-                
-                dropZone.classList.remove('drag-over');
-                const number = touchElement.dataset.number;
-                dropZone.textContent = number;
-                dropZone.classList.add('filled');
-                dropZone.dataset.answer = number;
-                touchElement.classList.add('hidden');
-                document.getElementById('checkBtn').disabled = false;
-            }
-            
-            touchElement = null;
-        }
-
-        function checkAnswer() {
-            if (isAnswered) return;
-            
-            const userAnswer = parseInt(dropZone.dataset.answer);
-            const feedback = document.getElementById('feedback');
-            const celebration = document.getElementById('celebration');
-            
-            questionsAsked++;
-            isAnswered = true;
-
-            if (userAnswer === currentAnswer) {
-                score++;
-                feedback.textContent = '🎉 Excellent! That\'s correct!';
-                feedback.className = 'feedback correct';
-                celebration.style.display = 'block';
-                playAudioFeedback('Well done!');
-                dropZone.style.background = 'linear-gradient(135deg, #00b894 0%, #00cec9 100%)';
-            } else {
-                feedback.textContent = `❌ Not quite! The answer is ${currentAnswer}`;
-                feedback.className = 'feedback incorrect';
-                playAudioFeedback('Oops, try again!');
-                dropZone.style.background = 'linear-gradient(135deg, #d63031 0%, #e17055 100%)';
-                
-                // Show correct answer
+                streak = 0;
+                placed.classList.add('bad');
+                pool.querySelectorAll('.ball').forEach(b => { if (+b.dataset.n === answer) { b.classList.remove('used'); b.classList.add('answer'); } });
+                feedback.textContent = `❌ Not quite! ${answer} comes next.`; feedback.className = 'feedback wrong';
+                playOopsSound(); updateStats();
+                // show the right number in the circle, then count it through
                 setTimeout(() => {
-                    const choices = document.querySelectorAll('.choice-number');
-                    choices.forEach(choice => {
-                        if (parseInt(choice.dataset.number) === currentAnswer) {
-                            choice.style.border = '4px solid #00b894';
-                            choice.style.background = '#d5f4e6';
-                        }
-                    });
-                }, 500);
-            }
-
-            updateScore();
-            document.getElementById('checkBtn').style.display = 'none';
-            document.getElementById('nextBtn').style.display = 'inline-block';
-        }
-
-        function nextQuestion() {
-            if (questionsAsked >= maxQuestions) {
-                showFinalScore();
-                return;
-            }
-            generateQuestion();
-            document.getElementById('checkBtn').style.display = 'inline-block';
-        }
-
-        function showFinalScore() {
-            const container = document.querySelector('.game-container');
-            const percentage = Math.round((score / maxQuestions) * 100);
-            
-            container.innerHTML = `
-                <h1>🎉 Game Complete! 🎉</h1>
-                <div style="margin: 50px 0;">
-                    <div style="font-size: 5em; font-weight: bold; color: #667eea; margin-bottom: 20px;">
-                        ${score} / ${maxQuestions}
-                    </div>
-                    <div style="font-size: 2.5em; color: #2d3436; font-weight: bold; margin-bottom: 30px;">
-                        ${percentage}% Correct!
-                    </div>
-                    <div style="font-size: 3em; margin: 30px 0;">
-                        ${percentage >= 90 ? '🌟 Outstanding!' : percentage >= 75 ? '⭐ Great Job!' : percentage >= 60 ? '👏 Good Work!' : '💪 Keep Practicing!'}
-                    </div>
-                </div>
-                <button onclick="location.reload()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-top: 30px;">
-                    Play Again
-                </button>
-                <button onclick="window.location.href='../math-index.html'" style="background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); margin-top: 30px;">
-                    Back to Activities
-                </button>
-            `;
-            
-            // Play final audio feedback
-            if (percentage >= 90) {
-                playAudioFeedback('Outstanding! You are a number pattern expert!');
-            } else if (percentage >= 75) {
-                playAudioFeedback('Great job! You did really well!');
-            } else if (percentage >= 60) {
-                playAudioFeedback('Good work! Keep practicing!');
-            } else {
-                playAudioFeedback('Keep practicing! You will get better!');
+                    if (!checked) return;
+                    const g = gap(); g.innerHTML = ball(answer, 'placed good');
+                    pool.querySelectorAll('.ball.answer').forEach(b => b.classList.add('used'));
+                }, 1300);
+                if (!last) setTimeout(() => { if (checked) $('next-btn').classList.remove('hidden'); }, 1300);
+                speak(`Not quite. Let's count.`, () => readNumbers(() => next()), 900, 0.9);
             }
         }
 
-        function updateScore() {
-            document.getElementById('score').textContent = `Score: ${score} / ${questionsAsked} | Questions: ${questionsAsked} / ${maxQuestions}`;
+        function showResults() {
+            stopAll(); qid++;
+            $('play').classList.add('hidden'); ['check-btn', 'next-btn'].forEach(id => $(id).classList.add('hidden'));
+            q = QUESTIONS; updateStats();
+            const pct = Math.round(score / QUESTIONS * 100);
+            let medal, text, say;
+            if (pct >= 90) { medal = '<span class="medal gold">🏆 Outstanding!</span>'; text = 'You are a number pattern expert!'; say = 'Outstanding! You are a number pattern expert!'; confetti(90); }
+            else if (pct >= 75) { medal = '<span class="medal silver">⭐ Great Job!</span>'; text = 'You did really well!'; say = 'Great job! You did really well!'; confetti(50); }
+            else if (pct >= 60) { medal = '<span class="medal bronze">👏 Good Work!</span>'; text = 'Keep practising!'; say = 'Good work! Keep practising!'; confetti(25); }
+            else { medal = '<span class="medal bronze">💪 Keep Practising!</span>'; text = 'You will get better!'; say = 'Keep practising! You will get better!'; }
+            feedback.textContent = '🎉 Game complete! 🎉'; feedback.className = 'feedback correct';
+            $('summary').innerHTML = `<span class="big">🔢</span>You got <b>${score} out of ${QUESTIONS}</b> right (${pct}%)<br>${medal}<br>${text}`;
+            $('summary').classList.remove('hidden'); $('again-btn').classList.remove('hidden');
+            playLevelSound();
+            speak(say, null);
+        }
+        function start(sayIt) {
+            q = 0; score = 0; streak = 0;
+            $('play').classList.remove('hidden'); $('summary').classList.add('hidden'); $('again-btn').classList.add('hidden');
+            loadQuestion(sayIt);
         }
 
-        // Initialize game
-        generateQuestion();
+        speakerBtn.addEventListener('click', () => { initAudio(); if (!busy) { stopAll(); readNumbers(null); } });
+        $('check-btn').addEventListener('click', () => { initAudio(); check(); });
+        $('next-btn').addEventListener('click', () => { initAudio(); q++; if (q >= QUESTIONS) showResults(); else loadQuestion(true); });
+        $('again-btn').addEventListener('click', () => { initAudio(); start(true); });
+        start(false);
+
+        // Browsers only allow sound after a tap: the first tap anywhere reads the first question
+        let firstTap = true;
+        document.addEventListener('pointerdown', (e) => {
+            if (!firstTap) return; firstTap = false; initAudio();
+            if (!e.target.closest('#speaker, .ball, .nav-btn, .big-btn') && q === 0 && chosen === null)
+                setTimeout(() => readNumbers(null), 250);
+        }, true);
     </script>
 </body>
 </html>
