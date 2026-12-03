@@ -437,11 +437,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const dots = (a, c1, b, c2) => ({ a, b, c1: DOT[c1], c2: DOT[c2], n1: c1 + ' dot', n2: c2 + ' dot' });
         const pics = (a, e1, b, e2, n1, n2) => ({ a, b, e1, e2, n1, n2 });
         const LEVELS = [
-            { name: 'Make 5 🔵', list: [dots(2,'blue',3,'red'), dots(1,'green',4,'orange'), dots(3,'purple',2,'pink'), dots(0,'blue',5,'red'), dots(4,'green',1,'yellow'), dots(5,'orange',0,'blue'), dots(2,'pink',3,'purple')] },
-            { name: 'Make 8 🍎', list: [pics(3,'🍎',5,'🍌','apple','banana'), pics(4,'🍊',4,'🍋','orange','lemon'), pics(2,'🍓',6,'🍇','strawberry','bunch of grapes'), pics(0,'🍎',8,'🍑','apple','peach'),
+            { name: 'Make 5 🔵', cat: 'dot', list: [dots(2,'blue',3,'red'), dots(1,'green',4,'orange'), dots(3,'purple',2,'pink'), dots(0,'blue',5,'red'), dots(4,'green',1,'yellow'), dots(5,'orange',0,'blue'), dots(2,'pink',3,'purple')] },
+            { name: 'Make 8 🍎', cat: 'fruit', list: [pics(3,'🍎',5,'🍌','apple','banana'), pics(4,'🍊',4,'🍋','orange','lemon'), pics(2,'🍓',6,'🍇','strawberry','bunch of grapes'), pics(0,'🍎',8,'🍑','apple','peach'),
                                          pics(7,'🍉',1,'🍒','watermelon','cherry'), pics(6,'🍌',2,'🍊','banana','orange'), pics(5,'🍋',3,'🍓','lemon','strawberry')] },
-            { name: 'Make 10 🟢', list: [dots(2,'blue',8,'red'), dots(5,'green',5,'orange'), dots(3,'purple',7,'pink'), dots(0,'blue',10,'red'), dots(6,'green',4,'yellow'), dots(9,'brown',1,'blue'), dots(10,'orange',0,'pink')] },
-            { name: 'Make 10 🐶', list: [pics(4,'🐶',6,'🐱','dog','cat'), pics(7,'🐰',3,'🐻','rabbit','bear'), pics(2,'🐼',8,'🐸','panda','frog'), pics(0,'🐶',10,'🐱','dog','cat'),
+            { name: 'Make 10 🟢', cat: 'dot', list: [dots(2,'blue',8,'red'), dots(5,'green',5,'orange'), dots(3,'purple',7,'pink'), dots(0,'blue',10,'red'), dots(6,'green',4,'yellow'), dots(9,'brown',1,'blue'), dots(10,'orange',0,'pink')] },
+            { name: 'Make 10 🐶', cat: 'animal', list: [pics(4,'🐶',6,'🐱','dog','cat'), pics(7,'🐰',3,'🐻','rabbit','bear'), pics(2,'🐼',8,'🐸','panda','frog'), pics(0,'🐶',10,'🐱','dog','cat'),
                                           pics(5,'🐢',5,'🦊','turtle','fox'), pics(9,'🐷',1,'🐮','pig','cow'), pics(10,'🐭',0,'🐹','mouse','hamster')] }
         ];
         const PLURAL = { 'bunch of grapes': 'bunches of grapes', cherry: 'cherries', strawberry: 'strawberries', peach: 'peaches', fox: 'foxes', mouse: 'mice', 'red dot': 'red dots' };
@@ -695,7 +695,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 () => { glow(slots[1]); speak('plus', next, 100, 0.9); },
                 () => { grp(secondG).forEach(glow); glow(slots[2]); speak(`${NUMBER_WORDS[y]} ${plural(nameOf(secondG), y)}`, next, 200, 0.85); },
                 () => { glow(slots[3]); speak('equals', next, 100, 0.9); },
-                () => { cells.forEach(c => glow(c.firstElementChild)); glow(slots[4]); speak(`${NUMBER_WORDS[total()]}! ${NUMBER_WORDS[x]} plus ${NUMBER_WORDS[y]} equals ${NUMBER_WORDS[total()]}.`, afterChallenge, 900, 0.85); }
+                () => { cells.forEach(c => glow(c.firstElementChild)); glow(slots[4]); const all = cfg.n1 === cfg.n2 ? cfg.n1 : LEVELS[level].cat;   // two kinds together: fruits, animals or dots
+                       speak(`${NUMBER_WORDS[total()]} ${plural(all, total())}! ${NUMBER_WORDS[x]} plus ${NUMBER_WORDS[y]} equals ${NUMBER_WORDS[total()]}.`, afterChallenge, 900, 0.85); }
             ];
             function next() { if (my === qid && k < steps.length) steps[k++](); }
             setTimeout(next, 500);
