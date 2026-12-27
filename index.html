@@ -228,6 +228,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
         .soon b { color: var(--ink); }
 
+        /* ---------- Live class card ---------- */
+        .live {
+            position: relative; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+            margin-top: 34px; padding: 22px 26px;
+            background: #6B63D6; color: #fff; border-radius: 30px; text-decoration: none;
+            box-shadow: 0 10px 0 #4A43A8, 0 18px 30px rgba(0, 0, 0, .18);
+            transition: transform .2s, box-shadow .2s; overflow: hidden;
+        }
+        .live::after {
+            content: ''; position: absolute; top: -50px; right: -50px;
+            width: 160px; height: 160px; border-radius: 50%; background: rgba(255, 255, 255, .14);
+        }
+        .live:hover { transform: translateY(-6px); box-shadow: 0 16px 0 #4A43A8, 0 24px 34px rgba(0, 0, 0, .2); }
+        .live:active { transform: translateY(6px); box-shadow: 0 4px 0 #4A43A8; }
+        .live[hidden] { display: none; }
+        .live-note { display: block; margin-top: 8px; font-weight: 600; background: rgba(0, 0, 0, .18); border-radius: 12px; padding: 6px 12px; }
+        .live-note:empty { display: none; }
+        .live:focus-visible { outline: 5px solid var(--ink); outline-offset: 4px; }
+        .live-emoji { font-size: 3.4rem; line-height: 1; animation: bob 3s ease-in-out infinite; }
+        .live-text { flex: 1; min-width: 220px; }
+        .live-title { font-size: 1.8rem; font-weight: 700; line-height: 1.15; }
+        .live-desc { font-size: 1.1rem; opacity: .95; margin-top: 4px; }
+        .live-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .live-tags span { background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 3px 12px; font-size: .95rem; font-weight: 500; }
+        .live-go {
+            position: relative; z-index: 1; background: #fff; color: #4A43A8; font-weight: 700; font-size: 1.15rem;
+            padding: 12px 22px; border-radius: 999px; box-shadow: 0 4px 0 rgba(0, 0, 0, .2); white-space: nowrap;
+        }
+        .live .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #FF4D6D; margin-right: 6px; animation: pulse 1.4s ease-in-out infinite; vertical-align: middle; }
+
         /* ---------- Footer ---------- */
         footer {
             margin-top: 44px; text-align: center;
@@ -271,6 +301,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .grade-desc { font-size: .9rem; }
             .subj { font-size: .8rem; padding: 2px 7px 2px 5px; border-width: 2px; }
             .subj i { font-size: .9rem; }
+            .live { padding: 18px; gap: 14px; justify-content: center; text-align: center; }
+            .live-title { font-size: 1.4rem; }
+            .live-tags { justify-content: center; }
         }
         @media (max-width: 380px) { .grades { grid-template-columns: 1fr; } }
 
@@ -459,6 +492,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="soon">🔒 <b>Grade 3</b> coming soon</div>
         </div>
 
+        <!-- Live class: lessons with the teacher on Microsoft Teams (SeDEC accounts) -->
+        <a class="live" href="live-class.html" id="liveCard" hidden aria-label="Live Class: join a live lesson with your teacher on Microsoft Teams">
+            <div class="live-emoji" aria-hidden="true">🎥</div>
+            <div class="live-text">
+                <div class="live-title"><span class="dot" aria-hidden="true"></span>Live Class</div>
+                <div class="live-desc">Learn with your teacher, live, from home.</div>
+                <span class="live-note" id="liveNote"></span>
+                <div class="live-tags">
+                    <span>🧒 Pupils: join my class</span>
+                    <span>👩‍🏫 Teachers: SeDEC account</span>
+                    <span>👨‍👩‍👧 Parents' guide</span>
+                </div>
+            </div>
+            <span class="live-go">Go ➜</span>
+        </a>
+
         <footer>
             <p><strong>© <span id="year">2026</span> Ramsamy Pierre Rudaryo</strong></p>
             <p>Interactive Learning Platform - Making Learning Fun for Every Child</p>
@@ -474,6 +523,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li>Nothing needs to be installed, and children don't need an account.</li>
             <li>Younger children can tap <b>🔊 Listen</b> to hear the instructions on the home page.</li>
             <li>New activities are added regularly. Look for the <b>NEW!</b> ribbon.</li>
+            <li id="liveInfo" hidden><b>🎥 Live Class:</b> during a school closure, teachers with a SeDEC account (…@sedec.mu) can hold live lessons on Microsoft Teams. Pupils join with the link the teacher sends to parents.</li>
         </ul>
         <p>Tip: sit with younger children for the first few activities, then let them explore on their own.</p>
         <form method="dialog"><button class="read-btn">Close</button></form>
@@ -544,7 +594,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             say('Hello, friend! Welcome to the Interactive Learning Platform. ' +
                 'Pick your grade and start playing! ' +
                 'Grade 1 is yellow. Grade 4 is green. Grade 5 is blue. Grade 6 is orange. ' +
-                'At the bottom of each card you can see the subjects. Tap one to go straight to it: MATHS, ENG for English, FRE for French, SCI for Science, BOOKS for Book Corner, and HIST and GEO for History and Geography.');
+                'At the bottom of each card you can see the subjects. Tap one to go straight to it: MATHS, ENG for English, FRE for French, SCI for Science, BOOKS for Book Corner, and HIST and GEO for History and Geography. ' +
+                (liveOn ? 'At the bottom, the purple Live Class card lets you join a live lesson with your teacher.' : ''));
         });
 
         // ---------- Remember last grade ----------
@@ -578,6 +629,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 });
             });
         });
+
+        // ---------- Live class: shown ONLY when switched on in live-class-config.json ----------
+        var liveOn = false;
+        var liveCard = document.getElementById('liveCard');
+        liveCard.addEventListener('click', function (e) { go(e, liveCard.href); });
+        fetch('live-class-config.json', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (cfg) {
+                if (!cfg || cfg.active !== true) return;
+                liveOn = true;
+                liveCard.hidden = false;
+                document.getElementById('liveInfo').hidden = false;
+                document.getElementById('liveNote').textContent = cfg.message || '';
+            })
+            .catch(function () { /* no config = live class stays hidden */ });
 
         // ---------- Teachers & parents ----------
         var dlg = document.getElementById('adultsDialog');
