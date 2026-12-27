@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Class | Learning for Fun</title>
+<meta name="description" content="Live online lessons with your teacher, using Microsoft Teams. For SeDEC schools.">
+<style>
+  :root{
+    --ink:#1d2433; --soft:#5d6679; --line:#dde2ec; --page:#f5f7fb;
+    --main:#4b53bc;      /* Teams purple */
+    --main2:#3a41a0;
+    --sun:#ffb703; --green:#1f9d55; --red:#d62f2f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--page);color:var(--ink);font-size:17px;line-height:1.5}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+  a{color:var(--main)}
+
+  header{background:linear-gradient(135deg,var(--main),#6b73d9);color:#fff;text-align:center;padding:30px 16px 64px}
+  header .emoji{font-size:2.6rem;line-height:1}
+  header h1{margin:6px 0 4px;font-size:clamp(1.6rem,5vw,2.3rem)}
+  header p{margin:0;opacity:.92}
+  .back{position:absolute;left:14px;top:14px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:3px 12px;font-size:.92rem}
+
+  .who{position:relative;z-index:2;max-width:880px;margin:-40px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .who button{background:#fff;border:2px solid transparent;border-radius:16px;padding:16px 10px;box-shadow:0 6px 18px rgba(30,40,90,.12);text-align:center;color:var(--ink)}
+  .who button .i{font-size:2rem;display:block}
+  .who button b{display:block;font-size:1.05rem}
+  .who button small{color:var(--soft)}
+  .who button.on{border-color:var(--main);background:#f0f1ff}
+
+  main{max-width:880px;margin:0 auto;padding:18px 16px 50px}
+  .panel{display:none}.panel.on{display:block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+  .card h2{margin:0 0 6px;font-size:1.3rem}
+  .card h3{margin:16px 0 6px;font-size:1.05rem}
+  .step{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--main);color:#fff;font-weight:700;font-size:.95rem;margin-right:8px;flex:none}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+  label{display:block;font-weight:600;font-size:.95rem;margin:12px 0 4px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid #c7cedb;border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:150px;resize:vertical;font-size:.95rem}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:12px 20px;background:var(--main);color:#fff;font-weight:700;margin-top:14px;text-decoration:none}
+  .btn:hover{background:var(--main2)}
+  .btn.green{background:#25a35a}.btn.green:hover{background:#1d8a4b}
+  .btn.light{background:#fff;color:var(--ink);border:1px solid #c7cedb}
+  .btn.light:hover{border-color:var(--main);color:var(--main)}
+  .note{background:#fff8e6;border:1px solid #ffe2a3;border-radius:12px;padding:12px 14px;font-size:.95rem;margin-top:12px}
+  .note.blue{background:#eef0ff;border-color:#cfd3ff}
+  .note.red{background:#fdecec;border-color:#f6c2c2}
+  .lock{display:flex;gap:12px;align-items:flex-start}
+  .lock .i{font-size:1.6rem}
+  ul.check{list-style:none;padding:0;margin:8px 0 0}
+  ul.check li{padding:6px 0 6px 32px;position:relative;border-top:1px dashed var(--line)}
+  ul.check li:first-child{border-top:none}
+  ul.check li::before{content:"✓";position:absolute;left:4px;top:5px;width:20px;height:20px;border-radius:50%;background:#e5f6ec;color:var(--green);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+  .err{color:var(--red);font-weight:600;font-size:.95rem;margin-top:8px;min-height:1.2em}
+  .or{display:flex;align-items:center;gap:10px;color:var(--soft);margin:18px 0 4px;font-size:.92rem}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .idbox{display:none;background:#f0f1ff;border-radius:12px;padding:12px 14px;margin-top:12px}
+  .idbox.on{display:block}
+  .idbox code{font-size:1.15rem;font-weight:700;letter-spacing:.04em}
+  .rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:8px}
+  .rule{background:var(--page);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+  .rule .i{font-size:1.5rem;line-height:1}
+  details{border-top:1px solid var(--line);padding:10px 0}
+  details:first-of-type{border-top:none}
+  summary{cursor:pointer;font-weight:600}
+  body.wait .who, body.wait main{visibility:hidden}
+  body.off .who, body.off main{display:none}
+  .closed{display:none;max-width:640px;margin:-40px auto 40px;padding:0 16px;position:relative;z-index:2}
+  body.off .closed{display:block}
+  .closed .card{text-align:center;box-shadow:0 6px 18px rgba(30,40,90,.12)}
+  .closed .i{font-size:3rem}
+  .banner{display:none;background:#fff3cd;border:1px solid #ffe08a;border-radius:12px;padding:10px 14px;font-weight:600;margin-top:4px}
+  .banner.on{display:block}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.on{opacity:1}
+  footer{text-align:center;color:var(--soft);font-size:.88rem;padding:10px 16px 30px}
+  @media (max-width:640px){
+    .who{grid-template-columns:1fr 1fr 1fr;gap:8px}.who button{padding:12px 4px}.who button small{display:none}
+    .row,.row3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body class="wait">
+<header style="position:relative">
+  <a class="back" href="index.html">‹ Home</a>
+  <div class="emoji">🎥</div>
+  <h1>Live Class</h1>
+  <p>Learn with your teacher, live, from home</p>
+</header>
+
+<div class="closed" role="status">
+  <div class="card">
+    <div class="i">🏫</div>
+    <h2>Live classes are not open at the moment</h2>
+    <p>Live classes are opened by SeDEC only when schools are closed (for example during a lockdown). For now, learn at school and have fun with the activities on the home page.</p>
+    <a class="btn" href="index.html">🏠 Back to the activities</a>
+  </div>
+</div>
+
+<nav class="who" aria-label="Who are you?">
+  <button data-p="pupil" class="on"><span class="i">🧒</span><b>I am a pupil</b><small>Join my class</small></button>
+  <button data-p="teacher"><span class="i">👩‍🏫</span><b>I am a teacher</b><small>SeDEC staff only</small></button>
+  <button data-p="parents"><span class="i">👨‍👩‍👧</span><b>Parents</b><small>How it works</small></button>
+</nav>
+
+<main>
+<div class="banner" id="banner"></div>
+<!-- =============================== PUPIL =============================== -->
+<section class="panel on" id="pupil">
+  <div class="card">
+    <h2>🧒 Join my class</h2>
+    <p style="margin:0;color:var(--soft)">Your teacher sends the link (or a meeting ID and passcode) to your parents.</p>
+
+    <label for="plink">Paste the link from your teacher</label>
+    <input id="plink" type="url" placeholder="https://teams.microsoft.com/..." autocomplete="off">
+    <div class="err" id="perr"></div>
+    <button class="btn" id="pgo">▶ Join the class</button>
+
+    <div class="or">or, if you have a meeting ID</div>
+    <div class="row">
+      <div><label for="pid">Meeting ID</label><input id="pid" inputmode="numeric" placeholder="e.g. 312 456 789 012" autocomplete="off"></div>
+      <div><label for="ppass">Passcode</label><input id="ppass" placeholder="e.g. aB3cD4" autocomplete="off"></div>
+    </div>
+    <button class="btn light" id="pidgo">Join with meeting ID</button>
+    <div class="idbox" id="idbox">On the Microsoft page that opens, type:<br>
+      Meeting ID: <code id="idshow"></code> &nbsp; Passcode: <code id="passshow"></code></div>
+
+    <div class="note blue">💡 <b>Tip:</b> when Teams opens, choose <b>“Continue on this browser”</b>. You do not need to install anything. Type your <b>first name and class</b> (e.g. “Lina – 4 Blue”), then wait: your teacher will let you in.</div>
+  </div>
+
+  <div class="card">
+    <h2>⭐ Our class rules</h2>
+    <div class="rules">
+      <div class="rule"><span class="i">🔇</span><span>Keep your microphone <b>off</b> until your teacher asks you to speak.</span></div>
+      <div class="rule"><span class="i">✋</span><span>Use the <b>raise hand</b> button to ask a question.</span></div>
+      <div class="rule"><span class="i">🙂</span><span>Use only your <b>first name</b>. Never share your address or phone number.</span></div>
+      <div class="rule"><span class="i">💬</span><span>Be kind in the chat. Write only about the lesson.</span></div>
+      <div class="rule"><span class="i">🏠</span><span>Sit in a quiet place, with a grown-up at home nearby.</span></div>
+      <div class="rule"><span class="i">📵</span><span>Never take photos or videos of the lesson.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== TEACHER =============================== -->
+<section class="panel" id="teacher">
+  <div class="card">
+    <div class="lock"><span class="i">🔒</span>
+      <div><h2 style="margin:0">For SeDEC teaching staff only</h2>
+      <p style="margin:4px 0 0">You can create a live class only with your <b>SeDEC Outlook account (…@sedec.mu)</b>. Teams will ask you to sign in with it. Other accounts cannot create a class here.</p></div>
+    </div>
+    <label for="email">Your SeDEC email address</label>
+    <input id="email" type="email" placeholder="firstname.lastname@sedec.mu" autocomplete="email">
+    <div class="err" id="eerr"></div>
+  </div>
+
+  <div class="card" id="tsteps" style="opacity:.45;pointer-events:none" aria-disabled="true">
+    <h2><span class="step">1</span>Plan your live class</h2>
+    <div class="row">
+      <div><label for="school">School</label><input id="school" placeholder="e.g. St Joseph RCA"></div>
+      <div><label for="klass">Class</label><input id="klass" placeholder="e.g. Grade 4 Blue"></div>
+    </div>
+    <label for="subject">Subject or lesson</label>
+    <input id="subject" placeholder="e.g. Maths – Fractions">
+    <div class="row3">
+      <div><label for="day">Date</label><input id="day" type="date"></div>
+      <div><label for="start">Start time</label><input id="start" type="time" value="09:00"></div>
+      <div><label for="dur">Length</label>
+        <select id="dur"><option value="30">30 minutes</option><option value="40" selected>40 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 h 30</option></select></div>
+    </div>
+    <button class="btn" id="tcreate">📅 Create the meeting in Teams</button>
+    <p style="font-size:.92rem;color:var(--soft);margin:8px 0 0">Teams opens with the meeting already filled in. Sign in with your @sedec.mu account if asked, check the details, then click <b>Save</b> (or <b>Send</b>).</p>
+
+    <h3><span class="step">2</span>Before the lesson, in the meeting options</h3>
+    <p style="margin:0;font-size:.95rem">In Teams, open the meeting, then <b>Meeting options</b>:</p>
+    <ul class="check">
+      <li><b>Who can bypass the lobby:</b> “Only me” (or “Only organizers”). Pupils wait until you let them in.</li>
+      <li><b>Who can present:</b> “Only me”.</li>
+      <li><b>Allow mic / camera for attendees:</b> turn off at the start; turn on when you need it.</li>
+      <li><b>Recording:</b> do not record unless SeDEC and the parents have agreed in writing.</li>
+      <li>Let in only pupils whose names you recognise.</li>
+    </ul>
+
+    <h3><span class="step">3</span>Send the invitation to parents</h3>
+    <p style="margin:0;font-size:.95rem">In Teams, open the meeting and copy the <b>join link</b> (or the meeting ID and passcode). Paste it below. The message is ready to send by WhatsApp or email.</p>
+    <label for="tlink">Join link from Teams</label>
+    <input id="tlink" type="url" placeholder="https://teams.microsoft.com/..." autocomplete="off">
+    <div class="row">
+      <div><label for="tid">Meeting ID (optional)</label><input id="tid" placeholder="312 456 789 012" autocomplete="off"></div>
+      <div><label for="tpass">Passcode (optional)</label><input id="tpass" placeholder="aB3cD4" autocomplete="off"></div>
+    </div>
+    <div class="err" id="terr"></div>
+    <label for="msg">Message for parents</label>
+    <textarea id="msg" spellcheck="true"></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="btn green" id="wa">💬 Send by WhatsApp</button>
+      <button class="btn light" id="mail">✉️ Send by email</button>
+      <button class="btn light" id="copy">📋 Copy</button>
+    </div>
+
+    <h3><span class="step">4</span>During the lesson</h3>
+    <ul class="check">
+      <li>Share your screen to show the games and activities from <b>Learning for Fun</b>.</li>
+      <li>Remind pupils of the class rules (they are on the pupils’ page).</li>
+      <li>End the meeting for everyone when the lesson is over (<b>Leave → End meeting</b>).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =============================== PARENTS =============================== -->
+<section class="panel" id="parents">
+  <div class="card">
+    <h2>👨‍👩‍👧 Information for parents</h2>
+    <p style="margin:0">Live classes use <b>Microsoft Teams</b>, managed by SeDEC. Only teachers with a SeDEC account can create a class. Your child joins with the link the teacher sends you, from a computer, tablet or phone. No account and no payment are needed.</p>
+    <details open><summary>How to join</summary>
+      <ol>
+        <li>Open the link sent by the teacher, or go to the <b>“I am a pupil”</b> page and paste it.</li>
+        <li>Choose <b>“Continue on this browser”</b> (on a phone, you may be asked to install the free Teams app).</li>
+        <li>Allow the camera and microphone when the browser asks.</li>
+        <li>Type your child’s <b>first name and class</b>, then click <b>Join now</b>. The teacher will let your child in.</li>
+      </ol>
+    </details>
+    <details><summary>Keeping your child safe</summary>
+      <ul>
+        <li>Stay nearby during the lesson, especially for young children.</li>
+        <li>Only open links sent by your child’s teacher or school. Never share the link on social media.</li>
+        <li>Your child should use only their first name, and should not show personal information at home.</li>
+        <li>Lessons are not recorded without your agreement.</li>
+        <li>If something worries you, contact the teacher or the Head of school.</li>
+      </ul>
+    </details>
+    <details><summary>It doesn’t work?</summary>
+      <ul>
+        <li>Use a recent browser: Microsoft Edge or Google Chrome work best.</li>
+        <li>Check that the camera and microphone are allowed (the small camera icon in the address bar).</li>
+        <li>If the link has expired, ask the teacher for a new one.</li>
+        <li>On a slow connection, turn the camera off: your child will still see and hear the teacher.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>Live Class · Learning for Fun · For schools under SeDEC. Meetings are held in Microsoft Teams with SeDEC accounts.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+/* ----- ON / OFF switch: live-class-config.json, "active": true or false ----- */
+fetch("live-class-config.json", { cache: "no-store" })
+  .then(r => r.ok ? r.json() : null)
+  .then(cfg => {
+    document.body.classList.remove("wait");
+    if(!cfg || cfg.active !== true){ document.body.classList.add("off"); return; }
+    if(cfg.message){ $("#banner").textContent = "📢 " + cfg.message; $("#banner").classList.add("on"); }
+  })
+  .catch(() => { document.body.classList.remove("wait"); document.body.classList.add("off"); });
+const DOMAINE = "@sedec.mu";
+const toast = t => { const e=$("#toast"); e.textContent=t; e.classList.add("on"); setTimeout(()=>e.classList.remove("on"),2200); };
+
+/* ----- tabs ----- */
+function voir(p){
+  document.querySelectorAll(".who button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("on",x.id===p));
+  history.replaceState(null,"","#"+p);
+}
+document.querySelectorAll(".who button").forEach(b=>b.onclick=()=>voir(b.dataset.p));
+if(["teacher","parents","pupil"].includes(location.hash.slice(1))) voir(location.hash.slice(1));
+
+/* ----- a meeting link must be a real Teams link ----- */
+function lienTeams(s){
+  try{
+    const u = new URL(s.trim());
+    return u.protocol==="https:" && (u.hostname==="teams.microsoft.com" || u.hostname.endsWith(".teams.microsoft.com")) ? u.href : null;
+  }catch(e){ return null; }
+}
+
+/* ================= PUPIL ================= */
+$("#pgo").onclick = () => {
+  const v = $("#plink").value;
+  if(!v.trim()){ $("#perr").textContent = "Paste the link from your teacher first."; return; }
+  const u = lienTeams(v);
+  if(!u){ $("#perr").textContent = "This is not a Microsoft Teams link. Check the link your teacher sent."; return; }
+  $("#perr").textContent = "";
+  window.open(u, "_blank", "noopener");
+};
+$("#plink").addEventListener("keydown", e => { if(e.key==="Enter") $("#pgo").click(); });
+$("#pidgo").onclick = () => {
+  const id = $("#pid").value.replace(/\D/g,""), pass = $("#ppass").value.trim();
+  if(id.length < 9){ $("#perr").textContent = "Type the meeting ID (numbers only) from your teacher."; $("#pid").focus(); return; }
+  $("#perr").textContent = "";
+  $("#idshow").textContent = id.replace(/(\d{3})(?=\d)/g,"$1 ");
+  $("#passshow").textContent = pass || "—";
+  $("#idbox").classList.add("on");
+  window.open("https://www.microsoft.com/microsoft-teams/join-a-meeting", "_blank", "noopener");
+};
+
+/* ================= TEACHER ================= */
+let email = "";
+try{ email = localStorage.getItem("lc-email") || ""; }catch(e){}
+$("#email").value = email;
+function verifierEmail(){
+  const v = $("#email").value.trim().toLowerCase();
+  const ok = /^[^\s@]+@sedec\.mu$/.test(v);
+  $("#eerr").textContent = v && !ok ? "Please use your SeDEC address, ending in " + DOMAINE + "." : "";
+  const s = $("#tsteps");
+  s.style.opacity = ok ? 1 : .45; s.style.pointerEvents = ok ? "auto" : "none"; s.setAttribute("aria-disabled", ok ? "false" : "true");
+  if(ok){ try{ localStorage.setItem("lc-email", v); }catch(e){} }
+  return ok;
+}
+$("#email").addEventListener("input", verifierEmail);
+verifierEmail();
+
+// remember school / class
+["school","klass"].forEach(k=>{ try{ $("#"+k).value = localStorage.getItem("lc-"+k) || ""; }catch(e){}
+  $("#"+k).addEventListener("change", e=>{ try{ localStorage.setItem("lc-"+k, e.target.value); }catch(err){} }); });
+
+const pad = n => String(n).padStart(2,"0");
+const auj = new Date(); $("#day").value = auj.getFullYear()+"-"+pad(auj.getMonth()+1)+"-"+pad(auj.getDate());
+const titre = () => [$("#klass").value.trim(), $("#subject").value.trim()].filter(Boolean).join(" – ") || "Live class";
+
+function isoLocal(dateStr, timeStr, plusMin){
+  const [y,m,d] = dateStr.split("-").map(Number), [h,mi] = timeStr.split(":").map(Number);
+  const t = new Date(y, m-1, d, h, mi + (plusMin||0));
+  const off = -t.getTimezoneOffset(), sg = off>=0?"+":"-";
+  return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}T${pad(t.getHours())}:${pad(t.getMinutes())}:00${sg}${pad(Math.floor(Math.abs(off)/60))}:${pad(Math.abs(off)%60)}`;
+}
+
+$("#tcreate").onclick = () => {
+  if(!verifierEmail()) return;
+  if(!$("#day").value || !$("#start").value){ toast("Choose the date and start time"); return; }
+  const debut = isoLocal($("#day").value, $("#start").value), fin = isoLocal($("#day").value, $("#start").value, +$("#dur").value);
+  const contenu = `Live class${$("#school").value ? " – " + $("#school").value.trim() : ""}. Learning for Fun: https://learning-for-fun.org`;
+  const url = "https://teams.microsoft.com/l/meeting/new?subject=" + encodeURIComponent(titre()) +
+    "&startTime=" + encodeURIComponent(debut) + "&endTime=" + encodeURIComponent(fin) + "&content=" + encodeURIComponent(contenu) +
+    "&login_hint=" + encodeURIComponent($("#email").value.trim());
+  window.open(url, "_blank", "noopener");
+  majMessage();
+};
+
+const JOURS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MOIS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function majMessage(){
+  const lien = $("#tlink").value.trim(), ok = lienTeams(lien);
+  $("#terr").textContent = lien && !ok ? "This does not look like a Teams link. Copy it again from Teams." : "";
+  const [y,m,d] = ($("#day").value || "").split("-").map(Number);
+  const quand = y ? `${JOURS[new Date(y,m-1,d).getDay()]} ${d} ${MOIS[m-1]} ${y}, at ${$("#start").value}` : "";
+  let t = `Dear parents,\n\n${$("#klass").value.trim() ? "Class " + $("#klass").value.trim() : "Our class"} will have a live lesson on Microsoft Teams` +
+    ($("#subject").value.trim() ? ` (${$("#subject").value.trim()})` : "") + (quand ? `:\n📅 ${quand} (${$("#dur").selectedOptions[0].text})` : ".") + "\n\n";
+  if(ok) t += `👉 Join with this link:\n${ok}\n`;
+  if($("#tid").value.trim()) t += `Meeting ID: ${$("#tid").value.trim()}` + ($("#tpass").value.trim() ? `  ·  Passcode: ${$("#tpass").value.trim()}` : "") + "\n";
+  t += `\nYou can also go to https://learning-for-fun.org/live-class.html and choose “I am a pupil”.\n` +
+       `Please join 5 minutes early, type your child’s first name and class, and wait to be let in. No account is needed.\n` +
+       `Please do not share this link with anyone else.\n\nThank you,\n` +
+       ($("#school").value.trim() ? $("#school").value.trim() : "");
+  $("#msg").value = t.trim();
+}
+["tlink","tid","tpass","klass","subject","day","start","dur","school"].forEach(k=>$("#"+k).addEventListener("input", majMessage));
+$("#dur").addEventListener("change", majMessage);
+majMessage();
+
+$("#wa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent($("#msg").value), "_blank", "noopener");
+$("#mail").onclick = () => { location.href = "mailto:?subject=" + encodeURIComponent("Live class – " + titre()) + "&body=" + encodeURIComponent($("#msg").value); };
+$("#copy").onclick = async () => { try{ await navigator.clipboard.writeText($("#msg").value); toast("Message copied"); }catch(e){ $("#msg").select(); document.execCommand("copy"); toast("Message copied"); } };
+</script>
+</body>
+</html>
