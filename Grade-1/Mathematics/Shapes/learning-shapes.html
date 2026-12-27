@@ -9,336 +9,204 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TCBV2GCV');</script>
 <!-- End Google Tag Manager -->
 
-
-
-    
-    
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Learning Shapes</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔷</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- font loads in the background so the board shows straight away -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #1E2A4A;
+            --wood: #8B5A2B;
+            --wood-dark: #5E3A17;
+            --wood-light: #E0A85C;
+            --frame: #C98B4B;
+            /* Shapes board: deep midnight blue (the Numbers games use green) */
+            --board: #2C4677;
+            --board-dark: #1D3057;
+            --board-light: #3D5F99;
+            --chalk: #FFFDF2;
+            --font: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
         }
 
         body {
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: var(--font);
+            color: var(--ink);
+            background: linear-gradient(160deg, #FFF1DD 0%, #FFDDBA 55%, #FFCFA3 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 8px 14px 24px;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+        /* ---------- Decoration row ---------- */
+        .deco { max-width: 900px; margin: 0 auto 4px; display: flex; justify-content: space-around; font-size: 1.7rem; }
+        .deco span { animation: bob 3s ease-in-out infinite; }
+        .deco span:nth-child(2n) { animation-delay: -1.5s; }
+        @keyframes bob { 50% { transform: translateY(-4px); } }
 
-        h1 {
-            text-align: center;
-            color: white;
-            font-size: 3em;
-            margin-bottom: 10px;
-            text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+        /* ---------- Top bar ---------- */
+        .topbar { max-width: 900px; margin: 0 auto 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .topbar .spacer { flex: 1; }
+        .nav-btn, .big-btn, .speaker-button, .lvl-btn {
+            font-family: var(--font); font-weight: 600; color: var(--chalk);
+            background: linear-gradient(180deg, #A06A35 0%, var(--wood) 100%);
+            border: 3px solid var(--wood-light); cursor: pointer; text-decoration: none;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.25);
+            text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: transform .15s;
         }
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; padding: 7px 18px 7px 14px; border-radius: 14px; }
+        .nav-btn:hover, .big-btn:hover, .lvl-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active, .big-btn:active, .lvl-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood-dark); }
 
-        .level-selector {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+        /* level picker (wooden tabs) */
+        .levels { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lvl-btn { font-size: 1rem; padding: 5px 12px; border-radius: 12px; }
+        .lvl-btn small { display: block; font-size: .72rem; font-weight: 500; color: #FFE9C9; text-shadow: none; }
+        .lvl-btn.on { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .lvl-btn.on small { color: #7A4A00; }
+        .lvl-btn.done::after { content: ' ⭐'; }
 
-        .level-btn {
-            background: white;
-            color: #667eea;
-            border: 4px solid white;
-            padding: 15px 40px;
-            font-size: 1.3em;
-            border-radius: 50px;
-            cursor: pointer;
-            margin: 0 10px;
-            font-weight: bold;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-            transition: all 0.3s;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-        }
-
-        .level-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-        }
-
-        .level-btn.active {
-            background: #F39C12;
-            color: white;
-            border-color: #F39C12;
-        }
-
-        .score-board {
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-            font-size: 1.5em;
-            margin-bottom: 30px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-
-        .score {
-            font-size: 2em;
-            color: #F39C12;
-            font-weight: bold;
-        }
-
-        .game-section {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            margin-bottom: 30px;
-        }
-
-        .question-container {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .question-text {
-            font-size: 2em;
-            color: #2C3E50;
-            font-weight: bold;
-            margin-bottom: 20px;
-            display: inline-block;
-        }
-
-        .speaker-icon {
-            display: inline-block;
-            font-size: 1.5em;
-            cursor: pointer;
-            margin-left: 15px;
-            background: #3498DB;
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            line-height: 50px;
-            text-align: center;
-            transition: all 0.3s;
-            vertical-align: middle;
-        }
-
-        .speaker-icon:hover {
-            background: #2980B9;
-            transform: scale(1.1);
-        }
-
-        .shapes-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            min-height: 300px;
-        }
-
-        .shape-option {
-            cursor: pointer;
-            transition: all 0.3s;
+        /* ---------- Wooden frame + chalkboard ---------- */
+        .frame {
+            max-width: 900px; margin: 0 auto; padding: 16px; border-radius: 22px;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(180deg, #DDA463 0%, var(--frame) 50%, #B97A3C 100%);
+            box-shadow: 0 10px 0 #8E5A27, 0 18px 34px rgba(30,42,74,.3), inset 0 2px 0 rgba(255,255,255,.35);
             position: relative;
-            pointer-events: auto;
         }
+        .container {
+            border-radius: 12px; padding: 18px 22px 20px; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.10), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.06), transparent 50%),
+                linear-gradient(160deg, var(--board-light) 0%, var(--board) 45%, var(--board-dark) 100%);
+            box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), inset 0 6px 18px rgba(0,0,0,.35);
+            color: var(--chalk);
+        }
+        .tray {
+            max-width: 900px; height: 18px; margin: 0 auto; border-radius: 0 0 12px 12px;
+            background: linear-gradient(180deg, #B97A3C, #8E5A27);
+            box-shadow: 0 6px 12px rgba(0,0,0,.25); position: relative; top: -2px;
+        }
+        .tray::before { content: ''; position: absolute; left: 14%; top: 4px; width: 46px; height: 8px; border-radius: 4px; background: #FFFDF2; box-shadow: 70px 0 0 #FFD9E8, 130px 0 0 #D9F2FF; }
 
-        .shape-option:hover {
-            transform: scale(1.1);
+        /* ---------- Name plaque ---------- */
+        .head { display: flex; justify-content: center; }
+        .plaque {
+            display: inline-block; padding: 6px 26px 8px; border-radius: 16px;
+            background: linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3);
         }
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-align: center; }
+        h1 .ch { display: inline-block; -webkit-text-stroke: 1px rgba(0,0,0,.25); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+        .subtitle { color: #E3ECFF; font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 8px; text-align: center; opacity: .95; }
 
-        .shape-option.selected {
-            transform: scale(1.15);
-            filter: drop-shadow(0 0 20px rgba(243, 156, 18, 0.8));
+        /* ---------- Score plaques ---------- */
+        .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+        .pill {
+            border-radius: 14px; padding: 5px 6px; text-align: center;
+            background: linear-gradient(180deg, #A06A35, var(--wood)); border: 3px solid var(--wood-light);
+            box-shadow: 0 4px 0 var(--wood-dark);
         }
+        .pill .label { font-size: .95rem; color: #FFE9C9; font-weight: 500; }
+        .pill .value { font-size: clamp(1.4rem, 4.2vw, 1.9rem); font-weight: 700; color: #FFD23F; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 
-        .shape-option.correct {
-            animation: celebrate 0.6s;
+        /* ---------- Level box with progress bar ---------- */
+        .level-box {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            border: 2px dashed rgba(255,255,255,.45); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px;
+            background: rgba(255,255,255,.06);
         }
+        .level-name { font-weight: 600; font-size: 1.05rem; color: var(--chalk); }
+        .level-box .progress { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .level-box .bar { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; border: 2px solid rgba(255,255,255,.5); }
+        .level-box .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE45C, #FFB627); border-radius: 999px; transition: width .5s; }
+        .level-box .count { font-weight: 600; color: #FFE45C; white-space: nowrap; }
 
-        .shape-option.wrong {
-            animation: shake 0.5s;
-        }
+        /* ---------- Question ---------- */
+        .question { font-size: clamp(1.4rem, 4.4vw, 2rem); font-weight: 600; color: var(--chalk); text-align: center; display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 4px; flex-wrap: wrap; }
+        .question b { color: #FFE45C; }
+        .speaker-button { width: 46px; height: 46px; border-radius: 14px; font-size: 1.3rem; flex: none; }
+        .speaker-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-dark); }
+        .speaker-button.speaking { animation: ring 1s ease-in-out infinite; }
+        @keyframes ring { 50% { box-shadow: 0 0 0 8px rgba(255,228,92,.35), 0 5px 0 var(--wood-dark); } }
+        .hint { text-align: center; color: #E3ECFF; font-size: 1.05rem; min-height: 1.4em; }
 
-        @keyframes celebrate {
-            0%, 100% { transform: scale(1); }
-            25% { transform: scale(1.2) rotate(-10deg); }
-            75% { transform: scale(1.2) rotate(10deg); }
+        /* ---------- Shapes drawn in chalk on the board ---------- */
+        .shapes { display: flex; justify-content: center; align-items: center; gap: clamp(12px, 3vw, 30px); flex-wrap: wrap; min-height: 240px; margin: 12px 0 4px; }
+        .shape {
+            background: none; border: 3px dashed transparent; border-radius: 20px; padding: 8px; cursor: pointer; position: relative;
+            transition: transform .2s, border-color .2s, background .2s; line-height: 0;
         }
+        .shape svg { display: block; filter: drop-shadow(0 5px 0 rgba(0,0,0,.28)); }
+        .shape:hover:not(:disabled) { transform: translateY(-5px) scale(1.06); border-color: rgba(255,255,255,.35); }
+        .shape:disabled { cursor: default; }
+        .shape.picked { border-color: #FFE45C; background: rgba(255,228,92,.12); transform: scale(1.06); }
+        .shape .tick {
+            position: absolute; top: -10px; right: -10px; width: 38px; height: 38px; border-radius: 50%;
+            display: none; place-items: center; font-size: 1.3rem; font-weight: 700; line-height: 1;
+            color: #5E3A17; background: linear-gradient(180deg, #FFE45C, #FFB627); border: 3px solid #FFF6C4; box-shadow: 0 3px 0 #C68400;
+        }
+        .shape.picked .tick { display: grid; }
+        .shape.correct { border-color: #9BF5B0; border-style: solid; background: rgba(155,245,176,.14); animation: celebrate .6s ease; }
+        .shape.correct .tick { display: grid; background: linear-gradient(180deg, #9BF5B0, #4CC36A); border-color: #E3FFE9; box-shadow: 0 3px 0 #2E8B47; color: #1E5631; }
+        .shape.wrong { border-color: #FF8A8A; border-style: solid; background: rgba(255,90,95,.14); animation: shake .5s ease; }
+        .shape.wrong .tick { display: grid; background: linear-gradient(180deg, #FF9A9A, #E5484D); border-color: #FFD0D0; box-shadow: 0 3px 0 #A92D31; color: #fff; }
+        .shapes.locked .shape:not(.correct):not(.wrong) { opacity: .45; }
+        @keyframes celebrate { 25% { transform: scale(1.15) rotate(-8deg); } 75% { transform: scale(1.15) rotate(8deg); } }
+        @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-15px); }
-            75% { transform: translateX(15px); }
-        }
+        .feedback { text-align: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; min-height: 1.5em; margin: 6px 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+        .feedback.correct { color: #9BF5B0; }
+        .feedback.wrong { color: #FFB3B3; }
 
-        .circle {
-            border-radius: 50%;
-        }
+        /* ---------- Buttons under the board ---------- */
+        .button-container { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .big-btn { font-size: clamp(1.1rem, 3vw, 1.35rem); border-radius: 14px; padding: 10px 26px; }
+        .next-btn, .again-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .check-btn { color: #1E5631; text-shadow: none; background: linear-gradient(180deg, #9BF5B0, #4CC36A); border-color: #E3FFE9; box-shadow: 0 5px 0 #2E8B47, 0 8px 14px rgba(0,0,0,.25); }
+        .big-btn:disabled { opacity: .5; cursor: default; transform: none; }
+        .hidden { display: none !important; }
+        .option-btn:focus-visible, .nav-btn:focus-visible, .speaker-button:focus-visible, .big-btn:focus-visible, .lvl-btn:focus-visible, .shape:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
 
-        .square {
-            /* Square shape */
-        }
+        .summary { text-align: center; color: var(--chalk); font-size: clamp(1.1rem, 3.5vw, 1.4rem); line-height: 1.7; margin: 10px 0 6px; }
+        .summary b { color: #FFE45C; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1.2; display: block; animation: pop .7s ease-out; }
+        .summary .trophy-stars { font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: 4px; }
+        @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); } 60% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1); } }
 
-        .triangle {
-            width: 0;
-            height: 0;
-            background: transparent !important;
-        }
+        /* confetti */
+        .confetti { position: fixed; top: -20px; width: 12px; height: 16px; border-radius: 3px; pointer-events: none; z-index: 50; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
-        .rectangle {
-            /* Rectangle shape */
-        }
-
-        .checkmark {
-            position: absolute;
-            top: -10px;
-            right: -10px;
-            background: #2ECC71;
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5em;
-            font-weight: bold;
-            border: 3px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
-
-        .shape-option.selected .checkmark {
-            display: flex;
-        }
-
-        .controls {
-            text-align: center;
-            margin-top: 30px;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            background: #2ECC71;
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 1.3em;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-            transition: all 0.3s;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-        }
-
-        .btn:disabled {
-            background: #95A5A6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-next {
-            background: #3498DB;
-        }
-
-        .btn-home {
-            background: #9B59B6;
-        }
-
-        .feedback {
-            text-align: center;
-            font-size: 1.8em;
-            font-weight: bold;
-            margin-top: 20px;
-            min-height: 50px;
-        }
-
-        .feedback.correct {
-            color: #2ECC71;
-        }
-
-        .feedback.wrong {
-            color: #E74C3C;
-        }
-
-        .celebration {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 6em;
-            animation: pop 0.6s;
-            pointer-events: none;
-            z-index: 1000;
-        }
-
-        @keyframes pop {
-            0% { transform: translate(-50%, -50%) scale(0); }
-            50% { transform: translate(-50%, -50%) scale(1.3); }
-            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .level-instruction {
-            text-align: center;
-            font-size: 1.2em;
-            color: #7F8C8D;
-            margin-bottom: 20px;
-            font-style: italic;
-        }
+        /* ---------- Dodo helper ---------- */
+        .helper { max-width: 900px; margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .helper svg { width: 70px; height: auto; flex: none; }
+        .bubble { position: relative; background: #fff; border-radius: 18px; padding: 10px 18px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .bubble::before { content: ''; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
 
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
-            }
-
-            .question-text {
-                font-size: 1.5em;
-            }
-
-            .speaker-icon {
-                width: 40px;
-                height: 40px;
-                line-height: 40px;
-                font-size: 1.2em;
-            }
-
-            .shapes-container {
-                gap: 20px;
-            }
-
-            .level-btn {
-                padding: 12px 25px;
-                font-size: 1.1em;
-                margin: 5px;
-            }
-
-            .btn {
-                padding: 12px 30px;
-                font-size: 1.1em;
-            }
-
-            .game-section {
-                padding: 25px 15px;
-            }
+            .frame { padding: 10px; }
+            .container { padding: 14px 12px 16px; }
+            .plaque { padding: 5px 14px 7px; }
+            .deco { font-size: 1.3rem; }
+            .button-container { flex-direction: row; }
+            .button-container .big-btn { flex: 1 1 0; padding: 10px 8px; }
+            .level-box { justify-content: center; }
+            .shapes { min-height: 180px; }
+        }
+        @media (max-width: 420px) { .status .label { font-size: .8rem; } .lvl-btn { font-size: .9rem; padding: 4px 9px; } }
+        @media (max-height: 940px) and (min-width: 769px) { .helper { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
@@ -348,419 +216,321 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+    <div class="deco" aria-hidden="true"><span>🔴</span><span>🟦</span><span>🔺</span><span>▬</span><span>⭐</span><span>🟢</span><span>🔷</span><span>🟨</span><span>🔶</span></div>
 
-
-    
-    
-    
-    <div class="container">
-        <h1>🔷 Learning Shapes 🔺</h1>
-        
-        <div class="level-selector">
-            <button class="level-btn active" onclick="setLevel(1)">Level 1</button>
-            <button class="level-btn" onclick="setLevel(2)">Level 2</button>
-        </div>
-
-        <div class="score-board">
-            <div>Score: <span class="score" id="score">0</span> / <span id="total">0</span></div>
-        </div>
-
-        <div class="game-section">
-            <div class="level-instruction" id="levelInstruction">Click on the correct shape</div>
-            
-            <div class="question-container">
-                <span class="question-text" id="questionText">Which one is a circle?</span>
-                <span class="speaker-icon" onclick="speakQuestion()">🔊</span>
-            </div>
-
-            <div class="shapes-container" id="shapesContainer"></div>
-
-            <div class="feedback" id="feedback"></div>
-        </div>
-
-        <div class="controls">
-            <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()">Next Question ➡️</button>
-            <button class="btn btn-home" onclick="window.location.href='../grade-1-math-index.html'">🏠 Home</button>
+    <div class="topbar">
+        <a class="nav-btn" href="../grade-1-math-index.html" aria-label="Back to Maths"><span>◀</span><span>Maths</span></a>
+        <span class="spacer"></span>
+        <div class="levels" role="tablist" aria-label="Levels">
+            <button class="lvl-btn on" data-level="1" role="tab" aria-selected="true">Level 1<small>Find the shape</small></button>
+            <button class="lvl-btn" data-level="2" role="tab" aria-selected="false">Level 2<small>Pick them all</small></button>
         </div>
     </div>
 
+    <div class="frame">
+    <div class="container">
+        <div class="head"><div class="plaque"><h1 id="title">Learning Shapes</h1></div></div>
+        <div class="subtitle" id="subtitle">Circle, square, triangle and rectangle</div>
+
+        <div class="status">
+            <div class="pill"><div class="label">🎯 Level</div><div class="value" id="level-no">1</div></div>
+            <div class="pill"><div class="label">⭐ Score</div><div class="value"><span id="score">0</span> / <span id="total">0</span></div></div>
+            <div class="pill"><div class="label">🔥 In a row</div><div class="value" id="streak">0</div></div>
+        </div>
+
+        <div class="level-box">
+            <span class="level-name" id="level-name">Click on the correct shape</span>
+            <div class="progress"><div class="bar"><span id="bar"></span></div><span class="count" id="count">1 / 12</span></div>
+        </div>
+
+        <div id="play">
+            <div class="question"><span id="question">Which one is a circle?</span><button class="speaker-button" id="speaker" aria-label="Hear the question">🔊</button></div>
+            <div class="hint" id="hint"></div>
+            <div class="shapes" id="shapes"></div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="button-container">
+                <button class="big-btn check-btn hidden" id="check-btn" disabled>✔ Check</button>
+                <button class="big-btn next-btn" id="next-btn">Next ➜</button>
+            </div>
+        </div>
+
+        <div id="end" class="hidden">
+            <div class="summary" id="summary"></div>
+            <div class="button-container">
+                <button class="big-btn again-btn" id="again-btn">🔄 Play again</button>
+                <button class="big-btn" id="other-btn">Level 2 ➜</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
+
+    <div class="helper" aria-hidden="true">
+        <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68 140 L64 160 M64 160 L54 164 M64 160 L72 165" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 140 L100 160 M100 160 L90 165 M100 160 L110 164" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M122 100 Q150 85 146 108 Q156 104 150 124 Q134 120 122 112 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/>
+            <ellipse cx="84" cy="108" rx="46" ry="40" fill="#8FA4C2"/>
+            <ellipse cx="78" cy="118" rx="28" ry="24" fill="#B7C6DB"/>
+            <path d="M60 86 Q52 60 62 40 Q74 26 92 32 Q102 40 96 58 Q90 72 96 86 Z" fill="#8FA4C2"/>
+            <path d="M66 42 Q34 40 22 56 Q18 66 30 66 Q32 58 42 58 Q56 58 68 56 Z" fill="#F5C64A"/>
+            <circle cx="78" cy="44" r="9" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#1E2A4A"/><circle cx="82" cy="43" r="1.8" fill="#fff"/>
+            <circle cx="86" cy="58" r="5" fill="#F7A1B0" opacity=".7"/>
+            <path d="M62 98 Q34 70 30 52 Q48 62 58 74 Q60 64 66 60 Q70 80 72 98 Z" fill="#6F86A8"/>
+        </svg>
+        <div class="bubble" id="bubble">A <b>circle</b> is round. A <b>square</b> has 4 equal sides. A <b>triangle</b> has 3 sides. A <b>rectangle</b> has 2 long and 2 short sides.</div>
+    </div>
+
     <script>
-        let currentLevel = 1;
-        let score = 0;
-        let totalQuestions = 0;
-        let currentQuestion = 0;
-        let selectedShapes = [];
-        let correctAnswers = [];
-        let hasAnswered = false;
+        // Colourful title letters
+        (function () {
+            const t = document.getElementById('title'), cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            let k = 0;
+            t.innerHTML = t.textContent.split('').map(c => c === ' ' ? ' ' : `<span class="ch" style="color:${cols[k++ % cols.length]}">${c}</span>`).join('');
+        })();
 
-        const colors = ['#E74C3C', '#3498DB', '#2ECC71', '#F39C12', '#9B59B6', '#1ABC9C', '#E67E22', '#C0392B'];
-        const shapeNames = ['circle', 'square', 'triangle', 'rectangle'];
-        
-        const questionsLevel1 = [
-            {shape: 'circle', options: 2},
-            {shape: 'square', options: 2},
-            {shape: 'triangle', options: 2},
-            {shape: 'rectangle', options: 2},
-            {shape: 'circle', options: 3},
-            {shape: 'square', options: 3},
-            {shape: 'triangle', options: 3},
-            {shape: 'rectangle', options: 3},
-            {shape: 'circle', options: 4},
-            {shape: 'square', options: 4},
-            {shape: 'triangle', options: 4},
-            {shape: 'rectangle', options: 4}
+        // ================= The questions (same as before) =================
+        const SHAPES = ['circle', 'square', 'triangle', 'rectangle'];
+        const COLOURS = ['#FF5A5F', '#FF9F1C', '#FFD23F', '#5BD36B', '#4FC3F7', '#B07CFF', '#FF6FB5', '#2FD9C4'];
+        const LEVEL1 = [
+            {shape:'circle',options:2},{shape:'square',options:2},{shape:'triangle',options:2},{shape:'rectangle',options:2},
+            {shape:'circle',options:3},{shape:'square',options:3},{shape:'triangle',options:3},{shape:'rectangle',options:3},
+            {shape:'circle',options:4},{shape:'square',options:4},{shape:'triangle',options:4},{shape:'rectangle',options:4}
+        ];
+        const LEVEL2 = [
+            {shape:'circle',count:1,total:3},{shape:'square',count:1,total:3},{shape:'triangle',count:2,total:4},{shape:'rectangle',count:2,total:4},
+            {shape:'circle',count:2,total:5},{shape:'square',count:2,total:5},{shape:'triangle',count:3,total:5},{shape:'rectangle',count:3,total:5},
+            {shape:'circle',count:2,total:6},{shape:'square',count:3,total:6},{shape:'triangle',count:2,total:6},{shape:'rectangle',count:3,total:6}
         ];
 
-        const questionsLevel2 = [
-            {shape: 'circle', count: 1, total: 3},
-            {shape: 'square', count: 1, total: 3},
-            {shape: 'triangle', count: 2, total: 4},
-            {shape: 'rectangle', count: 2, total: 4},
-            {shape: 'circle', count: 2, total: 5},
-            {shape: 'square', count: 2, total: 5},
-            {shape: 'triangle', count: 3, total: 5},
-            {shape: 'rectangle', count: 3, total: 5},
-            {shape: 'circle', count: 2, total: 6},
-            {shape: 'square', count: 3, total: 6},
-            {shape: 'triangle', count: 2, total: 6},
-            {shape: 'rectangle', count: 3, total: 6}
-        ];
+        let level = 1, qi = 0, score = 0, total = 0, streak = 0, answered = false, items = [], picked = new Set();
+        const $ = id => document.getElementById(id);
+        const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
+        // ================= Sounds =================
+        let audioContext = null;
+        function initAudio() {
+            try { if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                  if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {}
+        }
+        function tone(notes, type, vol, len) {
+            initAudio(); if (!audioContext) return;
+            const now = audioContext.currentTime, o = audioContext.createOscillator(), g = audioContext.createGain();
+            o.connect(g); g.connect(audioContext.destination); o.type = type;
+            notes.forEach(([f, t]) => o.frequency.setValueAtTime(f, now + t));
+            g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.01, now + len);
+            o.start(now); o.stop(now + len);
+        }
+        const playSuccess = () => { tone([[523.25, 0], [659.25, .1], [783.99, .2]], 'sine', .3, .4); tone([[659.25, 0], [783.99, .1], [1046.5, .2]], 'triangle', .15, .4); };
+        const playOops = () => tone([[392.00, 0], [349.23, .15]], 'sine', .2, .3);
+        const playTap = () => tone([[700, 0]], 'sine', .12, .12);
+        const playLevel = () => { [0, .15, .3, .45].forEach((t, i) => setTimeout(() => tone([[[523.25, 659.25, 783.99, 1046.5][i], 0]], 'triangle', .25, .35), t * 1000)); };
+
+        // ================= Speech =================
+        const canSpeak = 'speechSynthesis' in window;
+        function englishVoice() {
+            if (!canSpeak) return null;
+            const v = speechSynthesis.getVoices();
+            return v.find(x => /^en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+        }
+        if (canSpeak) speechSynthesis.onvoiceschanged = () => {};
         function speak(text) {
-            if ('speechSynthesis' in window) {
-                speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.rate = 0.85;
-                utterance.pitch = 1.2;
-                utterance.volume = 1;
-                speechSynthesis.speak(utterance);
+            if (!canSpeak) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text.replace(/[^\w\s!?.,'-]/g, ''));
+            const v = englishVoice(); if (v) u.voice = v;
+            u.lang = v ? v.lang : 'en-GB'; u.rate = 0.85; u.pitch = 1.15;
+            const sp = $('speaker'); sp.classList.add('speaking');
+            u.onend = u.onerror = () => sp.classList.remove('speaking');
+            setTimeout(() => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) {} }, 80);   // Chrome needs a moment after cancel()
+        }
+
+        // ================= Shapes, drawn in SVG with a chalk outline =================
+        function shapeSVG(type, colour, size) {
+            const st = `fill="${colour}" stroke="#FFFDF2" stroke-width="4" stroke-linejoin="round"`;
+            const w = type === 'rectangle' ? size * 1.5 : size;
+            const vb = type === 'rectangle' ? '0 0 150 100' : '0 0 100 100';
+            const inner = {
+                circle:    `<circle cx="50" cy="50" r="45" ${st}/>`,
+                square:    `<rect x="5" y="5" width="90" height="90" rx="4" ${st}/>`,
+                triangle:  `<path d="M50 5 L95 93 L5 93 Z" ${st}/>`,
+                rectangle: `<rect x="5" y="12" width="140" height="76" rx="4" ${st}/>`
+            }[type];
+            const shine = type === 'triangle' ? '<ellipse cx="44" cy="52" rx="8" ry="5" fill="rgba(255,255,255,.35)"/>'
+                        : type === 'rectangle' ? '<ellipse cx="40" cy="32" rx="16" ry="7" fill="rgba(255,255,255,.35)"/>'
+                        : '<ellipse cx="34" cy="30" rx="12" ry="7" fill="rgba(255,255,255,.35)"/>';
+            return `<svg viewBox="${vb}" width="${w}" height="${size}" aria-hidden="true">${inner}${shine}</svg>`;
+        }
+
+        // ================= Helpers =================
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        const plural = (s, n) => n > 1 ? s + 's' : s;
+        function confetti(n) {
+            for (let i = 0; i < n; i++) {
+                const d = document.createElement('div'); d.className = 'confetti';
+                d.style.left = Math.random() * 100 + 'vw'; d.style.background = COLOURS[i % COLOURS.length];
+                d.style.animationDuration = (2.2 + Math.random() * 2) + 's'; d.style.animationDelay = Math.random() * .6 + 's';
+                document.body.appendChild(d); setTimeout(() => d.remove(), 5000);
             }
         }
-
-        function speakQuestion() {
-            const questionText = document.getElementById('questionText').textContent;
-            speak(questionText);
+        const questions = () => level === 1 ? LEVEL1 : LEVEL2;
+        function baseSize() { return innerWidth <= 480 ? 92 : innerWidth <= 768 ? 112 : 140; }
+        function updateStats() {
+            $('level-no').textContent = level; $('score').textContent = score; $('total').textContent = total; $('streak').textContent = streak;
+            const n = questions().length;
+            $('count').textContent = Math.min(qi + 1, n) + ' / ' + n;
+            $('bar').style.width = (qi / n * 100) + '%';
+        }
+        function markDoneLevels() {
+            document.querySelectorAll('.lvl-btn').forEach(b => b.classList.toggle('done', store('shapes-l' + b.dataset.level) === 'done'));
         }
 
-        function setLevel(level) {
-            currentLevel = level;
-            currentQuestion = 0;
-            score = 0;
-            totalQuestions = 0;
-            
-            document.querySelectorAll('.level-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            document.getElementById('score').textContent = '0';
-            document.getElementById('total').textContent = '0';
-            document.getElementById('feedback').textContent = '';
-            
+        // ================= Levels =================
+        function setLevel(n) {
+            level = n; qi = 0; score = 0; total = 0; streak = 0;
+            document.querySelectorAll('.lvl-btn').forEach(b => { const on = +b.dataset.level === n; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+            $('level-name').textContent = n === 1 ? 'Click on the correct shape' : 'Click on ALL the shapes of the same kind, then press Check';
+            $('subtitle').textContent = n === 1 ? 'Circle, square, triangle and rectangle' : 'Big or small, a shape keeps its name!';
+            $('end').classList.add('hidden'); $('play').classList.remove('hidden');
+            load();
+        }
+
+        function load() {
+            const qs = questions();
+            if (qi >= qs.length) return finish();
+            answered = false; picked = new Set();
+            const q = qs[qi], box = $('shapes');
+            box.innerHTML = ''; box.classList.remove('locked');
+            $('feedback').textContent = ''; $('feedback').className = 'feedback';
+            $('next-btn').classList.add('hidden');
+            const cols = shuffle([...COLOURS]);
+
             if (level === 1) {
-                document.getElementById('levelInstruction').textContent = 'Click on the correct shape';
+                $('question').innerHTML = `Which one is a <b>${q.shape}</b>?`;
+                $('hint').textContent = '';
+                $('check-btn').classList.add('hidden');
+                // the right shape + different wrong shapes, so there is only one answer
+                const others = shuffle(SHAPES.filter(s => s !== q.shape)).slice(0, q.options - 1);
+                items = shuffle([q.shape, ...others]).map((s, i) => ({ shape: s, colour: cols[i], size: baseSize() }));
             } else {
-                document.getElementById('levelInstruction').textContent = 'Click on ALL the shapes of the given type';
-            }
-            
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            const questions = currentLevel === 1 ? questionsLevel1 : questionsLevel2;
-            
-            if (currentQuestion >= questions.length) {
-                showFinalScore();
-                return;
+                $('question').innerHTML = `Pick all the <b>${plural(q.shape, q.count)}</b>`;
+                $('hint').textContent = `There ${q.count > 1 ? 'are' : 'is'} ${q.count} to find.`;
+                $('check-btn').classList.remove('hidden'); $('check-btn').disabled = true;
+                const list = [];
+                for (let i = 0; i < q.count; i++) list.push(q.shape);
+                const others = SHAPES.filter(s => s !== q.shape);
+                for (let i = 0; i < q.total - q.count; i++) list.push(others[Math.floor(Math.random() * others.length)]);
+                const b = baseSize();
+                items = shuffle(list).map((s, i) => ({ shape: s, colour: cols[i % cols.length], size: Math.round(b * (.6 + Math.random() * .45)) }));
             }
 
-            hasAnswered = false;
-            selectedShapes = [];
-            correctAnswers = [];
-            document.getElementById('feedback').textContent = '';
-            document.getElementById('nextBtn').disabled = false;
-
-            const question = questions[currentQuestion];
-            const shapesContainer = document.getElementById('shapesContainer');
-            shapesContainer.innerHTML = '';
-
-            if (currentLevel === 1) {
-                loadLevel1Question(question, shapesContainer);
-            } else {
-                loadLevel2Question(question, shapesContainer);
-            }
-
-            speakQuestion();
-        }
-
-        function loadLevel1Question(question, container) {
-            const questionText = `Which one is a ${question.shape}?`;
-            document.getElementById('questionText').textContent = questionText;
-
-            // Create array of shapes including the correct one
-            let shapes = [question.shape];
-            let otherShapes = shapeNames.filter(s => s !== question.shape);
-            
-            // Add random other shapes
-            for (let i = 0; i < question.options - 1; i++) {
-                const randomShape = otherShapes[Math.floor(Math.random() * otherShapes.length)];
-                shapes.push(randomShape);
-            }
-
-            // Shuffle shapes
-            shapes.sort(() => Math.random() - 0.5);
-
-            // Get unique colors for all shapes
-            const shuffledColors = [...colors].sort(() => Math.random() - 0.5);
-            const uniqueColors = shuffledColors.slice(0, shapes.length);
-
-            // Create shape elements with unique colors
-            shapes.forEach((shape, index) => {
-                const shapeDiv = createShape(shape, 150, uniqueColors[index]);
-                shapeDiv.classList.add('shape-option');
-                shapeDiv.onclick = () => selectShapeLevel1(index, shape, question.shape);
-                container.appendChild(shapeDiv);
+            items.forEach((it, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'shape'; btn.dataset.i = i;
+                btn.setAttribute('aria-label', it.shape);
+                btn.innerHTML = shapeSVG(it.shape, it.colour, it.size) + '<span class="tick">✓</span>';
+                btn.addEventListener('click', () => { initAudio(); level === 1 ? pick1(i) : pick2(i); });
+                box.appendChild(btn);
             });
+            updateStats();
+            speak(level === 1 ? `Which one is a ${q.shape}?` : `Pick all the ${plural(q.shape, q.count)}.`);
         }
 
-        function loadLevel2Question(question, container) {
-            const pluralShape = question.shape + (question.count > 1 ? 's' : '');
-            const questionText = `Pick all the ${pluralShape}`;
-            document.getElementById('questionText').textContent = questionText;
-
-            // Create array of shapes
-            let shapes = [];
-            
-            // Add correct shapes
-            for (let i = 0; i < question.count; i++) {
-                shapes.push(question.shape);
-                correctAnswers.push(shapes.length - 1);
+        // Level 1: one click
+        function pick1(i) {
+            if (answered) return;
+            answered = true; total++;
+            const q = questions()[qi], btns = [...document.querySelectorAll('.shape')];
+            btns.forEach(b => b.disabled = true);
+            $('shapes').classList.add('locked');
+            if (items[i].shape === q.shape) {
+                score++; streak++;
+                btns[i].classList.add('correct'); btns[i].querySelector('.tick').textContent = '✓';
+                $('feedback').textContent = '🎉 Correct! Well done!'; $('feedback').className = 'feedback correct';
+                playSuccess(); confetti(18); speak(`Correct! That is a ${q.shape}!`);
+            } else {
+                streak = 0;
+                btns[i].classList.add('wrong'); btns[i].querySelector('.tick').textContent = '✗';
+                $('feedback').textContent = `Oops! That is a ${items[i].shape}.`; $('feedback').className = 'feedback wrong';
+                playOops(); speak(`Oops! That is a ${items[i].shape}. Here is the ${q.shape}.`);
+                const its = items; setTimeout(() => btns.forEach((b, k) => { if (its[k] && its[k].shape === q.shape) { b.classList.add('correct'); b.querySelector('.tick').textContent = '✓'; } }), 900);
             }
+            done();
+        }
 
-            // Add other random shapes
-            let otherShapes = shapeNames.filter(s => s !== question.shape);
-            for (let i = 0; i < question.total - question.count; i++) {
-                const randomShape = otherShapes[Math.floor(Math.random() * otherShapes.length)];
-                shapes.push(randomShape);
-            }
-
-            // Shuffle shapes
-            const shuffleArray = shapes.map((shape, index) => ({shape, originalIndex: index}));
-            shuffleArray.sort(() => Math.random() - 0.5);
-            
-            // Update correct answers after shuffle
-            correctAnswers = shuffleArray
-                .map((item, newIndex) => ({newIndex, isCorrect: item.originalIndex < question.count}))
-                .filter(item => item.isCorrect)
-                .map(item => item.newIndex);
-
-            // Create shape elements with varying sizes
-            shuffleArray.forEach((item, index) => {
-                const size = 100 + Math.random() * 80; // Random size between 100-180
-                
-                // Create wrapper for better click handling
-                const wrapper = document.createElement('div');
-                wrapper.style.display = 'inline-block';
-                wrapper.style.position = 'relative';
-                wrapper.classList.add('shape-option');
-                wrapper.onclick = () => selectShapeLevel2(index);
-                
-                const shapeDiv = createShape(item.shape, size);
-                shapeDiv.style.pointerEvents = 'none'; // Let wrapper handle clicks
-                
-                const checkmark = document.createElement('div');
-                checkmark.className = 'checkmark';
-                checkmark.textContent = '✓';
-                checkmark.style.pointerEvents = 'none'; // Don't block clicks
-                
-                wrapper.appendChild(shapeDiv);
-                wrapper.appendChild(checkmark);
-                container.appendChild(wrapper);
+        // Level 2: pick several, then Check
+        function pick2(i) {
+            if (answered) return;
+            const btn = document.querySelectorAll('.shape')[i];
+            if (picked.has(i)) { picked.delete(i); btn.classList.remove('picked'); }
+            else { picked.add(i); btn.classList.add('picked'); playTap(); }
+            $('check-btn').disabled = picked.size === 0;
+        }
+        function check2() {
+            if (answered || !picked.size) return;
+            answered = true; total++;
+            const q = questions()[qi], btns = [...document.querySelectorAll('.shape')];
+            const right = items.map((it, k) => it.shape === q.shape ? k : -1).filter(k => k >= 0);
+            const ok = picked.size === right.length && right.every(k => picked.has(k));
+            btns.forEach(b => { b.disabled = true; b.classList.remove('picked'); });
+            $('shapes').classList.add('locked'); $('check-btn').classList.add('hidden');
+            btns.forEach((b, k) => {
+                if (items[k].shape === q.shape) { b.classList.add('correct'); b.querySelector('.tick').textContent = '✓'; }
+                else if (picked.has(k)) { b.classList.add('wrong'); b.querySelector('.tick').textContent = '✗'; }
             });
-        }
-
-        function createShape(shapeName, size, color) {
-            const div = document.createElement('div');
-            
-            // Use provided color or random if not provided
-            if (!color) {
-                color = colors[Math.floor(Math.random() * colors.length)];
-            }
-            
-            if (shapeName === 'circle') {
-                div.className = 'circle';
-                div.style.width = size + 'px';
-                div.style.height = size + 'px';
-                div.style.background = color;
-            } else if (shapeName === 'square') {
-                div.className = 'square';
-                div.style.width = size + 'px';
-                div.style.height = size + 'px';
-                div.style.background = color;
-            } else if (shapeName === 'triangle') {
-                div.className = 'triangle';
-                div.style.borderLeft = (size/2) + 'px solid transparent';
-                div.style.borderRight = (size/2) + 'px solid transparent';
-                div.style.borderBottom = size + 'px solid ' + color;
-            } else if (shapeName === 'rectangle') {
-                div.className = 'rectangle';
-                div.style.width = (size * 1.5) + 'px';
-                div.style.height = size + 'px';
-                div.style.background = color;
-            }
-            
-            return div;
-        }
-
-        function selectShapeLevel1(index, selectedShape, correctShape) {
-            if (hasAnswered) return;
-
-            hasAnswered = true;
-            const shapeOptions = document.querySelectorAll('.shape-option');
-            const feedback = document.getElementById('feedback');
-
-            if (selectedShape === correctShape) {
-                shapeOptions[index].classList.add('correct');
-                feedback.textContent = '✓ Correct! Well done!';
-                feedback.className = 'feedback correct';
-                speak('Correct! Well done!');
-                showCelebration('🎉');
-                score++;
-                totalQuestions++;
-                document.getElementById('score').textContent = score;
-                document.getElementById('total').textContent = totalQuestions;
+            if (ok) {
+                score++; streak++;
+                $('feedback').textContent = '🌟 Perfect! You found them all!'; $('feedback').className = 'feedback correct';
+                playSuccess(); confetti(24); speak('Perfect! You found them all!');
             } else {
-                shapeOptions[index].classList.add('wrong');
-                feedback.textContent = '✗ Try again! That\'s not a ' + correctShape;
-                feedback.className = 'feedback wrong';
-                speak('Try again! That is not a ' + correctShape);
-                totalQuestions++;
-                document.getElementById('total').textContent = totalQuestions;
-                
-                // Highlight correct answer after delay
-                setTimeout(() => {
-                    shapeOptions.forEach((shape, i) => {
-                        const shapeType = shape.classList.contains('circle') ? 'circle' :
-                                        shape.classList.contains('square') ? 'square' :
-                                        shape.classList.contains('triangle') ? 'triangle' : 'rectangle';
-                        if (shapeType === correctShape) {
-                            shape.classList.add('correct');
-                        }
-                    });
-                }, 1000);
+                streak = 0;
+                $('feedback').textContent = `Not quite! The ${plural(q.shape, 2)} are shown in green.`; $('feedback').className = 'feedback wrong';
+                playOops(); speak(`Not quite! Look, these are the ${plural(q.shape, right.length)}.`);
             }
+            done();
         }
 
-        function selectShapeLevel2(index) {
-            if (hasAnswered) return;
-
-            const shapeOptions = document.querySelectorAll('.shape-option');
-            const shape = shapeOptions[index];
-
-            if (selectedShapes.includes(index)) {
-                selectedShapes = selectedShapes.filter(i => i !== index);
-                shape.classList.remove('selected');
-            } else {
-                selectedShapes.push(index);
-                shape.classList.add('selected');
-            }
-
-            // Auto-check if selected count matches correct count
-            if (selectedShapes.length === correctAnswers.length) {
-                setTimeout(checkLevel2Answer, 500);
-            }
+        function done() {
+            updateStats();
+            $('bar').style.width = ((qi + 1) / questions().length * 100) + '%';
+            const last = qi + 1 >= questions().length;
+            $('next-btn').textContent = last ? 'See my score 🏆' : 'Next ➜';
+            $('next-btn').classList.remove('hidden');
         }
 
-        function checkLevel2Answer() {
-            if (hasAnswered) return;
-            if (selectedShapes.length === 0) return;
-
-            hasAnswered = true;
-            const shapeOptions = document.querySelectorAll('.shape-option');
-            const feedback = document.getElementById('feedback');
-
-            // Check if all selected are correct
-            const allCorrect = selectedShapes.length === correctAnswers.length &&
-                             selectedShapes.every(i => correctAnswers.includes(i));
-
-            if (allCorrect) {
-                selectedShapes.forEach(i => {
-                    shapeOptions[i].classList.add('correct');
-                });
-                feedback.textContent = '✓ Perfect! You found them all!';
-                feedback.className = 'feedback correct';
-                speak('Perfect! You found them all!');
-                showCelebration('🌟');
-                score++;
-                totalQuestions++;
-                document.getElementById('score').textContent = score;
-                document.getElementById('total').textContent = totalQuestions;
-            } else {
-                selectedShapes.forEach(i => {
-                    if (!correctAnswers.includes(i)) {
-                        shapeOptions[i].classList.add('wrong');
-                    } else {
-                        shapeOptions[i].classList.add('correct');
-                    }
-                });
-                feedback.textContent = '✗ Not quite! Check again';
-                feedback.className = 'feedback wrong';
-                speak('Not quite! Try again');
-                totalQuestions++;
-                document.getElementById('total').textContent = totalQuestions;
-
-                // Show all correct answers
-                setTimeout(() => {
-                    correctAnswers.forEach(i => {
-                        shapeOptions[i].classList.add('correct');
-                        shapeOptions[i].classList.add('selected');
-                    });
-                }, 1000);
-            }
+        function finish() {
+            $('play').classList.add('hidden'); $('end').classList.remove('hidden');
+            $('bar').style.width = '100%'; $('count').textContent = questions().length + ' / ' + questions().length;
+            const p = total ? Math.round(score / total * 100) : 0;
+            const stars = p === 100 ? 3 : p >= 75 ? 2 : p >= 50 ? 1 : 0;
+            const msg = p === 100 ? 'Perfect! You know all your shapes!' : p >= 75 ? 'Great job!' : p >= 50 ? 'Good try! Keep practising.' : 'Keep practising, you can do it!';
+            $('summary').innerHTML = `<span class="big">${p === 100 ? '🏆' : p >= 50 ? '🎉' : '💪'}</span>
+                <div class="trophy-stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+                <div>You finished <b>Level ${level}</b>!</div>
+                <div>Your score: <b>${score} / ${total}</b></div>
+                <div>${msg}</div>`;
+            $('other-btn').textContent = level === 1 ? 'Level 2 ➜' : '◀ Level 1';
+            if (p >= 75) store('shapes-l' + level, 'done');
+            markDoneLevels();
+            playLevel(); confetti(p >= 75 ? 70 : 25);
+            speak(`Well done! You finished level ${level}. You scored ${score} out of ${total}. ${msg}`);
+            updateStats(); $('count').textContent = questions().length + ' / ' + questions().length;
         }
 
-        function nextQuestion() {
-            currentQuestion++;
-            loadQuestion();
-        }
+        // ================= Buttons =================
+        $('speaker').addEventListener('click', () => {
+            initAudio();
+            const q = questions()[Math.min(qi, questions().length - 1)];
+            speak(level === 1 ? `Which one is a ${q.shape}?` : `Pick all the ${plural(q.shape, q.count)}. Then press check.`);
+        });
+        $('check-btn').addEventListener('click', () => { initAudio(); check2(); });
+        $('next-btn').addEventListener('click', () => { initAudio(); qi++; load(); });
+        $('again-btn').addEventListener('click', () => { initAudio(); setLevel(level); });
+        $('other-btn').addEventListener('click', () => { initAudio(); setLevel(level === 1 ? 2 : 1); });
+        document.querySelectorAll('.lvl-btn').forEach(b => b.addEventListener('click', () => { initAudio(); setLevel(+b.dataset.level); }));
 
-        function showFinalScore() {
-            const gameSection = document.querySelector('.game-section');
-            
-            gameSection.innerHTML = `
-                <div style="text-align: center; padding: 40px;">
-                    <div style="font-size: 5em; margin-bottom: 20px;">🎊</div>
-                    <h2 style="font-size: 2.5em; color: #2C3E50; margin-bottom: 20px;">Congratulations!</h2>
-                    <div style="font-size: 2em; color: #667eea; margin-bottom: 20px;">
-                        You completed Level ${currentLevel}!
-                    </div>
-                    <div style="font-size: 2em; color: #3498DB; margin-bottom: 20px;">
-                        Final Score: <span style="color: #F39C12; font-weight: bold;">${score}</span> / ${totalQuestions}
-                    </div>
-                    <button class="btn" onclick="location.reload()" style="margin-top: 30px; font-size: 1.3em;">
-                        🔄 Play Again
-                    </button>
-                </div>
-            `;
-
-            speak(`Congratulations! You completed level ${currentLevel}! You scored ${score} out of ${totalQuestions}.`);
-            
-            const percentage = Math.round((score / totalQuestions) * 100);
-            if (percentage === 100) {
-                showCelebration('🏆');
-            } else if (percentage >= 80) {
-                showCelebration('⭐');
-            }
-        }
-
-        function showCelebration(emoji) {
-            const celebration = document.createElement('div');
-            celebration.className = 'celebration';
-            celebration.textContent = emoji;
-            document.body.appendChild(celebration);
-            setTimeout(() => celebration.remove(), 600);
-        }
-
-        // Initialize
-        loadQuestion();
+        markDoneLevels();
+        setLevel(1);
     </script>
 </body>
 </html>
