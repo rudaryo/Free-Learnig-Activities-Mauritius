@@ -9,383 +9,215 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TCBV2GCV');</script>
 <!-- End Google Tag Manager -->
 
-
-
-    
-    
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Match Shapes with Names</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #1E2A4A;
+            --wood: #8B5A2B;
+            --wood-dark: #5E3A17;
+            --wood-light: #E0A85C;
+            --frame: #C98B4B;
+            /* Shapes board: deep midnight blue (the Numbers games use green) */
+            --board: #2C4677;
+            --board-dark: #1D3057;
+            --board-light: #3D5F99;
+            --chalk: #FFFDF2;
+            --font: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: var(--font);
+            color: var(--ink);
+            background: linear-gradient(160deg, #FFF1DD 0%, #FFDDBA 55%, #FFCFA3 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 8px 14px 24px;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 30px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
+        /* ---------- Decoration row ---------- */
+        .deco { max-width: 900px; margin: 0 auto 4px; display: flex; justify-content: space-around; font-size: 1.7rem; }
+        .deco span { animation: bob 3s ease-in-out infinite; }
+        .deco span:nth-child(2n) { animation-delay: -1.5s; }
+        @keyframes bob { 50% { transform: translateY(-4px); } }
 
-        h1 {
-            text-align: center;
-            color: #2C3E50;
-            font-size: 2.5em;
-            margin-bottom: 20px;
+        /* ---------- Top bar ---------- */
+        .topbar { max-width: 900px; margin: 0 auto 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .topbar .spacer { flex: 1; }
+        .nav-btn, .big-btn, .speaker-button, .lvl-btn {
+            font-family: var(--font); font-weight: 600; color: var(--chalk);
+            background: linear-gradient(180deg, #A06A35 0%, var(--wood) 100%);
+            border: 3px solid var(--wood-light); cursor: pointer; text-decoration: none;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.25);
+            text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: transform .15s;
         }
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; padding: 7px 18px 7px 14px; border-radius: 14px; }
+        .nav-btn:hover, .big-btn:hover, .lvl-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active, .big-btn:active, .lvl-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood-dark); }
 
-        .score-board {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 30px;
-            font-size: 1.2em;
-            font-weight: bold;
-        }
+        /* level picker (wooden tabs) */
+        .levels { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lvl-btn { font-size: 1rem; padding: 5px 12px; border-radius: 12px; }
+        .lvl-btn small { display: block; font-size: .72rem; font-weight: 500; color: #FFE9C9; text-shadow: none; }
+        .lvl-btn.on { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .lvl-btn.on small { color: #7A4A00; }
+        .lvl-btn.done::after { content: ' ⭐'; }
 
-        .score-item {
-            background: #ECF0F1;
-            padding: 12px 25px;
-            border-radius: 20px;
-        }
-
-        .instruction {
-            text-align: center;
-            font-size: 1.6em;
-            color: #7F8C8D;
-            margin-bottom: 30px;
-            font-style: italic;
-        }
-
-        .matching-area {
-            display: flex;
-            gap: 40px;
-            margin: 40px 0;
-            justify-content: center;
-        }
-
-        .column {
-            flex: 1;
-            max-width: 400px;
-        }
-
-        .column-title {
-            text-align: center;
-            font-size: 1.5em;
-            color: #2C3E50;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-
-        .shapes-column,
-        .names-column {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .shape-item,
-        .name-item {
-            background: white;
-            border: 4px solid #BDC3C7;
-            border-radius: 20px;
-            padding: 25px;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 140px;
+        /* ---------- Wooden frame + chalkboard ---------- */
+        .frame {
+            max-width: 900px; margin: 0 auto; padding: 16px; border-radius: 22px;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(180deg, #DDA463 0%, var(--frame) 50%, #B97A3C 100%);
+            box-shadow: 0 10px 0 #8E5A27, 0 18px 34px rgba(30,42,74,.3), inset 0 2px 0 rgba(255,255,255,.35);
             position: relative;
         }
-
-        .shape-item:hover,
-        .name-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        .container {
+            border-radius: 12px; padding: 18px 22px 20px; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.10), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.06), transparent 50%),
+                linear-gradient(160deg, var(--board-light) 0%, var(--board) 45%, var(--board-dark) 100%);
+            box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), inset 0 6px 18px rgba(0,0,0,.35);
+            color: var(--chalk);
         }
-
-        .shape-item.selected,
-        .name-item.selected {
-            border-color: #3498DB;
-            background: #E3F2FD;
-            transform: scale(1.05);
+        .tray {
+            max-width: 900px; height: 18px; margin: 0 auto; border-radius: 0 0 12px 12px;
+            background: linear-gradient(180deg, #B97A3C, #8E5A27);
+            box-shadow: 0 6px 12px rgba(0,0,0,.25); position: relative; top: -2px;
         }
+        .tray::before { content: ''; position: absolute; left: 14%; top: 4px; width: 46px; height: 8px; border-radius: 4px; background: #FFFDF2; box-shadow: 70px 0 0 #FFD9E8, 130px 0 0 #D9F2FF; }
 
-        .shape-item.matched,
-        .name-item.matched {
-            border-color: #27AE60;
-            background: #D5F4E6;
-            pointer-events: none;
-            opacity: 0.7;
+        /* ---------- Name plaque ---------- */
+        .head { display: flex; justify-content: center; }
+        .plaque {
+            display: inline-block; padding: 6px 26px 8px; border-radius: 16px;
+            background: linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3);
         }
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-align: center; }
+        h1 .ch { display: inline-block; -webkit-text-stroke: 1px rgba(0,0,0,.25); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+        .subtitle { color: #E3ECFF; font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 8px; text-align: center; opacity: .95; }
 
-        .shape-item.wrong,
-        .name-item.wrong {
-            border-color: #E74C3C;
-            background: #FADBD8;
-            animation: shake 0.5s;
+        /* ---------- Score plaques ---------- */
+        .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+        .pill {
+            border-radius: 14px; padding: 5px 6px; text-align: center;
+            background: linear-gradient(180deg, #A06A35, var(--wood)); border: 3px solid var(--wood-light);
+            box-shadow: 0 4px 0 var(--wood-dark);
         }
+        .pill .label { font-size: .95rem; color: #FFE9C9; font-weight: 500; }
+        .pill .value { font-size: clamp(1.4rem, 4.2vw, 1.9rem); font-weight: 700; color: #FFD23F; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
+        /* ---------- Level box with progress bar ---------- */
+        .level-box {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            border: 2px dashed rgba(255,255,255,.45); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px;
+            background: rgba(255,255,255,.06);
         }
+        .level-name { font-weight: 600; font-size: 1.05rem; color: var(--chalk); }
+        .level-box .progress { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .level-box .bar { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; border: 2px solid rgba(255,255,255,.5); }
+        .level-box .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE45C, #FFB627); border-radius: 999px; transition: width .5s; }
+        .level-box .count { font-weight: 600; color: #FFE45C; white-space: nowrap; }
 
-        .shape-display {
-            font-size: 1em;
-        }
 
-        .circle {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: #E74C3C;
-        }
+        /* ---------- Question line ---------- */
+        .question { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 600; color: var(--chalk); text-align: center; display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0; flex-wrap: wrap; }
+        .question b { color: #FFE45C; }
+        .speaker-button { width: 46px; height: 46px; border-radius: 14px; font-size: 1.3rem; flex: none; }
+        .speaker-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-dark); }
+        .speaker-button.speaking { animation: ring 1s ease-in-out infinite; }
+        @keyframes ring { 50% { box-shadow: 0 0 0 8px rgba(255,228,92,.35), 0 5px 0 var(--wood-dark); } }
 
-        .square {
-            width: 80px;
-            height: 80px;
-            background: #3498DB;
+        /* ---------- Two columns ---------- */
+        .match { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 4vw, 40px); max-width: 680px; margin: 12px auto 4px; }
+        .col-title { text-align: center; font-weight: 700; font-size: 1.15rem; color: #E3ECFF; margin-bottom: 8px; letter-spacing: 1px; }
+        .col { display: flex; flex-direction: column; gap: 12px; }
+        .item {
+            position: relative; height: clamp(86px, 15vw, 108px); border-radius: 18px; cursor: pointer; font-family: var(--font);
+            display: grid; place-items: center; background: rgba(255,255,255,.07); border: 3px dashed rgba(255,253,242,.45);
+            transition: transform .15s, border-color .2s, background .2s; color: var(--chalk);
         }
+        .item svg { filter: drop-shadow(0 4px 0 rgba(0,0,0,.28)); }
+        .item.name {
+            border-style: solid; border-color: var(--wood-light);
+            background: repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px), linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 9px 14px rgba(0,0,0,.3);
+            font-size: clamp(1.4rem, 4.2vw, 2rem); font-weight: 700; text-shadow: 0 3px 0 rgba(0,0,0,.4); letter-spacing: 1px;
+        }
+        .item:hover:not(:disabled) { transform: translateY(-3px); }
+        .item.sel { border-color: #FFE45C; border-style: solid; background: rgba(255,228,92,.16); box-shadow: 0 0 0 4px rgba(255,228,92,.35); transform: scale(1.03); }
+        .item.name.sel { background: linear-gradient(180deg, #FFD54F, #FFB300); color: #5E3A17; text-shadow: none; border-color: #FFF3C4; box-shadow: 0 6px 0 #C68400, 0 0 0 4px rgba(255,228,92,.35); }
+        .item.paired { border-style: solid; border-color: var(--pc); background: color-mix(in srgb, var(--pc) 22%, transparent); }
+        .item.name.paired { background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 60%, #7A4A22), color-mix(in srgb, var(--pc) 35%, #5E3A17)); border-color: var(--pc); }
+        .badge { position: absolute; top: -10px; right: -10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+                 font-size: 1.05rem; font-weight: 700; color: #1E2A4A; text-shadow: none; letter-spacing: 0; background: var(--pc); border: 3px solid #FFFDF2; box-shadow: 0 3px 0 rgba(0,0,0,.3); }
+        .item.good { border-color: #9BF5B0; border-style: solid; background: rgba(155,245,176,.18); animation: celebrate .6s ease; }
+        .item.name.good { background: linear-gradient(180deg, #9BF5B0, #4CC36A); color: #1E5631; text-shadow: none; border-color: #E3FFE9; box-shadow: 0 6px 0 #2E8B47; }
+        .item.good .badge { background: #9BF5B0; }
+        .item.bad { border-color: #FF8A8A; border-style: solid; background: rgba(255,90,95,.2); animation: shake .5s ease; }
+        .item.name.bad { background: linear-gradient(180deg, #FF9A9A, #E5484D); border-color: #FFD0D0; box-shadow: 0 6px 0 #A92D31; }
+        .item.bad .badge { background: #FF8A8A; }
+        .item:disabled { cursor: default; }
+        .item:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
+        .attempt-dots { display: inline-flex; gap: 4px; }
+        .attempt-dots i { width: 14px; height: 14px; border-radius: 50%; background: #FFD23F; display: inline-block; border: 2px solid #FFF3C4; }
+        .attempt-dots i.used { background: rgba(0,0,0,.3); border-color: rgba(255,255,255,.4); }
+        .try-btn { color: #fff; background: linear-gradient(180deg, #FF8A5B, #E5532E); border-color: #FFD3C2; box-shadow: 0 5px 0 #A8381C, 0 8px 14px rgba(0,0,0,.25); }
+        @media (max-width: 520px) { .match { gap: 12px; } .item { height: 80px; } }
+        .feedback { text-align: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; min-height: 1.5em; margin: 6px 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+        .feedback.correct { color: #9BF5B0; }
+        .feedback.wrong { color: #FFB3B3; }
 
-        .triangle {
-            width: 0;
-            height: 0;
-            border-left: 50px solid transparent;
-            border-right: 50px solid transparent;
-            border-bottom: 87px solid #2ECC71;
-        }
+        /* ---------- Buttons under the board ---------- */
+        .button-container { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .big-btn { font-size: clamp(1.1rem, 3vw, 1.35rem); border-radius: 14px; padding: 10px 26px; }
+        .next-btn, .again-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .check-btn { color: #1E5631; text-shadow: none; background: linear-gradient(180deg, #9BF5B0, #4CC36A); border-color: #E3FFE9; box-shadow: 0 5px 0 #2E8B47, 0 8px 14px rgba(0,0,0,.25); }
+        .big-btn:disabled { opacity: .5; cursor: default; transform: none; }
+        .hidden { display: none !important; }
+        .option-btn:focus-visible, .nav-btn:focus-visible, .speaker-button:focus-visible, .big-btn:focus-visible, .lvl-btn:focus-visible, .shape:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
 
-        .rectangle {
-            width: 120px;
-            height: 70px;
-            background: #F39C12;
-        }
+        .summary { text-align: center; color: var(--chalk); font-size: clamp(1.1rem, 3.5vw, 1.4rem); line-height: 1.7; margin: 10px 0 6px; }
+        .summary b { color: #FFE45C; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1.2; display: block; animation: pop .7s ease-out; }
+        .summary .trophy-stars { font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: 4px; }
+        @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); } 60% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1); } }
 
-        .name-text {
-            font-size: 1.8em;
-            font-weight: bold;
-            color: #2C3E50;
-        }
+        /* confetti */
+        .confetti { position: fixed; top: -20px; width: 12px; height: 16px; border-radius: 3px; pointer-events: none; z-index: 50; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
-        .checkmark {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 2em;
-            color: #27AE60;
-            display: none;
-        }
-
-        .shape-item.matched .checkmark,
-        .name-item.matched .checkmark {
-            display: block;
-        }
-
-        .feedback {
-            text-align: center;
-            font-size: 1.8em;
-            margin: 20px 0;
-            font-weight: bold;
-            min-height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .feedback.correct {
-            color: #27AE60;
-        }
-
-        .feedback.wrong {
-            color: #E74C3C;
-        }
-
-        .controls {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0px;
-            margin-top: 30px;
-        }
-
-        .check-btn {
-            background: #F39C12;
-            color: white;
-            border: none;
-            padding: 18px 50px;
-            font-size: 1.6em;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-            transition: all 0.3s;
-            font-family: Arial, Helvetica, sans-serif;
-            margin-bottom: 15px;
-        }
-
-        .check-btn:hover:not(:disabled) {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-            background: #E67E22;
-        }
-
-        .check-btn:disabled {
-            background: #95A5A6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .try-again-btn {
-            background: #E67E22;
-            color: white;
-            border: none;
-            padding: 18px 50px;
-            font-size: 1.6em;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-            transition: all 0.3s;
-            font-family: Arial, Helvetica, sans-serif;
-            margin-bottom: 15px;
-        }
-
-        .try-again-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-            background: #D35400;
-        }
-
-        .next-btn {
-            background: #2ECC71;
-            color: white;
-            border: none;
-            padding: 18px 50px;
-            font-size: 1.6em;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-            transition: all 0.3s;
-            font-family: Arial, Helvetica, sans-serif;
-            margin-bottom: 15px;
-        }
-
-        .next-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-            background: #27AE60;
-        }
-
-        .btn-home {
-            background: #9B59B6;
-            color: white;
-            border: none;
-            padding: 15px 40px;
-            font-size: 1.3em;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-            transition: all 0.3s;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        .btn-home:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-        }
-
-        .celebration {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 8em;
-            animation: celebrate 0.8s;
-            pointer-events: none;
-            z-index: 1000;
-        }
-
-        @keyframes celebrate {
-            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); }
-            50% { transform: translate(-50%, -50%) scale(1.3) rotate(180deg); }
-            100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); opacity: 0; }
-        }
+        /* ---------- Dodo helper ---------- */
+        .helper { max-width: 900px; margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .helper svg { width: 70px; height: auto; flex: none; }
+        .bubble { position: relative; background: #fff; border-radius: 18px; padding: 10px 18px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .bubble::before { content: ''; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
 
         @media (max-width: 768px) {
-            .container {
-                padding: 25px 15px;
-            }
-
-            h1 {
-                font-size: 1.8em;
-            }
-
-            .instruction {
-                font-size: 1.2em;
-            }
-
-            .matching-area {
-                flex-direction: column;
-                gap: 30px;
-            }
-
-            .column-title {
-                font-size: 1.3em;
-            }
-
-            .shape-item,
-            .name-item {
-                height: 120px;
-                padding: 20px;
-            }
-
-            .circle, .square {
-                width: 60px;
-                height: 60px;
-            }
-
-            .triangle {
-                border-left: 40px solid transparent;
-                border-right: 40px solid transparent;
-                border-bottom: 70px solid #2ECC71;
-            }
-
-            .rectangle {
-                width: 100px;
-                height: 55px;
-            }
-
-            .name-text {
-                font-size: 1.4em;
-            }
-
-            .score-board {
-                font-size: 1em;
-                gap: 15px;
-            }
-
-            .check-btn, .try-again-btn, .next-btn {
-                padding: 15px 40px;
-                font-size: 1.3em;
-            }
+            .frame { padding: 10px; }
+            .container { padding: 14px 12px 16px; }
+            .plaque { padding: 5px 14px 7px; }
+            .deco { font-size: 1.3rem; }
+            .button-container { flex-direction: row; }
+            .button-container .big-btn { flex: 1 1 0; padding: 10px 8px; }
+            .level-box { justify-content: center; }
+            .shapes { min-height: 180px; }
+        }
+        @media (max-width: 420px) { .status .label { font-size: .8rem; } .lvl-btn { font-size: .9rem; padding: 4px 9px; } }
+        @media (max-height: 940px) and (min-width: 769px) { .helper { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
@@ -395,357 +227,260 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
+    <div class="deco" aria-hidden="true"><span>🔴</span><span>🔗</span><span>🔺</span><span>🔤</span><span>⭐</span><span>🟦</span><span>🔗</span><span>▬</span><span>🔶</span></div>
 
+    <div class="topbar">
+        <a class="nav-btn" href="../grade-1-math-index.html" aria-label="Back to Maths"><span>◀</span><span>Maths</span></a>
+    </div>
 
-    
-    
-    
+    <div class="frame">
     <div class="container">
-        <h1>🔷 Match Shapes with Names</h1>
+        <div class="head"><div class="plaque"><h1 id="title">Match Shapes &amp; Names</h1></div></div>
+        <div class="subtitle">Click a shape, then click its name</div>
 
-        <div class="score-board">
-            <div class="score-item">
-                Round: <span id="roundNum">1</span> / 5
+        <div class="status">
+            <div class="pill"><div class="label">🏁 Round</div><div class="value"><span id="round">1</span> / 5</div></div>
+            <div class="pill"><div class="label">⭐ Score</div><div class="value" id="score">0</div></div>
+            <div class="pill"><div class="label">💪 Tries left</div><div class="value"><span class="attempt-dots" id="dots"></span></div></div>
+        </div>
+
+        <div class="level-box">
+            <span class="level-name" id="level-name">Make 4 pairs, then press Check</span>
+            <div class="progress"><div class="bar"><span id="bar"></span></div><span class="count" id="count">0 / 4 pairs</span></div>
+        </div>
+
+        <div id="play">
+            <div class="question"><span id="question">Click a <b>shape</b>, then click its <b>name</b></span><button class="speaker-button" id="speaker" aria-label="Hear the instructions">🔊</button></div>
+            <div class="match">
+                <div><div class="col-title">SHAPES</div><div class="col" id="shapes"></div></div>
+                <div><div class="col-title">NAMES</div><div class="col" id="names"></div></div>
             </div>
-            <div class="score-item">
-                Attempts: <span id="attempts">0</span> / 3
-            </div>
-            <div class="score-item">
-                Score: <span id="score">0</span>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="button-container">
+                <button class="big-btn check-btn" id="check-btn" disabled>✔ Check</button>
+                <button class="big-btn try-btn hidden" id="try-btn">🔄 Try again</button>
+                <button class="big-btn next-btn hidden" id="next-btn">Next round ➜</button>
             </div>
         </div>
 
-        <div class="instruction">Click a shape, then click its name</div>
-
-        <div class="matching-area">
-            <div class="column">
-                <div class="column-title">Shapes</div>
-                <div class="shapes-column" id="shapesColumn"></div>
-            </div>
-
-            <div class="column">
-                <div class="column-title">Names</div>
-                <div class="names-column" id="namesColumn"></div>
-            </div>
+        <div id="end" class="hidden">
+            <div class="summary" id="summary"></div>
+            <div class="button-container"><button class="big-btn again-btn" id="again-btn">🔄 Play again</button></div>
         </div>
+    </div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
 
-        <div class="feedback" id="feedback"></div>
-
-        <div class="controls">
-            <button class="check-btn" id="checkBtn" onclick="checkMatches()" disabled>Check Answer</button>
-            <button class="try-again-btn" id="tryAgainBtn" onclick="tryAgain()" style="display: none;">🔄 Try Again</button>
-            <button class="next-btn" id="nextBtn" onclick="nextRound()" style="display: none;">Next ➡️</button>
-        </div>
-
-        <button class="btn-home" onclick="window.location.href='../grade-1-math-index.html'">🏠 Home</button>
+    <div class="helper" aria-hidden="true">
+        <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68 140 L64 160 M64 160 L54 164 M64 160 L72 165" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 140 L100 160 M100 160 L90 165 M100 160 L110 164" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M122 100 Q150 85 146 108 Q156 104 150 124 Q134 120 122 112 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/>
+            <ellipse cx="84" cy="108" rx="46" ry="40" fill="#8FA4C2"/>
+            <ellipse cx="78" cy="118" rx="28" ry="24" fill="#B7C6DB"/>
+            <path d="M60 86 Q52 60 62 40 Q74 26 92 32 Q102 40 96 58 Q90 72 96 86 Z" fill="#8FA4C2"/>
+            <path d="M66 42 Q34 40 22 56 Q18 66 30 66 Q32 58 42 58 Q56 58 68 56 Z" fill="#F5C64A"/>
+            <circle cx="78" cy="44" r="9" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#1E2A4A"/><circle cx="82" cy="43" r="1.8" fill="#fff"/>
+            <circle cx="86" cy="58" r="5" fill="#F7A1B0" opacity=".7"/>
+            <path d="M62 98 Q34 70 30 52 Q48 62 58 74 Q60 64 66 60 Q70 80 72 98 Z" fill="#6F86A8"/>
+        </svg>
+        <div class="bubble">Pairs get the <b>same colour</b>. Changed your mind? Click a pair to <b>undo</b> it!</div>
     </div>
 
     <script>
-        const shapes = [
-            { name: 'circle', displayName: 'circle', className: 'circle' },
-            { name: 'square', displayName: 'square', className: 'square' },
-            { name: 'triangle', displayName: 'triangle', className: 'triangle' },
-            { name: 'rectangle', displayName: 'rectangle', className: 'rectangle' }
-        ];
+        (function () {
+            const t = document.getElementById('title'), cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            let k = 0;
+            t.innerHTML = t.textContent.split(' ').map(w => '<span style="white-space:nowrap">' + w.split('').map(c => `<span class="ch" style="color:${cols[k++ % cols.length]}">${c}</span>`).join('') + '</span>').join(' ');
+        })();
 
-        let currentRound = 0;
-        let score = 0;
-        let matches = {}; // {shapeIndex: nameIndex}
-        let selectedShape = null;
-        let selectedName = null;
-        let hasChecked = false;
-        let attempts = 0;
-        const MAX_ATTEMPTS = 3;
+        // ================= Settings (same as before: 5 rounds, 3 tries each) =================
+        const SHAPES = ['circle', 'square', 'triangle', 'rectangle'];
+        const COLOURS = ['#FF5A5F', '#FF9F1C', '#FFD23F', '#5BD36B', '#4FC3F7', '#B07CFF', '#FF6FB5', '#2FD9C4'];
+        const PAIR_COLOURS = ['#FFD23F', '#4FC3F7', '#FF6FB5', '#B07CFF'];
+        const ROUNDS = 5, MAX_TRIES = 3;
 
+        let round = 0, score = 0, tries = 0, sel = { shape: null, name: null }, pairs = {}, locked = {}, checking = false, shapeCols = {};
+        const $ = id => document.getElementById(id);
+
+        // ================= Sounds =================
+        let audioContext = null;
+        function initAudio() { try { if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)(); if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {} }
+        function tone(notes, type, vol, len) {
+            initAudio(); if (!audioContext) return;
+            const now = audioContext.currentTime, o = audioContext.createOscillator(), g = audioContext.createGain();
+            o.connect(g); g.connect(audioContext.destination); o.type = type;
+            notes.forEach(([f, t]) => o.frequency.setValueAtTime(f, now + t));
+            g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.01, now + len);
+            o.start(now); o.stop(now + len);
+        }
+        const playSuccess = () => { tone([[523.25, 0], [659.25, .1], [783.99, .2]], 'sine', .3, .4); tone([[659.25, 0], [783.99, .1], [1046.5, .2]], 'triangle', .15, .4); };
+        const playOops = () => tone([[392.00, 0], [349.23, .15]], 'sine', .2, .3);
+        const playTap = () => tone([[700, 0]], 'sine', .12, .12);
+        const playPair = () => tone([[600, 0], [900, .08]], 'triangle', .15, .18);
+        const playLevel = () => { [0, .15, .3, .45].forEach((t, i) => setTimeout(() => tone([[[523.25, 659.25, 783.99, 1046.5][i], 0]], 'triangle', .25, .35), t * 1000)); };
+
+        // ================= Speech =================
+        const canSpeak = 'speechSynthesis' in window;
+        function englishVoice() { if (!canSpeak) return null; const v = speechSynthesis.getVoices(); return v.find(x => /^en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; }
+        if (canSpeak) speechSynthesis.onvoiceschanged = () => {};
         function speak(text) {
-            if ('speechSynthesis' in window) {
-                speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.rate = 0.85;
-                utterance.pitch = 1.1;
-                utterance.volume = 1;
-                speechSynthesis.speak(utterance);
+            if (!canSpeak) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text.replace(/[^\w\s!?.,'-]/g, ''));
+            const v = englishVoice(); if (v) u.voice = v;
+            u.lang = v ? v.lang : 'en-GB'; u.rate = 0.85; u.pitch = 1.15;
+            const sp = $('speaker'); sp.classList.add('speaking');
+            u.onend = u.onerror = () => sp.classList.remove('speaking');
+            setTimeout(() => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) {} }, 80);
+        }
+
+        // ================= Shapes in SVG with a chalk outline =================
+        function shapeSVG(type, colour, size) {
+            const s = `fill="${colour}" stroke="#FFFDF2" stroke-width="5" stroke-linejoin="round"`;
+            if (type === 'rectangle') return `<svg viewBox="0 0 150 100" width="${size * 1.5}" height="${size}" aria-hidden="true"><rect x="5" y="14" width="140" height="72" rx="4" ${s}/></svg>`;
+            const inner = { circle: `<circle cx="50" cy="50" r="44" ${s}/>`, square: `<rect x="7" y="7" width="86" height="86" rx="4" ${s}/>`, triangle: `<path d="M50 6 L94 92 L6 92 Z" ${s}/>` }[type];
+            return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">${inner}</svg>`;
+        }
+        const sz = () => innerWidth <= 520 ? 54 : 66;
+
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        function confetti(n) {
+            for (let i = 0; i < n; i++) {
+                const d = document.createElement('div'); d.className = 'confetti';
+                d.style.left = Math.random() * 100 + 'vw'; d.style.background = COLOURS[i % COLOURS.length];
+                d.style.animationDuration = (2.2 + Math.random() * 2) + 's'; d.style.animationDelay = Math.random() * .6 + 's';
+                document.body.appendChild(d); setTimeout(() => d.remove(), 5000);
             }
         }
 
+        // ================= Round =================
         function loadRound() {
-            if (currentRound >= 5) {
-                showFinalScore();
-                return;
-            }
+            if (round >= ROUNDS) return finish();
+            tries = 0; pairs = {}; locked = {}; sel = { shape: null, name: null }; checking = false;
+            const cols = shuffle([...COLOURS]); shapeCols = {};
+            SHAPES.forEach((s, i) => shapeCols[s] = cols[i]);
+            $('shapes').innerHTML = shuffle([...SHAPES]).map(s =>
+                `<button class="item shape" data-s="${s}" aria-label="${s} shape">${shapeSVG(s, shapeCols[s], sz())}</button>`).join('');
+            $('names').innerHTML = shuffle([...SHAPES]).map(s =>
+                `<button class="item name" data-n="${s}">${s}</button>`).join('');
+            document.querySelectorAll('.item.shape').forEach(b => b.onclick = () => { initAudio(); clickShape(b.dataset.s); });
+            document.querySelectorAll('.item.name').forEach(b => b.onclick = () => { initAudio(); clickName(b.dataset.n); });
+            $('feedback').textContent = ''; $('feedback').className = 'feedback';
+            $('check-btn').classList.remove('hidden'); $('try-btn').classList.add('hidden'); $('next-btn').classList.add('hidden');
+            paint(); speak('Click a shape, then click its name.');
+        }
+        const shapeBtn = s => document.querySelector(`.item.shape[data-s="${s}"]`);
+        const nameBtn = n => document.querySelector(`.item.name[data-n="${n}"]`);
+        const pairOfName = n => Object.keys(pairs).find(s => pairs[s] === n);
 
-            hasChecked = false;
-            matches = {};
-            selectedShape = null;
-            selectedName = null;
-            attempts = 0;
+        function clickShape(s) {
+            if (checking || locked[s]) return;
+            if (pairs[s]) { delete pairs[s]; sel.shape = null; playTap(); paint(); return; }   // undo the pair
+            sel.shape = sel.shape === s ? null : s; playTap();
+            if (sel.shape && sel.name) makePair(); else paint();
+        }
+        function clickName(n) {
+            if (checking) return;
+            const owner = pairOfName(n);
+            if (owner) { if (locked[owner]) return; delete pairs[owner]; sel.name = null; playTap(); speak(n); paint(); return; }
+            sel.name = sel.name === n ? null : n; speak(n);
+            if (sel.shape && sel.name) makePair(); else paint();
+        }
+        function makePair() { pairs[sel.shape] = sel.name; sel = { shape: null, name: null }; playPair(); paint(); }
 
-            document.getElementById('feedback').textContent = '';
-            document.getElementById('feedback').className = 'feedback';
-            document.getElementById('checkBtn').disabled = true;
-            document.getElementById('checkBtn').style.display = 'block';
-            document.getElementById('tryAgainBtn').style.display = 'none';
-            document.getElementById('nextBtn').style.display = 'none';
-
-            document.getElementById('roundNum').textContent = currentRound + 1;
-            document.getElementById('attempts').textContent = attempts;
-
-            // Shuffle shapes
-            const shuffledShapes = [...shapes].sort(() => Math.random() - 0.5);
-            const shuffledNames = [...shapes].sort(() => Math.random() - 0.5);
-
-            // Display shapes
-            const shapesColumn = document.getElementById('shapesColumn');
-            shapesColumn.innerHTML = '';
-
-            shuffledShapes.forEach((shape, index) => {
-                const item = document.createElement('div');
-                item.className = 'shape-item';
-                item.dataset.shapeName = shape.name;
-                item.dataset.index = index;
-                item.innerHTML = `
-                    <div class="checkmark">✓</div>
-                    <div class="shape-display">
-                        <div class="${shape.className}"></div>
-                    </div>
-                `;
-                item.onclick = () => selectShape(index, shape.name);
-                shapesColumn.appendChild(item);
+        function paint() {
+            // pair colours in the order the pairs were made
+            const keys = Object.keys(pairs), free = PAIR_COLOURS.filter((_, i) => true);
+            document.querySelectorAll('.item').forEach(b => { b.classList.remove('sel', 'paired'); b.style.removeProperty('--pc'); const bd = b.querySelector('.badge'); if (bd) bd.remove(); });
+            keys.forEach((s, i) => {
+                const c = locked[s] ? '#9BF5B0' : free[i % free.length];
+                [shapeBtn(s), nameBtn(pairs[s])].forEach(b => {
+                    if (!locked[s]) b.classList.add('paired');
+                    b.style.setProperty('--pc', c);
+                    b.insertAdjacentHTML('beforeend', `<span class="badge">${locked[s] ? '✓' : i + 1}</span>`);
+                });
             });
+            if (sel.shape) shapeBtn(sel.shape).classList.add('sel');
+            if (sel.name) nameBtn(sel.name).classList.add('sel');
+            const n = keys.length;
+            $('count').textContent = n + ' / 4 pairs';
+            $('bar').style.width = (n / 4 * 100) + '%';
+            $('check-btn').disabled = n < 4;
+            $('round').textContent = Math.min(round + 1, ROUNDS); $('score').textContent = score;
+            $('dots').innerHTML = Array.from({ length: MAX_TRIES }, (_, i) => `<i class="${i < tries ? 'used' : ''}"></i>`).join('');
+        }
 
-            // Display names
-            const namesColumn = document.getElementById('namesColumn');
-            namesColumn.innerHTML = '';
-
-            shuffledNames.forEach((shape, index) => {
-                const item = document.createElement('div');
-                item.className = 'name-item';
-                item.dataset.shapeName = shape.name;
-                item.dataset.index = index;
-                item.innerHTML = `
-                    <div class="checkmark">✓</div>
-                    <div class="name-text">${shape.displayName}</div>
-                `;
-                item.onclick = () => selectName(index, shape.name);
-                namesColumn.appendChild(item);
+        function check() {
+            if (checking || Object.keys(pairs).length < 4) return;
+            checking = true; tries++;
+            let wrong = 0;
+            Object.keys(pairs).forEach(s => {
+                const ok = pairs[s] === s, a = shapeBtn(s), b = nameBtn(pairs[s]);
+                a.classList.remove('paired'); b.classList.remove('paired');
+                a.classList.add(ok ? 'good' : 'bad'); b.classList.add(ok ? 'good' : 'bad');
+                if (ok) locked[s] = true; else wrong++;
             });
-
-            speak('Click a shape, then click its name');
-        }
-
-        function selectShape(index, shapeName) {
-            if (hasChecked) return;
-
-            const shapeItems = document.querySelectorAll('.shape-item');
-            
-            // Deselect previous
-            if (selectedShape !== null && selectedShape !== index) {
-                shapeItems[selectedShape].classList.remove('selected');
-            }
-
-            // Toggle selection
-            if (selectedShape === index) {
-                selectedShape = null;
-                shapeItems[index].classList.remove('selected');
+            $('dots').innerHTML = Array.from({ length: MAX_TRIES }, (_, i) => `<i class="${i < tries ? 'used' : ''}"></i>`).join('');
+            $('check-btn').classList.add('hidden');
+            const fb = $('feedback');
+            if (!wrong) {
+                score++; $('score').textContent = score;
+                fb.textContent = tries === 1 ? '🎉 Perfect! All pairs are correct!' : '🎉 Well done! All pairs are correct now!'; fb.className = 'feedback correct';
+                playSuccess(); confetti(tries === 1 ? 50 : 25); speak('Perfect! All the pairs are correct!');
+                document.querySelectorAll('.item').forEach(b => b.disabled = true);
+                $('next-btn').textContent = round + 1 >= ROUNDS ? 'See my score 🏆' : 'Next round ➜';
+                $('next-btn').classList.remove('hidden');
+            } else if (tries >= MAX_TRIES) {
+                fb.textContent = 'No more tries. Look at the right answers.'; fb.className = 'feedback wrong';
+                playOops(); speak('No more tries. Look at the right answers.');
+                setTimeout(showAnswers, 1200);
+                $('next-btn').textContent = round + 1 >= ROUNDS ? 'See my score 🏆' : 'Next round ➜';
+                $('next-btn').classList.remove('hidden');
             } else {
-                selectedShape = index;
-                shapeItems[index].classList.add('selected');
-                speak(document.querySelector(`[data-shape-name="${shapeName}"].name-item`).textContent);
-            }
-
-            // Check if we can make a match
-            if (selectedShape !== null && selectedName !== null) {
-                makeMatch();
+                const left = MAX_TRIES - tries;
+                fb.textContent = `${wrong} pair${wrong > 1 ? 's are' : ' is'} wrong. ${left} ${left > 1 ? 'tries' : 'try'} left!`; fb.className = 'feedback wrong';
+                playOops(); speak(`${wrong} wrong. You have ${left} ${left > 1 ? 'tries' : 'try'} left. The green ones are correct.`);
+                $('try-btn').classList.remove('hidden');
             }
         }
-
-        function selectName(index, shapeName) {
-            if (hasChecked) return;
-
-            const nameItems = document.querySelectorAll('.name-item');
-            
-            // Deselect previous
-            if (selectedName !== null && selectedName !== index) {
-                nameItems[selectedName].classList.remove('selected');
-            }
-
-            // Toggle selection
-            if (selectedName === index) {
-                selectedName = null;
-                nameItems[index].classList.remove('selected');
-            } else {
-                selectedName = index;
-                nameItems[index].classList.add('selected');
-                speak(nameItems[index].querySelector('.name-text').textContent);
-            }
-
-            // Check if we can make a match
-            if (selectedShape !== null && selectedName !== null) {
-                makeMatch();
-            }
-        }
-
-        function makeMatch() {
-            matches[selectedShape] = selectedName;
-
-            const shapeItems = document.querySelectorAll('.shape-item');
-            const nameItems = document.querySelectorAll('.name-item');
-
-            shapeItems[selectedShape].classList.remove('selected');
-            shapeItems[selectedShape].classList.add('matched');
-            nameItems[selectedName].classList.remove('selected');
-            nameItems[selectedName].classList.add('matched');
-
-            selectedShape = null;
-            selectedName = null;
-
-            // Check if all matched
-            if (Object.keys(matches).length === shapes.length) {
-                document.getElementById('checkBtn').disabled = false;
-            }
-        }
-
-        function checkMatches() {
-            if (hasChecked) return;
-            hasChecked = true;
-            attempts++;
-            document.getElementById('attempts').textContent = attempts;
-
-            const shapeItems = document.querySelectorAll('.shape-item');
-            const nameItems = document.querySelectorAll('.name-item');
-
-            let allCorrect = true;
-
-            Object.keys(matches).forEach(shapeIndex => {
-                const nameIndex = matches[shapeIndex];
-                const shapeName = shapeItems[shapeIndex].dataset.shapeName;
-                const matchedName = nameItems[nameIndex].dataset.shapeName;
-
-                if (shapeName !== matchedName) {
-                    allCorrect = false;
-                    shapeItems[shapeIndex].classList.add('wrong');
-                    nameItems[nameIndex].classList.add('wrong');
-                }
-            });
-
-            const feedback = document.getElementById('feedback');
-
-            if (allCorrect) {
-                score++;
-                document.getElementById('score').textContent = score;
-                feedback.textContent = '🎉 Perfect! All matches are correct!';
-                feedback.className = 'feedback correct';
-                speak('Perfect! All matches are correct!');
-                showCelebration('⭐');
-
-                document.getElementById('checkBtn').style.display = 'none';
-                document.getElementById('tryAgainBtn').style.display = 'none';
-                document.getElementById('nextBtn').style.display = 'block';
-            } else if (attempts >= MAX_ATTEMPTS) {
-                // No more attempts left, show Next button
-                feedback.textContent = '❌ No more attempts left. Moving to next round.';
-                feedback.className = 'feedback wrong';
-                speak('No more attempts left. Moving to next round.');
-
-                document.getElementById('checkBtn').style.display = 'none';
-                document.getElementById('tryAgainBtn').style.display = 'none';
-                document.getElementById('nextBtn').style.display = 'block';
-            } else {
-                // Still have attempts left
-                const attemptsLeft = MAX_ATTEMPTS - attempts;
-                feedback.textContent = `❌ Some matches are wrong. ${attemptsLeft} attempt${attemptsLeft > 1 ? 's' : ''} left!`;
-                feedback.className = 'feedback wrong';
-                speak(`Some matches are wrong. ${attemptsLeft} attempt${attemptsLeft > 1 ? 's' : ''} left!`);
-
-                document.getElementById('checkBtn').style.display = 'none';
-                document.getElementById('tryAgainBtn').style.display = 'block';
-                document.getElementById('nextBtn').style.display = 'none';
-            }
-        }
-
         function tryAgain() {
-            hasChecked = false;
-            matches = {};
-            selectedShape = null;
-            selectedName = null;
-
-            document.getElementById('feedback').textContent = '';
-            document.getElementById('feedback').className = 'feedback';
-            document.getElementById('checkBtn').disabled = true;
-            document.getElementById('checkBtn').style.display = 'block';
-            document.getElementById('tryAgainBtn').style.display = 'none';
-            document.getElementById('nextBtn').style.display = 'none';
-
-            // Remove wrong and matched classes
-            const shapeItems = document.querySelectorAll('.shape-item');
-            const nameItems = document.querySelectorAll('.name-item');
-            
-            shapeItems.forEach(item => {
-                item.classList.remove('wrong', 'matched', 'selected');
+            // keep the correct (green) pairs, undo only the wrong ones
+            Object.keys(pairs).forEach(s => { if (!locked[s]) delete pairs[s]; });
+            document.querySelectorAll('.item').forEach(b => { b.classList.remove('bad'); if (!b.classList.contains('good')) b.disabled = false; });
+            document.querySelectorAll('.item.good').forEach(b => b.disabled = true);
+            checking = false; sel = { shape: null, name: null };
+            $('feedback').textContent = ''; $('feedback').className = 'feedback';
+            $('try-btn').classList.add('hidden'); $('check-btn').classList.remove('hidden');
+            document.querySelectorAll('.item.good').forEach(b => b.classList.remove('good'));
+            paint(); speak('Try again. Fix the pairs that were wrong.');
+        }
+        function showAnswers() {
+            document.querySelectorAll('.item').forEach(b => { b.classList.remove('bad', 'paired', 'sel'); b.disabled = true; const bd = b.querySelector('.badge'); if (bd) bd.remove(); });
+            SHAPES.forEach((s, i) => {
+                [shapeBtn(s), nameBtn(s)].forEach(b => { b.classList.add('good'); b.insertAdjacentHTML('beforeend', `<span class="badge">${i + 1}</span>`); });
             });
-            
-            nameItems.forEach(item => {
-                item.classList.remove('wrong', 'matched', 'selected');
-            });
-
-            speak('Try again. Click a shape, then click its name');
+            speak('Circle, square, triangle, rectangle.');
+        }
+        function finish() {
+            $('play').classList.add('hidden'); $('end').classList.remove('hidden');
+            const p = Math.round(score / ROUNDS * 100);
+            const msg = p === 100 ? 'Outstanding!' : p >= 80 ? 'Excellent work!' : p >= 60 ? 'Good job!' : 'Keep practising!';
+            const stars = p === 100 ? 3 : p >= 60 ? 2 : p >= 40 ? 1 : 0;
+            $('summary').innerHTML = `<span class="big">${p === 100 ? '🏆' : p >= 60 ? '🌟' : '💪'}</span>
+                <div class="trophy-stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+                <div><b>${msg}</b> You finished all 5 rounds!</div>
+                <div>Your score: <b>${score} / ${ROUNDS}</b></div>`;
+            $('bar').style.width = '100%'; $('count').textContent = 'Done!'; $('level-name').textContent = 'All rounds finished';
+            playLevel(); confetti(p >= 60 ? 70 : 25);
+            speak(`${msg} You scored ${score} out of 5.`);
         }
 
-        function nextRound() {
-            currentRound++;
-            loadRound();
-        }
-
-        function showCelebration(emoji) {
-            const celebration = document.createElement('div');
-            celebration.className = 'celebration';
-            celebration.textContent = emoji;
-            document.body.appendChild(celebration);
-            setTimeout(() => celebration.remove(), 800);
-        }
-
-        function showFinalScore() {
-            const container = document.querySelector('.container');
-            const percentage = Math.round((score / 5) * 100);
-            
-            let message = '';
-            let emoji = '';
-            
-            if (percentage === 100) {
-                message = 'Outstanding!';
-                emoji = '🏆';
-            } else if (percentage >= 80) {
-                message = 'Excellent work!';
-                emoji = '🌟';
-            } else if (percentage >= 60) {
-                message = 'Good job!';
-                emoji = '👍';
-            } else {
-                message = 'Keep practicing!';
-                emoji = '💪';
-            }
-
-            container.innerHTML = `
-                <div style="text-align: center; padding: 40px;">
-                    <div style="font-size: 5em; margin-bottom: 20px;">${emoji}</div>
-                    <h2 style="font-size: 2.5em; color: #2C3E50; margin-bottom: 20px;">${message}</h2>
-                    <div style="font-size: 2em; color: #667eea; margin-bottom: 20px;">
-                        You completed all rounds!
-                    </div>
-                    <div style="font-size: 2em; color: #3498DB; margin-bottom: 20px;">
-                        Final Score: <span style="color: #F39C12; font-weight: bold;">${score}</span> / 5
-                    </div>
-                    <button class="next-btn" onclick="location.reload()" style="margin-top: 30px;">
-                        🔄 Play Again
-                    </button>
-                    <br><br>
-                    <button class="btn-home" onclick="window.location.href='../grade-1-math-index.html'">🏠 Home</button>
-                </div>
-            `;
-            speak(`${message} You scored ${score} out of 5`);
-        }
-
-        // Initialize
+        $('speaker').addEventListener('click', () => { initAudio(); speak('Click a shape, then click its name. When you have made four pairs, press check.'); });
+        $('check-btn').addEventListener('click', () => { initAudio(); check(); });
+        $('try-btn').addEventListener('click', () => { initAudio(); tryAgain(); });
+        $('next-btn').addEventListener('click', () => { initAudio(); round++; loadRound(); });
+        $('again-btn').addEventListener('click', () => { initAudio(); round = 0; score = 0; $('level-name').textContent = 'Make 4 pairs, then press Check'; $('end').classList.add('hidden'); $('play').classList.remove('hidden'); loadRound(); });
         loadRound();
     </script>
 </body>
