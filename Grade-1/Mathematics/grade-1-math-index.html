@@ -420,7 +420,7 @@
         { id: "colours", icon: "🎨", title: "Colours", sub: "Learn about different colours", folder: "Colours/", games: [
             {file:"learning-colors.html", icon:"🎨", level:"Learn Red, Blue, Yellow, Green | Objects & Spelling", title:"Learning Colors", badge:"NEW!"},
             {file:"pick-the-colors.html", icon:"🎯", level:"Pick Objects by Color | 1-3 Items", title:"Pick the Colors", badge:"NEW!"},
-            {file:"group-objects-by-color.html", icon:"👆", level:"Group Objects by Color | 5 Challenges", title:"Group by Color", badge:"NEW!"},
+            {file:"group-objects-by-color.html", icon:"👆", level:"Put Things in the Colour Basket | 8 Baskets", title:"Group by Color", badge:"NEW!"},
             {file:"../Shapes/pick-the-shapes.html", icon:"🔷", level:"Pick Shapes by Color | 8 Challenges", title:"Pick Shapes by Color", badge:"NEW!"},
             {file:"shapes_house_game.html", icon:"🏠", level:"Color Shapes by Letter Hints | Interactive", title:"Color the Shapes House", badge:"NEW!"},
             {file:"coloring-game-github.html", icon:"🖍️", level:"Interactive Coloring Game | 10 Pictures", title:"Coloring Game", badge:"NEW!"},
@@ -516,20 +516,46 @@
             window.addEventListener('resize', function () { previews.forEach(fit); });
         }
         var FRESH = Date.now();   // makes the browser fetch a new copy instead of an old saved one
+        // A tiny script put at the very top of each mini game: it silences voices, mp3s and beeps
+        // BEFORE the game's own code runs (the old way muted it only after it had already spoken).
+        var MUTE = '<script>(function(){' +
+            'try{var s=window.speechSynthesis;if(s){s.cancel();s.speak=function(){};}}catch(e){}' +
+            'try{HTMLMediaElement.prototype.play=function(){return Promise.resolve();};}catch(e){}' +
+            'try{var c=AudioNode.prototype.connect;AudioNode.prototype.connect=function(t){' +
+                'if(window.AudioDestinationNode&&t instanceof AudioDestinationNode)return t;return c.apply(this,arguments);};}catch(e){}' +
+            'try{[\'replaceState\',\'pushState\'].forEach(function(k){var o=history[k];history[k]=function(){try{return o.apply(history,arguments);}catch(e){}};});}catch(e){}' +
+            '})();<\/script>';
+        function quietLoad(f, url) {
+            // Read the game file, add the mute script + its folder address, then show it in the card
+            fetch(url, { cache: 'no-store' }).then(function (r) {
+                if (!r.ok) throw 0;
+                return r.text();
+            }).then(function (html) {
+                var base = '<base href="' + new URL(url, location.href).href.replace(/[^\/]*$/, '') + '">';
+                html = /<head[^>]*>/i.test(html)
+                    ? html.replace(/<head[^>]*>/i, function (m) { return m + base + MUTE; })
+                    : base + MUTE + html;
+                f.srcdoc = html;
+            }).catch(function () {
+                // opened from the computer (file://) or the file was not found: old way
+                f.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'fresh=' + FRESH;
+            });
+        }
         function loadPreview(p) {
             fit(p);
             var f = p.querySelector('iframe'), img = p.querySelector('img.thumb');
             if (img) { img.onload = function () { img.classList.add('ready'); }; if (img.complete) img.classList.add('ready'); return; }
-            if (!f || f.src) return;
+            if (!f || f.src || f.dataset.loading) return;
+            f.dataset.loading = '1';
             f.addEventListener('load', function () {
-                // keep the mini game quiet and still
+                // extra safety: keep the mini game quiet and still
                 try {
                     var w = f.contentWindow;
                     if (w.speechSynthesis) { w.speechSynthesis.cancel(); w.speechSynthesis.speak = function () {}; }
                 } catch (e) {}
                 f.classList.add('ready');
             });
-            f.src = f.dataset.src + (f.dataset.src.indexOf('?') < 0 ? '?' : '&') + 'fresh=' + FRESH;   // always the latest version of the game
+            quietLoad(f, f.dataset.src);
         }
         if ('IntersectionObserver' in window) {
             var io = new IntersectionObserver(function (entries) {
