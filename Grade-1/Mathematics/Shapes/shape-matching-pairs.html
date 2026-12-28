@@ -9,224 +9,269 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TCBV2GCV');</script>
 <!-- End Google Tag Manager -->
 
-    
-    
-    
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape Matching Pairs</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎴</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://wordwall.net">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-<title>Identify Correct Patterns</title>
-
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        font-family: "Arial Rounded MT Bold", sans-serif;
-        color: white;
-        text-align: center;
-        overflow-x: hidden;
-    }
-
-    h1 {
-        margin-top: 90px;
-        font-size: clamp(1.8rem, 4vw, 2.6rem);
-        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
-    }
-
-    /* HOME BUTTON */
-    .home-button {
-        position: fixed;
-        top: 15px;
-        left: 15px;
-        background: white;
-        color: #667eea;
-        padding: clamp(8px, 2vw, 12px) clamp(15px, 3vw, 25px);
-        border-radius: 28px;
-        font-size: clamp(0.85rem, 3vw, 1.2rem);
-        font-weight: bold;
-        border: none;
-        cursor: pointer;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        z-index: 1000;
-    }
-
-    .home-button:hover {
-        transform: scale(1.05);
-    }
-
-    /* TABS */
-    .tabs {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin: 30px auto;
-        flex-wrap: wrap;
-    }
-
-    .tab-btn {
-        background: #ffcc66;
-        color: #5a4400;
-        border: none;
-        padding: 12px 24px;
-        font-size: clamp(0.9rem, 3vw, 1.2rem);
-        border-radius: 20px;
-        font-weight: bold;
-        cursor: pointer;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
-        transition: 0.2s;
-    }
-
-    .tab-btn.active {
-        background: #ffd98e;
-        transform: scale(1.05);
-    }
-
-    .tab-btn:hover {
-        transform: scale(1.05);
-    }
-
-    /* FRAMES */
-    .frame {
-        display: none;
-        width: 100%;
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 10px;
-    }
-
-    .frame.active {
-        display: block;
-    }
-
-    iframe {
-        width: 100%;
-        height: clamp(380px, 60vh, 520px);
-        border: none;
-        border-radius: 20px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    @media (max-width: 768px) {
-        iframe {
-            height: 65vh;
+        :root {
+            --ink: #1E2A4A;
+            --wood: #8B5A2B;
+            --wood-dark: #5E3A17;
+            --wood-light: #E0A85C;
+            --frame: #C98B4B;
+            /* Shapes board: deep midnight blue (the Numbers games use green) */
+            --board: #2C4677;
+            --board-dark: #1D3057;
+            --board-light: #3D5F99;
+            --chalk: #FFFDF2;
+            --font: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
         }
-        h1 {
-            margin-top: 110px;
+
+        body {
+            font-family: var(--font);
+            color: var(--ink);
+            background: linear-gradient(160deg, #FFF1DD 0%, #FFDDBA 55%, #FFCFA3 100%);
+            min-height: 100vh;
+            padding: 8px 14px 24px;
+            overflow-x: hidden;
         }
-        .tabs {
-            gap: 5px;
+
+        /* ---------- Decoration row ---------- */
+        .deco { max-width: 900px; margin: 0 auto 4px; display: flex; justify-content: space-around; font-size: 1.7rem; }
+        .deco span { animation: bob 3s ease-in-out infinite; }
+        .deco span:nth-child(2n) { animation-delay: -1.5s; }
+        @keyframes bob { 50% { transform: translateY(-4px); } }
+
+        /* ---------- Top bar ---------- */
+        .topbar { max-width: 900px; margin: 0 auto 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .topbar .spacer { flex: 1; }
+        .nav-btn, .big-btn, .speaker-button, .lvl-btn {
+            font-family: var(--font); font-weight: 600; color: var(--chalk);
+            background: linear-gradient(180deg, #A06A35 0%, var(--wood) 100%);
+            border: 3px solid var(--wood-light); cursor: pointer; text-decoration: none;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.25);
+            text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: transform .15s;
         }
-        .tab-btn {
-            padding: 10px 15px;
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; padding: 7px 18px 7px 14px; border-radius: 14px; }
+        .nav-btn:hover, .big-btn:hover, .lvl-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active, .big-btn:active, .lvl-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood-dark); }
+
+        /* level picker (wooden tabs) */
+        .levels { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lvl-btn { font-size: 1rem; padding: 5px 12px; border-radius: 12px; }
+        .lvl-btn small { display: block; font-size: .72rem; font-weight: 500; color: #FFE9C9; text-shadow: none; }
+        .lvl-btn.on { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .lvl-btn.on small { color: #7A4A00; }
+        .lvl-btn.done::after { content: ' ⭐'; }
+
+        /* ---------- Wooden frame + chalkboard ---------- */
+        .frame {
+            max-width: 900px; margin: 0 auto; padding: 16px; border-radius: 22px;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(180deg, #DDA463 0%, var(--frame) 50%, #B97A3C 100%);
+            box-shadow: 0 10px 0 #8E5A27, 0 18px 34px rgba(30,42,74,.3), inset 0 2px 0 rgba(255,255,255,.35);
+            position: relative;
         }
-    }
-</style>
+        .container {
+            border-radius: 12px; padding: 18px 22px 20px; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.10), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.06), transparent 50%),
+                linear-gradient(160deg, var(--board-light) 0%, var(--board) 45%, var(--board-dark) 100%);
+            box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), inset 0 6px 18px rgba(0,0,0,.35);
+            color: var(--chalk);
+        }
+        .tray {
+            max-width: 900px; height: 18px; margin: 0 auto; border-radius: 0 0 12px 12px;
+            background: linear-gradient(180deg, #B97A3C, #8E5A27);
+            box-shadow: 0 6px 12px rgba(0,0,0,.25); position: relative; top: -2px;
+        }
+        .tray::before { content: ''; position: absolute; left: 14%; top: 4px; width: 46px; height: 8px; border-radius: 4px; background: #FFFDF2; box-shadow: 70px 0 0 #FFD9E8, 130px 0 0 #D9F2FF; }
+
+        /* ---------- Name plaque ---------- */
+        .head { display: flex; justify-content: center; }
+        .plaque {
+            display: inline-block; padding: 6px 26px 8px; border-radius: 16px;
+            background: linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3);
+        }
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-align: center; }
+        h1 .ch { display: inline-block; -webkit-text-stroke: 1px rgba(0,0,0,.25); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+        .subtitle { color: #E3ECFF; font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 8px; text-align: center; opacity: .95; }
+
+        /* ---------- Score plaques ---------- */
+        .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+        .pill {
+            border-radius: 14px; padding: 5px 6px; text-align: center;
+            background: linear-gradient(180deg, #A06A35, var(--wood)); border: 3px solid var(--wood-light);
+            box-shadow: 0 4px 0 var(--wood-dark);
+        }
+        .pill .label { font-size: .95rem; color: #FFE9C9; font-weight: 500; }
+        .pill .value { font-size: clamp(1.4rem, 4.2vw, 1.9rem); font-weight: 700; color: #FFD23F; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+
+        /* ---------- Level box with progress bar ---------- */
+        .level-box {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            border: 2px dashed rgba(255,255,255,.45); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px;
+            background: rgba(255,255,255,.06);
+        }
+        .level-name { font-weight: 600; font-size: 1.05rem; color: var(--chalk); }
+        .level-box .progress { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .level-box .bar { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; border: 2px solid rgba(255,255,255,.5); }
+        .level-box .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE45C, #FFB627); border-radius: 999px; transition: width .5s; }
+        .level-box .count { font-weight: 600; color: #FFE45C; white-space: nowrap; }
+
+
+        /* ---------- Challenge tabs (wooden) ---------- */
+        .tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 12px 0 14px; }
+        .tabs .lvl-btn { font-size: 1.05rem; padding: 7px 16px; }
+        .lvl-btn:focus-visible, .nav-btn:focus-visible, .big-btn:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
+
+        /* ---------- The game screen on the board ---------- */
+        .screen {
+            position: relative; border-radius: 16px; overflow: hidden; background: rgba(0,0,0,.25);
+            border: 4px solid rgba(255,253,242,.6); box-shadow: 0 6px 0 rgba(0,0,0,.25);
+            height: clamp(380px, 62vh, 560px);
+        }
+        .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; opacity: 0; transition: opacity .4s; }
+        .screen iframe.ready { opacity: 1; }
+        .loading { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #E3ECFF; font-size: 1.2rem; font-weight: 600; }
+        .loading .spin { font-size: 3rem; display: block; animation: bob 1.2s ease-in-out infinite; }
+        .tools { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+        .big-btn { font-size: clamp(1rem, 3vw, 1.2rem); border-radius: 14px; padding: 8px 20px; }
+        .next-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .big-btn:disabled { opacity: .45; cursor: default; transform: none; }
+        .note { text-align: center; color: #C9D6F2; font-size: .9rem; margin-top: 10px; }
+        @media (max-width: 768px) { .frame { padding: 10px; } .container { padding: 14px 10px 16px; } .screen { height: 68vh; } .tabs .lvl-btn { font-size: .95rem; padding: 6px 11px; } }
+        /* ---------- Dodo helper ---------- */
+        .helper { max-width: 900px; margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .helper svg { width: 70px; height: auto; flex: none; }
+        .bubble { position: relative; background: #fff; border-radius: 18px; padding: 10px 18px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .bubble::before { content: ''; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
+
+        @media (max-width: 768px) {
+            .frame { padding: 10px; }
+            .container { padding: 14px 12px 16px; }
+            .plaque { padding: 5px 14px 7px; }
+            .deco { font-size: 1.3rem; }
+            .button-container { flex-direction: row; }
+            .button-container .big-btn { flex: 1 1 0; padding: 10px 8px; }
+            .level-box { justify-content: center; }
+            .shapes { min-height: 180px; }
+        }
+        @media (max-width: 420px) { .status .label { font-size: .8rem; } .lvl-btn { font-size: .9rem; padding: 4px 9px; } }
+        @media (max-height: 940px) and (min-width: 769px) { .helper { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
 </head>
-
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TCBV2GCV"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-    
-    
-    
+    <div class="deco" aria-hidden="true"><span>🎴</span><span>🔴</span><span>🟦</span><span>🔺</span><span>⭐</span><span>▬</span><span>🔷</span><span>🟨</span><span>🎴</span></div>
 
-<button class="home-button" onclick="window.location.href='../grade-1-math-index.html'">
-    🏠 Home
-</button>
+    <div class="topbar">
+        <a class="nav-btn" href="../grade-1-math-index.html" aria-label="Back to Maths"><span>◀</span><span>Maths</span></a>
+    </div>
 
-<h1>Shape Matching Pairs</h1>
+    <div class="frame">
+    <div class="container">
+        <div class="head"><div class="plaque"><h1 id="title">Shape Matching Pairs</h1></div></div>
+        <div class="subtitle">Find the pairs! Pick a challenge to play.</div>
 
-<!-- TAB BUTTONS -->
-<div class="tabs">
-    <button class="tab-btn active" onclick="openChallenge(1)">Challenge 1</button>
-    <button class="tab-btn" onclick="openChallenge(2)">Challenge 2</button>
-    <button class="tab-btn" onclick="openChallenge(3)">Challenge 3</button>
-    <button class="tab-btn" onclick="openChallenge(4)">Challenge 4</button>
-    <button class="tab-btn" onclick="openChallenge(5)">Challenge 5</button>
-</div>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Challenges"></div>
 
-<!-- CHALLENGE 1 -->
-<div class="frame active" id="ch1">
-    <iframe
-        data-src="https://wordwall.net/embed/5f88ccdbfac441609681439f46d289ef?themeId=2&templateId=25&fontStackId=0"
-        src=""
-        allowfullscreen="true"
-        webkitallowfullscreen="true"
-        mozallowfullscreen="true">
-    </iframe>
-</div>
+        <div class="screen" id="screen">
+            <div class="loading" id="loading"><div><span class="spin">🎴</span>Loading the game…</div></div>
+            <iframe id="game" title="Shape matching game" allowfullscreen allow="fullscreen"></iframe>
+        </div>
 
-<!-- CHALLENGE 2 -->
-<div class="frame" id="ch2">
-    <iframe
-        data-src="https://wordwall.net/embed/cc73c803c8ea465db4982a42e4174cd8?themeId=1&templateId=3&fontStackId=0"
-        src=""
-        allowfullscreen="true"
-        webkitallowfullscreen="true"
-        mozallowfullscreen="true">
-    </iframe>
-</div>
+        <div class="tools">
+            <button class="big-btn" id="prev-btn">◀ Previous</button>
+            <button class="big-btn" id="full-btn">⛶ Full screen</button>
+            <button class="big-btn next-btn" id="next-btn">Next challenge ➜</button>
+        </div>
+        <div class="note">These games open from Wordwall. You need the internet to play.</div>
+    </div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
 
-<!-- CHALLENGE 3 -->
-<div class="frame" id="ch3">
-    <iframe
-        data-src="https://wordwall.net/embed/cc73c803c8ea465db4982a42e4174cd8?themeId=1&templateId=46&fontStackId=0"
-        src=""
-        allowfullscreen="true"
-        webkitallowfullscreen="true"
-        mozallowfullscreen="true">
-    </iframe>
-</div>
+    <div class="helper" aria-hidden="true">
+        <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68 140 L64 160 M64 160 L54 164 M64 160 L72 165" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 140 L100 160 M100 160 L90 165 M100 160 L110 164" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M122 100 Q150 85 146 108 Q156 104 150 124 Q134 120 122 112 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/>
+            <ellipse cx="84" cy="108" rx="46" ry="40" fill="#8FA4C2"/>
+            <ellipse cx="78" cy="118" rx="28" ry="24" fill="#B7C6DB"/>
+            <path d="M60 86 Q52 60 62 40 Q74 26 92 32 Q102 40 96 58 Q90 72 96 86 Z" fill="#8FA4C2"/>
+            <path d="M66 42 Q34 40 22 56 Q18 66 30 66 Q32 58 42 58 Q56 58 68 56 Z" fill="#F5C64A"/>
+            <circle cx="78" cy="44" r="9" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#1E2A4A"/><circle cx="82" cy="43" r="1.8" fill="#fff"/>
+            <circle cx="86" cy="58" r="5" fill="#F7A1B0" opacity=".7"/>
+            <path d="M62 98 Q34 70 30 52 Q48 62 58 74 Q60 64 66 60 Q70 80 72 98 Z" fill="#6F86A8"/>
+        </svg>
+        <div class="bubble">Play all <b>5 challenges</b>. A ⭐ shows the ones you have opened!</div>
+    </div>
 
-<!-- CHALLENGE 4 -->
-<div class="frame" id="ch4">
-    <iframe
-        data-src="https://wordwall.net/embed/cc73c803c8ea465db4982a42e4174cd8?themeId=1&templateId=5&fontStackId=0"
-        src=""
-        allowfullscreen="true"
-        webkitallowfullscreen="true"
-        mozallowfullscreen="true">
-    </iframe>
-</div>
+    <script>
+        (function () {
+            const t = document.getElementById('title'), cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            let k = 0;
+            t.innerHTML = t.textContent.split(' ').map(w => '<span style="white-space:nowrap">' + w.split('').map(c => `<span class="ch" style="color:${cols[k++ % cols.length]}">${c}</span>`).join('') + '</span>').join(' ');
+        })();
 
-<!-- CHALLENGE 5 -->
-<div class="frame" id="ch5">
-    <iframe
-        data-src="https://wordwall.net/embed/cc73c803c8ea465db4982a42e4174cd8?themeId=1&templateId=8&fontStackId=0"
-        src=""
-        allowfullscreen="true"
-        webkitallowfullscreen="true"
-        mozallowfullscreen="true">
-    </iframe>
-</div>
+        // ================= The 5 challenges (same Wordwall games as before) =================
+        const GAMES = [
+            "https://wordwall.net/embed/5f88ccdbfac441609681439f46d289ef?themeId=2&templateId=25&fontStackId=0",
+            "https://wordwall.net/embed/cc73c803c8ea465db4982a42e4174cd8?themeId=1&templateId=3&fontStackId=0",
+            "https://wordwall.net/embed/cc73c803c8ea465db4982a42e4174cd8?themeId=1&templateId=46&fontStackId=0",
+            "https://wordwall.net/embed/cc73c803c8ea465db4982a42e4174cd8?themeId=1&templateId=5&fontStackId=0",
+            "https://wordwall.net/embed/cc73c803c8ea465db4982a42e4174cd8?themeId=1&templateId=8&fontStackId=0"
+        ];
+        const $ = id => document.getElementById(id);
+        const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+        let current = 0, seen = {};
+        try { seen = JSON.parse(store('shape-pairs-seen') || '{}') || {}; } catch (e) { seen = {}; }
 
-<script>
-function openChallenge(num) {
-    document.querySelectorAll(".frame").forEach(f =>
-        f.classList.remove("active")
-    );
-    document.querySelectorAll(".tab-btn").forEach(btn =>
-        btn.classList.remove("active")
-    );
+        $('tabs').innerHTML = GAMES.map((_, i) => `<button class="lvl-btn" data-i="${i}" role="tab">Challenge ${i + 1}</button>`).join('');
+        document.querySelectorAll('#tabs .lvl-btn').forEach(b => b.addEventListener('click', () => open(+b.dataset.i)));
 
-    const selectedFrame = document.getElementById("ch" + num);
-    selectedFrame.classList.add("active");
-    document.querySelectorAll(".tab-btn")[num - 1].classList.add("active");
-
-    const iframe = selectedFrame.querySelector("iframe");
-    const src = iframe.getAttribute("data-src");
-    iframe.src = src;
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-document.querySelector("#ch1 iframe").src =
-    document.querySelector("#ch1 iframe").getAttribute("data-src");
-</script>
-
+        function open(i) {
+            current = i;
+            document.querySelectorAll('#tabs .lvl-btn').forEach((b, k) => {
+                b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i);
+                b.classList.toggle('done', !!seen[k]);
+            });
+            const f = $('game');
+            f.classList.remove('ready'); $('loading').style.display = 'grid';
+            f.onload = () => { f.classList.add('ready'); $('loading').style.display = 'none'; };
+            f.src = GAMES[i];
+            seen[i] = 1; store('shape-pairs-seen', JSON.stringify(seen));
+            $('prev-btn').disabled = i === 0;
+            $('next-btn').disabled = i === GAMES.length - 1;
+            setTimeout(() => document.querySelectorAll('#tabs .lvl-btn')[i].classList.add('done'), 600);
+        }
+        $('prev-btn').addEventListener('click', () => { if (current > 0) open(current - 1); });
+        $('next-btn').addEventListener('click', () => { if (current < GAMES.length - 1) open(current + 1); });
+        $('full-btn').addEventListener('click', () => {
+            const el = $('screen');
+            const req = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (req) req.call(el);
+        });
+        open(0);
+    </script>
 </body>
 </html>
