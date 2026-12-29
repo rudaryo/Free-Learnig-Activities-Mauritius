@@ -11,180 +11,221 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Color the Shapes House Game</title>
+    <title>Colour the Shapes House</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #1E2A4A;
+            --wood: #8B5A2B;
+            --wood-dark: #5E3A17;
+            --wood-light: #E0A85C;
+            --frame: #C98B4B;
+            /* Colours board: deep plum (Numbers = green, Shapes = blue) */
+            --board: #4B2D6E;
+            --board-dark: #321C4D;
+            --board-light: #6A4594;
+            --chalk: #FFFDF2;
+            --font: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
         }
-        
+
         body {
-            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
+            font-family: var(--font);
+            color: var(--ink);
+            background: linear-gradient(160deg, #E9F6FF 0%, #D4ECFF 55%, #C3E2FF 100%);
             min-height: 100vh;
+            padding: 8px 14px 24px;
+            overflow-x: hidden;
         }
-        
-        .game-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+        /* ---------- Decoration row ---------- */
+        .deco { max-width: 900px; margin: 0 auto 4px; display: flex; justify-content: space-around; font-size: 1.7rem; }
+        .deco span { animation: bob 3s ease-in-out infinite; }
+        .deco span:nth-child(2n) { animation-delay: -1.5s; }
+        @keyframes bob { 50% { transform: translateY(-4px); } }
+
+        /* ---------- Top bar ---------- */
+        .topbar { max-width: 900px; margin: 0 auto 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .topbar .spacer { flex: 1; }
+        .nav-btn, .big-btn, .speaker-button, .lvl-btn {
+            font-family: var(--font); font-weight: 600; color: var(--chalk);
+            background: linear-gradient(180deg, #A06A35 0%, var(--wood) 100%);
+            border: 3px solid var(--wood-light); cursor: pointer; text-decoration: none;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 8px 14px rgba(0,0,0,.25);
+            text-shadow: 0 2px 0 rgba(0,0,0,.35); transition: transform .15s;
         }
-        
-        h1 {
-            text-align: center;
-            color: #333;
-            font-size: 36px;
-            margin-bottom: 10px;
+        .nav-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; padding: 7px 18px 7px 14px; border-radius: 14px; }
+        .nav-btn:hover, .big-btn:hover, .lvl-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active, .big-btn:active, .lvl-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--wood-dark); }
+
+        /* level picker (wooden tabs) */
+        .levels { display: flex; gap: 8px; flex-wrap: wrap; }
+        .lvl-btn { font-size: 1rem; padding: 5px 12px; border-radius: 12px; }
+        .lvl-btn small { display: block; font-size: .72rem; font-weight: 500; color: #FFE9C9; text-shadow: none; }
+        .lvl-btn.on { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .lvl-btn.on small { color: #7A4A00; }
+        .lvl-btn.done::after { content: ' ⭐'; }
+
+        /* ---------- Wooden frame + chalkboard ---------- */
+        .frame {
+            max-width: 900px; margin: 0 auto; padding: 16px; border-radius: 22px;
+            background:
+                repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(180deg, #DDA463 0%, var(--frame) 50%, #B97A3C 100%);
+            box-shadow: 0 10px 0 #8E5A27, 0 18px 34px rgba(30,42,74,.3), inset 0 2px 0 rgba(255,255,255,.35);
+            position: relative;
         }
-        
-        .instructions {
-            background: #fff3cd;
-            border: 3px solid #ffc107;
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 30px;
-            font-size: 20px;
-            line-height: 1.8;
+        .container {
+            border-radius: 12px; padding: 18px 22px 20px; position: relative; overflow: hidden;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.10), transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(255,255,255,.06), transparent 50%),
+                linear-gradient(160deg, var(--board-light) 0%, var(--board) 45%, var(--board-dark) 100%);
+            box-shadow: inset 0 0 0 3px rgba(0,0,0,.18), inset 0 6px 18px rgba(0,0,0,.35);
+            color: var(--chalk);
         }
-        
-        .instruction-item {
-            margin: 8px 0;
-            padding: 5px 10px;
+        .tray {
+            max-width: 900px; height: 18px; margin: 0 auto; border-radius: 0 0 12px 12px;
+            background: linear-gradient(180deg, #B97A3C, #8E5A27);
+            box-shadow: 0 6px 12px rgba(0,0,0,.25); position: relative; top: -2px;
         }
-        
-        .color-palette {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
+        .tray::before { content: ''; position: absolute; left: 14%; top: 4px; width: 46px; height: 8px; border-radius: 4px; background: #FFFDF2; box-shadow: 70px 0 0 #FFD9E8, 130px 0 0 #D9F2FF; }
+
+        /* ---------- Name plaque ---------- */
+        .head { display: flex; justify-content: center; }
+        .plaque {
+            display: inline-block; padding: 6px 26px 8px; border-radius: 16px;
+            background: linear-gradient(180deg, #9A6233 0%, #7A4A22 100%);
+            border: 4px solid var(--wood-light);
+            box-shadow: 0 6px 0 var(--wood-dark), 0 10px 18px rgba(0,0,0,.3);
         }
-        
-        .color-pad {
-            width: 80px;
-            height: 80px;
-            border-radius: 15px;
-            cursor: pointer;
-            border: 4px solid #333;
-            transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        h1 { font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.1; font-weight: 700; letter-spacing: 1px; text-align: center; }
+        h1 .ch { display: inline-block; -webkit-text-stroke: 1px rgba(0,0,0,.25); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+        .subtitle { color: #EFE3FF; font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 8px; text-align: center; opacity: .95; }
+
+        /* ---------- Score plaques ---------- */
+        .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 8px; }
+        .pill {
+            border-radius: 14px; padding: 5px 6px; text-align: center;
+            background: linear-gradient(180deg, #A06A35, var(--wood)); border: 3px solid var(--wood-light);
+            box-shadow: 0 4px 0 var(--wood-dark);
         }
-        
-        .color-pad:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        .pill .label { font-size: .95rem; color: #FFE9C9; font-weight: 500; }
+        .pill .value { font-size: clamp(1.4rem, 4.2vw, 1.9rem); font-weight: 700; color: #FFD23F; line-height: 1.1; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+
+        /* ---------- Level box with progress bar ---------- */
+        .level-box {
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            border: 2px dashed rgba(255,255,255,.45); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px;
+            background: rgba(255,255,255,.06);
         }
-        
-        .color-pad.selected {
-            border: 6px solid #000;
-            transform: scale(1.15);
+        .level-name { font-weight: 600; font-size: 1.05rem; color: var(--chalk); }
+        .level-box .progress { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+        .level-box .bar { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; border: 2px solid rgba(255,255,255,.5); }
+        .level-box .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFE45C, #FFB627); border-radius: 999px; transition: width .5s; }
+        .level-box .count { font-weight: 600; color: #FFE45C; white-space: nowrap; }
+
+        /* ---------- Question ---------- */
+        .question { font-size: clamp(1.4rem, 4.4vw, 2rem); font-weight: 600; color: var(--chalk); text-align: center; display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 4px; flex-wrap: wrap; }
+        .question b { color: #FFE45C; }
+        .speaker-button { width: 46px; height: 46px; border-radius: 14px; font-size: 1.3rem; flex: none; }
+        .speaker-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-dark); }
+        .speaker-button.speaking { animation: ring 1s ease-in-out infinite; }
+        @keyframes ring { 50% { box-shadow: 0 0 0 8px rgba(255,228,92,.35), 0 5px 0 var(--wood-dark); } }
+        .hint { text-align: center; color: #EFE3FF; font-size: 1.05rem; min-height: 1.4em; }
+
+
+        .colour-word { padding: 0 10px 2px; border-radius: 10px; background: rgba(255,255,255,.92); text-shadow: none; }
+
+
+
+        /* ---------- Paint pots ---------- */
+        .pots { display: flex; justify-content: center; gap: clamp(8px, 2.5vw, 22px); margin: 10px 0 8px; flex-wrap: wrap; }
+        .pot {
+            font-family: var(--font); cursor: pointer; border: 0; background: none; padding: 0;
+            display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform .15s;
         }
-        
-        .color-label {
-            text-align: center;
-            margin-top: 8px;
-            font-weight: bold;
-            font-size: 16px;
+        .pot .paint {
+            width: clamp(52px, 11vw, 74px); height: clamp(52px, 11vw, 74px); border-radius: 50% 50% 46% 46%;
+            background: var(--c); border: 4px solid #FFFDF2; position: relative;
+            box-shadow: inset 0 -8px 0 rgba(0,0,0,.18), inset 0 6px 0 rgba(255,255,255,.25), 0 5px 0 #2a173f, 0 8px 12px rgba(0,0,0,.3);
+            display: grid; place-items: center; font-size: clamp(1.3rem, 4vw, 1.7rem); font-weight: 700; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35);
         }
-        
-        .canvas-area {
-            background: #f0f8ff;
-            border-radius: 15px;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
+        .pot .word { font-size: clamp(.9rem, 2.6vw, 1.05rem); font-weight: 600; color: var(--chalk); }
+        .pot:hover .paint { transform: translateY(-3px); }
+        .pot.on .paint { border-color: #FFE45C; box-shadow: 0 0 0 5px rgba(255,228,92,.55), inset 0 -8px 0 rgba(0,0,0,.18), 0 5px 0 #2a173f; }
+        .pot.on { transform: translateY(-6px) scale(1.06); }
+        .pot.on .word { color: #FFE45C; }
+        .pot.help .paint { animation: blink 1s ease-in-out 3; }
+        .pot:focus-visible { outline: 4px solid #FFE45C; outline-offset: 4px; border-radius: 14px; }
+        @keyframes blink { 50% { box-shadow: 0 0 0 10px rgba(255,228,92,.7), 0 5px 0 #2a173f; } }
+
+        /* ---------- Colouring paper ---------- */
+        .paper {
+            background: #FFFDF2; border-radius: 14px; padding: 8px; margin: 6px auto 0; max-width: 820px;
+            border: 4px solid #E7D3A2; box-shadow: 0 6px 0 #B89A5E, 0 10px 16px rgba(0,0,0,.3);
         }
-        
-        svg {
-            max-width: 100%;
-            height: auto;
-        }
-        
-        .shape {
-            fill: white;
-            stroke: #000;
-            stroke-width: 3;
-            cursor: pointer;
-            transition: stroke-width 0.2s;
-        }
-        
-        .shape:hover {
-            stroke-width: 5;
-        }
-        
-        .message {
-            text-align: center;
-            font-size: 24px;
-            font-weight: bold;
-            margin-top: 20px;
-            min-height: 30px;
-            color: #28a745;
-        }
-        
-        .next-button {
-            display: inline-block;
-            margin: 20px auto;
-            padding: 15px 40px;
-            font-size: 24px;
-            font-weight: bold;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 15px;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-            transition: all 0.3s;
-        }
-        
-        .next-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-        }
-        
-        .button-container {
-            text-align: center;
-        }
-        
-        .home-button {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            padding: 10px 20px;
-            font-size: 20px;
-            font-weight: bold;
-            background: #fff;
-            color: #667eea;
-            border: 3px solid #667eea;
-            border-radius: 10px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-            transition: all 0.3s;
-        }
-        
-        .home-button:hover {
-            background: #667eea;
-            color: white;
-            transform: scale(1.05);
-        }
-        
+        .paper svg { width: 100%; height: auto; display: block; }
+        .shape { fill: #fff; stroke: #2B2140; stroke-width: 4; stroke-linejoin: round; cursor: pointer; transition: fill .35s; }
+        .shape:hover { stroke: #8A4FD0; stroke-width: 6; }
+        .shape.done { cursor: default; stroke: #2B2140; stroke-width: 4; }
+        .shape.wrong { animation: wobble .45s ease; stroke: #E5484D; stroke-width: 7; }
+        @keyframes wobble { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .shape, .spike { transform-box: fill-box; transform-origin: center; }
+        .spike { fill: #fff; stroke: #2B2140; stroke-width: 3; transition: fill .35s; pointer-events: none; }
+        .letter { font-family: var(--font); font-weight: 700; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+        .letter.gone { display: none; }
+        .colour-word { padding: 0 10px 2px; border-radius: 10px; background: rgba(255,255,255,.92); text-shadow: none; }
+        .msg { text-align: center; color: #EFE3FF; font-size: 1.1rem; min-height: 1.5em; margin-top: 6px; }
+        @media (max-width: 640px) { .paper { padding: 4px; } .shape { stroke-width: 5; } }
+        .feedback { text-align: center; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; min-height: 1.5em; margin: 6px 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+        .feedback.correct { color: #9BF5B0; }
+        .feedback.wrong { color: #FFB3B3; }
+
+        /* ---------- Buttons under the board ---------- */
+        .button-container { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+        .big-btn { font-size: clamp(1.1rem, 3vw, 1.35rem); border-radius: 14px; padding: 10px 26px; }
+        .next-btn, .again-btn { color: #5E3A17; text-shadow: none; background: linear-gradient(180deg, #FFD54F, #FFB300); border-color: #FFF3C4; box-shadow: 0 5px 0 #C68400, 0 8px 14px rgba(0,0,0,.25); }
+        .check-btn { color: #1E5631; text-shadow: none; background: linear-gradient(180deg, #9BF5B0, #4CC36A); border-color: #E3FFE9; box-shadow: 0 5px 0 #2E8B47, 0 8px 14px rgba(0,0,0,.25); }
+        .big-btn:disabled { opacity: .5; cursor: default; transform: none; }
+        .hidden { display: none !important; }
+        .option-btn:focus-visible, .nav-btn:focus-visible, .speaker-button:focus-visible, .big-btn:focus-visible, .lvl-btn:focus-visible, .shape:focus-visible { outline: 4px solid #FFE45C; outline-offset: 3px; }
+
+        .summary { text-align: center; color: var(--chalk); font-size: clamp(1.1rem, 3.5vw, 1.4rem); line-height: 1.7; margin: 10px 0 6px; }
+        .summary b { color: #FFE45C; }
+        .summary .big { font-size: clamp(3rem, 10vw, 4.5rem); line-height: 1.2; display: block; animation: pop .7s ease-out; }
+        .summary .trophy-stars { font-size: clamp(1.8rem, 6vw, 2.4rem); letter-spacing: 4px; }
+        @keyframes pop { 0% { transform: scale(.6) rotate(-6deg); } 60% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1); } }
+
+        /* confetti */
+        .confetti { position: fixed; top: -20px; width: 12px; height: 16px; border-radius: 3px; pointer-events: none; z-index: 50; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+        /* ---------- Dodo helper ---------- */
+        .helper { max-width: 900px; margin: 16px auto 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .helper svg { width: 70px; height: auto; flex: none; }
+        .bubble { position: relative; background: #fff; border-radius: 18px; padding: 10px 18px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+        .bubble::before { content: ''; position: absolute; left: -10px; top: 50%; margin-top: -10px; border: 10px solid transparent; border-right-color: #fff; border-left: 0; }
+
         @media (max-width: 768px) {
-            h1 {
-                font-size: 28px;
-            }
-            .instructions {
-                font-size: 18px;
-            }
-            .color-pad {
-                width: 60px;
-                height: 60px;
-            }
+            .frame { padding: 10px; }
+            .container { padding: 14px 12px 16px; }
+            .plaque { padding: 5px 14px 7px; }
+            .deco { font-size: 1.3rem; }
+            .button-container { flex-direction: row; }
+            .button-container .big-btn { flex: 1 1 0; padding: 10px 8px; }
+            .level-box { justify-content: center; }
+            .shapes { min-height: 180px; }
+        }
+        @media (max-width: 420px) { .status .label { font-size: .8rem; } .lvl-btn { font-size: .9rem; padding: 4px 9px; } }
+        @media (max-height: 940px) and (min-width: 769px) { .helper { display: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
@@ -194,562 +235,257 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-    <a href="../grade-1-math-index.html" class="home-button">🏠 Home</a>
-    
-    <div class="game-container">
-        <h1>🏠 Color the Shapes House 🏠</h1>
-        
-        <div class="instructions">
-            <strong>Instructions:</strong><br>
-            <div class="instruction-item">See the color hint inside each shape and color the shapes!</div>
+    <div class="deco" aria-hidden="true"><span>🏠</span><span>🔴</span><span>🌳</span><span>🟡</span><span>🖌️</span><span>🔵</span><span>☀️</span><span>🟢</span><span>🟤</span></div>
+
+    <div class="topbar">
+        <a class="nav-btn" href="../grade-1-math-index.html" aria-label="Back to Maths"><span>◀</span><span>Maths</span></a>
+    </div>
+
+    <div class="frame">
+    <div class="container">
+        <div class="head"><div class="plaque"><h1 id="title">Colour the House</h1></div></div>
+        <div class="subtitle">Look at the letter in each shape and paint it!</div>
+
+        <div class="status">
+            <div class="pill"><div class="label">🏠 House</div><div class="value"><span id="h-no">1</span> / <span id="h-tot">4</span></div></div>
+            <div class="pill"><div class="label">🖌️ Painted</div><div class="value"><span id="painted">0</span> / <span id="shapes-tot">12</span></div></div>
+            <div class="pill"><div class="label">🔥 First try</div><div class="value" id="first">0</div></div>
         </div>
-        
-        <div class="color-palette">
-            <div>
-                <div class="color-pad" data-color="#ff0000" style="background: #ff0000;"></div>
-                <div class="color-label">Red</div>
+
+        <div class="level-box">
+            <span class="level-name" id="level-name">1. Pick a paint pot · 2. Tap the shape</span>
+            <div class="progress"><div class="bar"><span id="bar"></span></div><span class="count" id="count">0 / 12</span></div>
+        </div>
+
+        <div id="play">
+            <div class="question"><span id="question">Tap a paint pot</span><button class="speaker-button" id="speaker" aria-label="Hear what to do">🔊</button></div>
+            <div class="pots" id="pots"></div>
+            <div class="paper">
+                <svg id="pic" viewBox="30 0 870 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A house to colour"></svg>
             </div>
-            <div>
-                <div class="color-pad" data-color="#0000ff" style="background: #0000ff;"></div>
-                <div class="color-label">Blue</div>
-            </div>
-            <div>
-                <div class="color-pad" data-color="#ffcc00" style="background: #ffcc00;"></div>
-                <div class="color-label">Yellow</div>
-            </div>
-            <div>
-                <div class="color-pad" data-color="#00ff00" style="background: #00ff00;"></div>
-                <div class="color-label">Green</div>
-            </div>
-            <div>
-                <div class="color-pad" data-color="#8B4513" style="background: #8B4513;"></div>
-                <div class="color-label">Brown</div>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="button-container">
+                <button class="big-btn next-btn hidden" id="next-btn">Next house ➜</button>
             </div>
         </div>
-        
-        <div class="canvas-area">
-            <svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
-                <!-- Sun with spikes -->
-                <g id="sunGroup">
-                    <!-- Sun spikes (longer) -->
-                    <polygon points="900,10 890,45 910,45" fill="white" stroke="#000" stroke-width="3"/>
-                    <polygon points="950,30 920,55 930,65" fill="white" stroke="#000" stroke-width="3"/>
-                    <polygon points="970,80 930,70 930,90" fill="white" stroke="#000" stroke-width="3"/>
-                    <polygon points="950,130 920,105 930,95" fill="white" stroke="#000" stroke-width="3"/>
-                    <polygon points="900,150 890,115 910,115" fill="white" stroke="#000" stroke-width="3"/>
-                    <polygon points="850,130 880,105 870,95" fill="white" stroke="#000" stroke-width="3"/>
-                    <polygon points="830,80 870,70 870,90" fill="white" stroke="#000" stroke-width="3"/>
-                    <polygon points="850,30 880,55 870,65" fill="white" stroke="#000" stroke-width="3"/>
-                    
-                    <!-- Sun circle -->
-                    <circle class="shape" id="sun" cx="900" cy="80" r="50"/>
-                </g>
-                <text class="hint" data-parent="sun" x="900" y="90" font-size="30" font-weight="bold" text-anchor="middle" fill="#ffcc00">Y</text>
-                
-                <!-- Left Tree Trunk -->
-                <rect class="shape tree-trunk" id="leftTrunk" x="35" y="500" width="30" height="50"/>
-                <text class="hint" data-parent="leftTrunk" x="50" y="532" font-size="20" font-weight="bold" text-anchor="middle" fill="#8B4513">Br</text>
-                      
-                <!-- Left Tree Leaves (Triangle) -->
-                <polygon class="shape tree-leaves" id="leftLeaves" points="50,320 10,500 90,500"/>
-                <text class="hint" data-parent="leftLeaves" x="50" y="425" font-size="30" font-weight="bold" text-anchor="middle" fill="#00ff00">G</text>
-                
-                <!-- Right Tree Trunk -->
-                <rect class="shape tree-trunk" id="rightTrunk" x="935" y="500" width="30" height="50"/>
-                <text class="hint" data-parent="rightTrunk" x="950" y="532" font-size="20" font-weight="bold" text-anchor="middle" fill="#8B4513">Br</text>
-                      
-                <!-- Right Tree Leaves (Triangle) -->
-                <polygon class="shape tree-leaves" id="rightLeaves" points="950,320 910,500 990,500"/>
-                <text class="hint" data-parent="rightLeaves" x="950" y="425" font-size="30" font-weight="bold" text-anchor="middle" fill="#00ff00">G</text>
-                
-                <!-- Roof (Triangle) -->
-                <polygon class="shape" id="roof" points="400,150 200,350 600,350"/>
-                <text class="hint" data-parent="roof" x="400" y="280" font-size="35" font-weight="bold" text-anchor="middle" fill="#8B4513">Br</text>
-                
-                <!-- Big circle inside triangle -->
-                <circle class="shape" id="bigCircle" cx="400" cy="280" r="50"/>
-                <text class="hint" id="bigCircleHint" data-parent="bigCircle" x="400" y="290" font-size="30" font-weight="bold" text-anchor="middle">R</text>
-                
-                <!-- Main house body (Rectangle) -->
-                <rect class="shape house-body" id="houseBody" x="200" y="350" width="400" height="250"/>
-                <text class="hint" data-parent="houseBody" x="400" y="485" font-size="40" font-weight="bold" text-anchor="middle" fill="#00ff00">G</text>
-                
-                <!-- Door (Rectangle) -->
-                <rect class="shape door" id="door" x="350" y="450" width="100" height="150"/>
-                <text class="hint" data-parent="door" x="400" y="535" font-size="30" font-weight="bold" text-anchor="middle" fill="#00ff00">G</text>
-                
-                <!-- Left window (Square) -->
-                <rect class="shape window" id="leftWindow" x="240" y="400" width="80" height="80"/>
-                <text class="hint" data-parent="leftWindow" x="280" y="450" font-size="30" font-weight="bold" text-anchor="middle" fill="#ffcc00">Y</text>
-                
-                <!-- Right window (Square) -->
-                <rect class="shape window" id="rightWindow" x="480" y="400" width="80" height="80"/>
-                <text class="hint" data-parent="rightWindow" x="520" y="450" font-size="30" font-weight="bold" text-anchor="middle" fill="#ffcc00">Y</text>
-                
-                <!-- Door knob (Small Circle) - always black, not interactive -->
-                <circle cx="430" cy="525" r="8" fill="#000" stroke="#000" stroke-width="3"/>
-                
-                <!-- Chimney (Rectangle) -->
-                <rect class="shape chimney" id="chimney" x="480" y="230" width="60" height="120"/>
-                <text class="hint" data-parent="chimney" x="510" y="300" font-size="25" font-weight="bold" text-anchor="middle" fill="#8B4513">Br</text>
-            </svg>
+
+        <div id="end" class="hidden">
+            <div class="summary" id="summary"></div>
+            <div class="button-container"><button class="big-btn again-btn" id="again-btn">🔄 Play again</button></div>
         </div>
-        
-        <div class="message" id="message"></div>
-        
-        <div class="button-container">
-            <button class="next-button" id="nextButton">Next ➡️</button>
-        </div>
+    </div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
+
+    <div class="helper" aria-hidden="true">
+        <svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+            <path d="M68 140 L64 160 M64 160 L54 164 M64 160 L72 165" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 140 L100 160 M100 160 L90 165 M100 160 L110 164" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M122 100 Q150 85 146 108 Q156 104 150 124 Q134 120 122 112 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/>
+            <ellipse cx="84" cy="108" rx="46" ry="40" fill="#8FA4C2"/>
+            <ellipse cx="78" cy="118" rx="28" ry="24" fill="#B7C6DB"/>
+            <path d="M60 86 Q52 60 62 40 Q74 26 92 32 Q102 40 96 58 Q90 72 96 86 Z" fill="#8FA4C2"/>
+            <path d="M66 42 Q34 40 22 56 Q18 66 30 66 Q32 58 42 58 Q56 58 68 56 Z" fill="#F5C64A"/>
+            <circle cx="78" cy="44" r="9" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#1E2A4A"/><circle cx="82" cy="43" r="1.8" fill="#fff"/>
+            <circle cx="86" cy="58" r="5" fill="#F7A1B0" opacity=".7"/>
+            <path d="M62 98 Q34 70 30 52 Q48 62 58 74 Q60 64 66 60 Q70 80 72 98 Z" fill="#6F86A8"/>
+        </svg>
+        <div class="bubble">First tap a <b>paint pot</b>, then tap the <b>shape</b> with the same letter!</div>
     </div>
 
     <script>
-        let selectedColor = null;
-        const colorPads = document.querySelectorAll('.color-pad');
-        const shapes = document.querySelectorAll('.shape');
-        const hints = document.querySelectorAll('.hint');
-        const message = document.getElementById('message');
-        const nextButton = document.getElementById('nextButton');
-        
-        // All possible colors
-        const allColors = [
-            {name: 'red', hex: '#ff0000', letter: 'R'},
-            {name: 'blue', hex: '#0000ff', letter: 'B'},
-            {name: 'yellow', hex: '#ffcc00', letter: 'Y'},
-            {name: 'green', hex: '#00ff00', letter: 'G'},
-            {name: 'brown', hex: '#8B4513', letter: 'Br'}
-        ];
-        
-        // Picture templates
-        const pictures = [
-            {
-                name: 'house',
-                title: '🏠 Color the Shapes House 🏠',
-                svg: `
-                    <!-- Sun with spikes -->
-                    <g id="sunGroup">
-                        <polygon points="900,10 890,45 910,45" fill="white" stroke="#000" stroke-width="3"/>
-                        <polygon points="950,30 920,55 930,65" fill="white" stroke="#000" stroke-width="3"/>
-                        <polygon points="970,80 930,70 930,90" fill="white" stroke="#000" stroke-width="3"/>
-                        <polygon points="950,130 920,105 930,95" fill="white" stroke="#000" stroke-width="3"/>
-                        <polygon points="900,150 890,115 910,115" fill="white" stroke="#000" stroke-width="3"/>
-                        <polygon points="850,130 880,105 870,95" fill="white" stroke="#000" stroke-width="3"/>
-                        <polygon points="830,80 870,70 870,90" fill="white" stroke="#000" stroke-width="3"/>
-                        <polygon points="850,30 880,55 870,65" fill="white" stroke="#000" stroke-width="3"/>
-                        <circle class="shape" id="sun" cx="900" cy="80" r="50"/>
-                    </g>
-                    <text class="hint" data-parent="sun" x="900" y="90" font-size="30" font-weight="bold" text-anchor="middle">Y</text>
-                    
-                    <rect class="shape tree-trunk" id="leftTrunk" x="35" y="500" width="30" height="50"/>
-                    <text class="hint" data-parent="leftTrunk" x="50" y="532" font-size="20" font-weight="bold" text-anchor="middle">Br</text>
-                    <polygon class="shape tree-leaves" id="leftLeaves" points="50,320 10,500 90,500"/>
-                    <text class="hint" data-parent="leftLeaves" x="50" y="425" font-size="30" font-weight="bold" text-anchor="middle">G</text>
-                    
-                    <rect class="shape tree-trunk" id="rightTrunk" x="935" y="500" width="30" height="50"/>
-                    <text class="hint" data-parent="rightTrunk" x="950" y="532" font-size="20" font-weight="bold" text-anchor="middle">Br</text>
-                    <polygon class="shape tree-leaves" id="rightLeaves" points="950,320 910,500 990,500"/>
-                    <text class="hint" data-parent="rightLeaves" x="950" y="425" font-size="30" font-weight="bold" text-anchor="middle">G</text>
-                    
-                    <polygon class="shape" id="roof" points="400,150 200,350 600,350"/>
-                    <text class="hint" data-parent="roof" x="400" y="280" font-size="35" font-weight="bold" text-anchor="middle">Br</text>
-                    <circle class="shape" id="bigCircle" cx="400" cy="280" r="50"/>
-                    <text class="hint" id="bigCircleHint" data-parent="bigCircle" x="400" y="290" font-size="30" font-weight="bold" text-anchor="middle">R</text>
-                    
-                    <rect class="shape house-body" id="houseBody" x="200" y="350" width="400" height="250"/>
-                    <text class="hint" data-parent="houseBody" x="400" y="485" font-size="40" font-weight="bold" text-anchor="middle">G</text>
-                    <rect class="shape door" id="door" x="350" y="450" width="100" height="150"/>
-                    <text class="hint" data-parent="door" x="400" y="535" font-size="30" font-weight="bold" text-anchor="middle">G</text>
-                    
-                    <rect class="shape window" id="leftWindow" x="240" y="400" width="80" height="80"/>
-                    <text class="hint" data-parent="leftWindow" x="280" y="450" font-size="30" font-weight="bold" text-anchor="middle">Y</text>
-                    <rect class="shape window" id="rightWindow" x="480" y="400" width="80" height="80"/>
-                    <text class="hint" data-parent="rightWindow" x="520" y="450" font-size="30" font-weight="bold" text-anchor="middle">Y</text>
-                    
-                    <circle cx="430" cy="525" r="8" fill="#000" stroke="#000" stroke-width="3"/>
-                    <rect class="shape chimney" id="chimney" x="480" y="230" width="60" height="120"/>
-                    <text class="hint" data-parent="chimney" x="510" y="300" font-size="25" font-weight="bold" text-anchor="middle">Br</text>
-                `
-            },
-            {
-                name: 'car',
-                title: '🚗 Color the Car 🚗',
-                svg: `
-                    <!-- Sun -->
-                    <circle class="shape" id="sun" cx="900" cy="80" r="50"/>
-                    <text class="hint" data-parent="sun" x="900" y="90" font-size="30" font-weight="bold" text-anchor="middle">Y</text>
-                    
-                    <!-- Road -->
-                    <rect class="shape" id="road" x="0" y="500" width="1000" height="100"/>
-                    <text class="hint" data-parent="road" x="500" y="560" font-size="40" font-weight="bold" text-anchor="middle">Br</text>
-                    
-                    <!-- Car body (main rectangle) -->
-                    <rect class="shape" id="carBody" x="300" y="380" width="400" height="100"/>
-                    <text class="hint" data-parent="carBody" x="500" y="440" font-size="40" font-weight="bold" text-anchor="middle">R</text>
-                    
-                    <!-- Car roof (rectangle) -->
-                    <rect class="shape" id="carRoof" x="400" y="300" width="200" height="80"/>
-                    <text class="hint" data-parent="carRoof" x="500" y="350" font-size="35" font-weight="bold" text-anchor="middle">R</text>
-                    
-                    <!-- Windows (squares) -->
-                    <rect class="shape" id="leftWindow" x="420" y="320" width="70" height="50"/>
-                    <text class="hint" data-parent="leftWindow" x="455" y="352" font-size="25" font-weight="bold" text-anchor="middle">B</text>
-                    <rect class="shape" id="rightWindow" x="510" y="320" width="70" height="50"/>
-                    <text class="hint" data-parent="rightWindow" x="545" y="352" font-size="25" font-weight="bold" text-anchor="middle">B</text>
-                    
-                    <!-- Wheels (circles) -->
-                    <circle class="shape" id="wheel1" cx="380" cy="480" r="40"/>
-                    <text class="hint" data-parent="wheel1" x="380" y="490" font-size="25" font-weight="bold" text-anchor="middle">Br</text>
-                    <circle class="shape" id="wheel2" cx="620" cy="480" r="40"/>
-                    <text class="hint" data-parent="wheel2" x="620" y="490" font-size="25" font-weight="bold" text-anchor="middle">Br</text>
-                    
-                    <!-- Headlight (small circle) -->
-                    <circle class="shape" id="headlight" cx="680" cy="430" r="15"/>
-                    <text class="hint" data-parent="headlight" x="680" y="437" font-size="12" font-weight="bold" text-anchor="middle">Y</text>
-                `
-            },
-            {
-                name: 'robot',
-                title: '🤖 Color the Robot 🤖',
-                svg: `
-                    <!-- Head (circle) -->
-                    <circle class="shape" id="head" cx="500" cy="150" r="80"/>
-                    <text class="hint" data-parent="head" x="500" y="160" font-size="35" font-weight="bold" text-anchor="middle">B</text>
-                    
-                    <!-- Eyes (small circles) -->
-                    <circle class="shape" id="leftEye" cx="470" cy="140" r="15"/>
-                    <text class="hint" data-parent="leftEye" x="470" y="147" font-size="12" font-weight="bold" text-anchor="middle">Y</text>
-                    <circle class="shape" id="rightEye" cx="530" cy="140" r="15"/>
-                    <text class="hint" data-parent="rightEye" x="530" y="147" font-size="12" font-weight="bold" text-anchor="middle">Y</text>
-                    
-                    <!-- Antenna (small circle on top) -->
-                    <circle class="shape" id="antenna" cx="500" cy="50" r="20"/>
-                    <text class="hint" data-parent="antenna" x="500" y="58" font-size="15" font-weight="bold" text-anchor="middle">R</text>
-                    
-                    <!-- Body (rectangle) -->
-                    <rect class="shape" id="body" x="400" y="250" width="200" height="200"/>
-                    <text class="hint" data-parent="body" x="500" y="365" font-size="40" font-weight="bold" text-anchor="middle">G</text>
-                    
-                    <!-- Control panel (square) -->
-                    <rect class="shape" id="panel" x="450" y="300" width="100" height="100"/>
-                    <text class="hint" data-parent="panel" x="500" y="360" font-size="30" font-weight="bold" text-anchor="middle">R</text>
-                    
-                    <!-- Arms (rectangles) -->
-                    <rect class="shape" id="leftArm" x="280" y="280" width="100" height="40"/>
-                    <text class="hint" data-parent="leftArm" x="330" y="308" font-size="25" font-weight="bold" text-anchor="middle">B</text>
-                    <rect class="shape" id="rightArm" x="620" y="280" width="100" height="40"/>
-                    <text class="hint" data-parent="rightArm" x="670" y="308" font-size="25" font-weight="bold" text-anchor="middle">B</text>
-                    
-                    <!-- Legs (rectangles) -->
-                    <rect class="shape" id="leftLeg" x="420" y="470" width="60" height="120"/>
-                    <text class="hint" data-parent="leftLeg" x="450" y="540" font-size="25" font-weight="bold" text-anchor="middle">G</text>
-                    <rect class="shape" id="rightLeg" x="520" y="470" width="60" height="120"/>
-                    <text class="hint" data-parent="rightLeg" x="550" y="540" font-size="25" font-weight="bold" text-anchor="middle">G</text>
-                `
-            },
-            {
-                name: 'rocket',
-                title: '🚀 Color the Rocket 🚀',
-                svg: `
-                    <!-- Stars (small circles) -->
-                    <circle class="shape" id="star1" cx="100" cy="100" r="15"/>
-                    <text class="hint" data-parent="star1" x="100" y="107" font-size="12" font-weight="bold" text-anchor="middle">Y</text>
-                    <circle class="shape" id="star2" cx="200" cy="50" r="15"/>
-                    <text class="hint" data-parent="star2" x="200" y="57" font-size="12" font-weight="bold" text-anchor="middle">Y</text>
-                    <circle class="shape" id="star3" cx="800" cy="120" r="15"/>
-                    <text class="hint" data-parent="star3" x="800" y="127" font-size="12" font-weight="bold" text-anchor="middle">Y</text>
-                    
-                    <!-- Rocket nose (triangle) -->
-                    <polygon class="shape" id="nose" points="500,50 420,200 580,200"/>
-                    <text class="hint" data-parent="nose" x="500" y="155" font-size="35" font-weight="bold" text-anchor="middle">R</text>
-                    
-                    <!-- Rocket body (rectangle) -->
-                    <rect class="shape" id="rocketBody" x="420" y="200" width="160" height="300"/>
-                    <text class="hint" data-parent="rocketBody" x="500" y="365" font-size="40" font-weight="bold" text-anchor="middle">B</text>
-                    
-                    <!-- Window (circle) -->
-                    <circle class="shape" id="window" cx="500" cy="280" r="40"/>
-                    <text class="hint" data-parent="window" x="500" y="290" font-size="25" font-weight="bold" text-anchor="middle">Y</text>
-                    
-                    <!-- Fins (triangles) -->
-                    <polygon class="shape" id="leftFin" points="420,400 350,500 420,500"/>
-                    <text class="hint" data-parent="leftFin" x="397" y="470" font-size="25" font-weight="bold" text-anchor="middle">G</text>
-                    <polygon class="shape" id="rightFin" points="580,400 650,500 580,500"/>
-                    <text class="hint" data-parent="rightFin" x="603" y="470" font-size="25" font-weight="bold" text-anchor="middle">G</text>
-                    
-                    <!-- Flames (triangles) -->
-                    <polygon class="shape" id="flame1" points="450,500 430,600 470,600"/>
-                    <text class="hint" data-parent="flame1" x="450" y="560" font-size="20" font-weight="bold" text-anchor="middle">R</text>
-                    <polygon class="shape" id="flame2" points="500,500 480,600 520,600"/>
-                    <text class="hint" data-parent="flame2" x="500" y="560" font-size="20" font-weight="bold" text-anchor="middle">Y</text>
-                    <polygon class="shape" id="flame3" points="550,500 530,600 570,600"/>
-                    <text class="hint" data-parent="flame3" x="550" y="560" font-size="20" font-weight="bold" text-anchor="middle">R</text>
-                `
-            },
-            {
-                name: 'train',
-                title: '🚂 Color the Train 🚂',
-                svg: `
-                    <!-- Sun -->
-                    <circle class="shape" id="sun" cx="900" cy="80" r="50"/>
-                    <text class="hint" data-parent="sun" x="900" y="90" font-size="30" font-weight="bold" text-anchor="middle">Y</text>
-                    
-                    <!-- Tracks (rectangles) -->
-                    <rect class="shape" id="track" x="0" y="520" width="1000" height="20"/>
-                    <text class="hint" data-parent="track" x="500" y="538" font-size="15" font-weight="bold" text-anchor="middle">Br</text>
-                    
-                    <!-- Engine body (rectangle) -->
-                    <rect class="shape" id="engine" x="200" y="350" width="200" height="150"/>
-                    <text class="hint" data-parent="engine" x="300" y="435" font-size="40" font-weight="bold" text-anchor="middle">R</text>
-                    
-                    <!-- Engine roof (rectangle) -->
-                    <rect class="shape" id="engineRoof" x="240" y="300" width="120" height="50"/>
-                    <text class="hint" data-parent="engineRoof" x="300" y="333" font-size="25" font-weight="bold" text-anchor="middle">R</text>
-                    
-                    <!-- Chimney (small rectangle) -->
-                    <rect class="shape" id="chimney" x="270" y="250" width="40" height="50"/>
-                    <text class="hint" data-parent="chimney" x="290" y="283" font-size="20" font-weight="bold" text-anchor="middle">Br</text>
-                    
-                    <!-- Carriage (rectangle) -->
-                    <rect class="shape" id="carriage" x="450" y="350" width="250" height="150"/>
-                    <text class="hint" data-parent="carriage" x="575" y="435" font-size="40" font-weight="bold" text-anchor="middle">B</text>
-                    
-                    <!-- Windows (squares) -->
-                    <rect class="shape" id="window1" x="480" y="380" width="60" height="60"/>
-                    <text class="hint" data-parent="window1" x="510" y="418" font-size="25" font-weight="bold" text-anchor="middle">Y</text>
-                    <rect class="shape" id="window2" x="570" y="380" width="60" height="60"/>
-                    <text class="hint" data-parent="window2" x="600" y="418" font-size="25" font-weight="bold" text-anchor="middle">Y</text>
-                    <rect class="shape" id="window3" x="660" y="380" width="60" height="60"/>
-                    <text class="hint" data-parent="window3" x="690" y="418" font-size="25" font-weight="bold" text-anchor="middle">Y</text>
-                    
-                    <!-- Wheels (circles) -->
-                    <circle class="shape" id="wheel1" cx="260" cy="500" r="35"/>
-                    <text class="hint" data-parent="wheel1" x="260" y="510" font-size="22" font-weight="bold" text-anchor="middle">Br</text>
-                    <circle class="shape" id="wheel2" cx="340" cy="500" r="35"/>
-                    <text class="hint" data-parent="wheel2" x="340" y="510" font-size="22" font-weight="bold" text-anchor="middle">Br</text>
-                    <circle class="shape" id="wheel3" cx="500" cy="500" r="35"/>
-                    <text class="hint" data-parent="wheel3" x="500" y="510" font-size="22" font-weight="bold" text-anchor="middle">Br</text>
-                    <circle class="shape" id="wheel4" cx="650" cy="500" r="35"/>
-                    <text class="hint" data-parent="wheel4" x="650" y="510" font-size="22" font-weight="bold" text-anchor="middle">Br</text>
-                `
-            }
-        ];
-        
-        let currentPictureIndex = 0;
-        
-        // Shape to hint mapping
-        const shapeHints = {
-            'sun': document.querySelector('[data-parent="sun"]'),
-            'leftTrunk': document.querySelector('[data-parent="leftTrunk"]'),
-            'leftLeaves': document.querySelector('[data-parent="leftLeaves"]'),
-            'rightTrunk': document.querySelector('[data-parent="rightTrunk"]'),
-            'rightLeaves': document.querySelector('[data-parent="rightLeaves"]'),
-            'roof': document.querySelector('[data-parent="roof"]'),
-            'bigCircle': document.getElementById('bigCircleHint'),
-            'houseBody': document.querySelector('[data-parent="houseBody"]'),
-            'door': document.querySelector('[data-parent="door"]'),
-            'leftWindow': document.querySelector('[data-parent="leftWindow"]'),
-            'rightWindow': document.querySelector('[data-parent="rightWindow"]'),
-            'chimney': document.querySelector('[data-parent="chimney"]')
+        (function () {
+            const t = document.getElementById('title'), cols = ['#FF5A5F','#FF9F1C','#FFD23F','#5BD36B','#3FA9F5','#B07CFF','#FF6FB5','#2FD9C4'];
+            let k = 0;
+            t.innerHTML = t.textContent.split(' ').map(w => '<span style="white-space:nowrap">' + w.split('').map(c => `<span class="ch" style="color:${cols[k++ % cols.length]}">${c}</span>`).join('') + '</span>').join(' ');
+        })();
+
+        // ================= Paints =================
+        const PAINTS = {
+            red:    { hex: '#E53935', letter: 'R'  },
+            blue:   { hex: '#1E88E5', letter: 'B'  },
+            yellow: { hex: '#FDD835', letter: 'Y'  },
+            green:  { hex: '#43A047', letter: 'G'  },
+            brown:  { hex: '#8D5524', letter: 'Br' }
         };
-        
-        // Function to load a picture
-        function loadPicture(index) {
-            const picture = pictures[index];
-            const svgContainer = document.querySelector('svg');
-            const title = document.querySelector('h1');
-            
-            // Update title
-            title.textContent = picture.title;
-            
-            // Update SVG content
-            svgContainer.innerHTML = picture.svg;
-            
-            // Re-attach event listeners to new shapes
-            attachShapeListeners();
-            
-            // Randomize colors for all hints
-            randomizeHints();
+        const CODES = { red: '#E53935', blue: '#1E88E5', yellow: '#F2B705', green: '#2E9E4F' };   // confetti
+
+        // ================= The house (same shapes as before) =================
+        // c = the real colour (house 1); x, y, s = where the letter goes and its size
+        const SHAPES = [
+            { id: 'sun',         name: 'sun',          svg: '<circle cx="800" cy="95" r="52"/>',                 c: 'yellow', x: 800, y: 111, s: 46 },
+            { id: 'leftLeaves',  name: 'tree',         svg: '<polygon points="110,290 55,500 165,500"/>',        c: 'green',  x: 110, y: 470, s: 44 },
+            { id: 'leftTrunk',   name: 'tree trunk',   svg: '<rect x="88" y="500" width="44" height="64"/>',     c: 'brown',  x: 110, y: 543, s: 28 },
+            { id: 'rightLeaves', name: 'tree',         svg: '<polygon points="690,290 635,500 745,500"/>',       c: 'green',  x: 690, y: 470, s: 44 },
+            { id: 'rightTrunk',  name: 'tree trunk',   svg: '<rect x="668" y="500" width="44" height="64"/>',    c: 'brown',  x: 690, y: 543, s: 28 },
+            { id: 'roof',        name: 'roof',         svg: '<polygon points="400,150 200,350 600,350"/>',       c: 'brown',  x: 290, y: 336, s: 42 },
+            { id: 'chimney',     name: 'chimney',      svg: '<rect x="480" y="230" width="64" height="120"/>',   c: 'brown',  x: 512, y: 305, s: 36 },
+            { id: 'bigCircle',   name: 'round window', svg: '<circle cx="390" cy="268" r="48"/>',                c: 'red',    x: 390, y: 284, s: 46 },
+            { id: 'houseBody',   name: 'wall',         svg: '<rect x="200" y="350" width="400" height="250"/>',  c: 'green',  x: 262, y: 574, s: 50 },
+            { id: 'leftWindow',  name: 'window',       svg: '<rect x="236" y="396" width="88" height="88"/>',    c: 'yellow', x: 280, y: 456, s: 46 },
+            { id: 'rightWindow', name: 'window',       svg: '<rect x="476" y="396" width="88" height="88"/>',    c: 'yellow', x: 520, y: 456, s: 46 },
+            { id: 'door',        name: 'door',         svg: '<rect x="350" y="450" width="100" height="150"/>',  c: 'blue',   x: 392, y: 545, s: 46 }
+        ];
+        const SPIKES = ['800,3 786,34 813,34', '865,29 833,42 852,61', '892,95 860,81 860,108', '865,160 852,128 833,147', '800,187 813,155 786,155', '734,160 766,147 747,128', '708,95 739,108 739,81', '734,29 747,61 766,42'];
+        const HOUSES = 4;    // house 1 = real colours, houses 2-4 = funny colours
+
+        let hi = 0, plan = {}, painted = new Set(), wrongOn = {}, firstTotal = 0, firstHouse = 0, chosen = null, totalShapes = 0;
+        const $ = id => document.getElementById(id);
+
+        // ================= Sounds =================
+        let audioContext = null;
+        function initAudio() { try { if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)(); if (audioContext.state === 'suspended') audioContext.resume(); } catch (e) {} }
+        function tone(notes, type, vol, len) {
+            initAudio(); if (!audioContext) return;
+            const now = audioContext.currentTime, o = audioContext.createOscillator(), g = audioContext.createGain();
+            o.connect(g); g.connect(audioContext.destination); o.type = type;
+            notes.forEach(([f, t]) => o.frequency.setValueAtTime(f, now + t));
+            g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.01, now + len);
+            o.start(now); o.stop(now + len);
         }
-        
-        // Function to attach event listeners to shapes
-        function attachShapeListeners() {
-            const shapes = document.querySelectorAll('.shape');
-            const hints = document.querySelectorAll('.hint');
-            
-            shapes.forEach(shape => {
-                shape.addEventListener('click', () => {
-                    if (selectedColor) {
-                        // Get the hint for this shape to check correct color
-                        const shapeId = shape.id;
-                        let expectedColor = null;
-                        let hintElement = null;
-                        
-                        if (shapeId) {
-                            hints.forEach(hint => {
-                                if (hint.getAttribute('data-parent') === shapeId) {
-                                    hintElement = hint;
-                                    const hintText = hint.textContent;
-                                    // Map hint letters to colors
-                                    const colorMap = {
-                                        'R': '#ff0000',
-                                        'B': '#0000ff',
-                                        'Y': '#ffcc00',
-                                        'G': '#00ff00',
-                                        'Br': '#8B4513'
-                                    };
-                                    expectedColor = colorMap[hintText];
-                                }
-                            });
-                        }
-                        
-                        // Check if color matches
-                        if (expectedColor && selectedColor.toLowerCase() === expectedColor.toLowerCase()) {
-                            message.textContent = '✨ Well done! Correct color! ✨';
-                            message.style.color = '#28a745';
-                        } else if (expectedColor) {
-                            message.textContent = '❌ Oops! Try again with the correct color.';
-                            message.style.color = '#ff6b6b';
-                            return; // Don't color if wrong
-                        }
-                        
-                        // Color the shape
-                        shape.style.fill = selectedColor;
-                        
-                        // Remove the hint for this shape
-                        if (hintElement) {
-                            hintElement.style.display = 'none';
-                        }
-                        
-                        // Check if all shapes are colored
-                        const allShapes = document.querySelectorAll('.shape');
-                        const allColored = Array.from(allShapes).every(s => 
-                            s.style.fill && s.style.fill !== 'white'
-                        );
-                        
-                        if (allColored) {
-                            setTimeout(() => {
-                                message.textContent = '🎉 Amazing! You colored everything perfectly! 🎉';
-                                message.style.color = '#28a745';
-                            }, 300);
-                        }
-                    } else {
-                        message.textContent = '⚠️ Please select a color first!';
-                        message.style.color = '#ff6b6b';
-                    }
-                });
+        const playSuccess = () => { tone([[523.25, 0], [659.25, .1], [783.99, .2]], 'sine', .3, .4); tone([[659.25, 0], [783.99, .1], [1046.5, .2]], 'triangle', .15, .4); };
+        const playOops = () => tone([[392.00, 0], [349.23, .15]], 'sine', .2, .3);
+        const playIn = () => tone([[600, 0], [800, .06]], 'sine', .12, .15);
+        const playOut = () => tone([[700, 0], [500, .06]], 'sine', .1, .15);
+        const playLevel = () => { [0, .15, .3, .45].forEach((t, i) => setTimeout(() => tone([[[523.25, 659.25, 783.99, 1046.5][i], 0]], 'triangle', .25, .35), t * 1000)); };
+
+        // ================= Speech =================
+        const canSpeak = 'speechSynthesis' in window;
+        function englishVoice() { if (!canSpeak) return null; const v = speechSynthesis.getVoices(); return v.find(x => /^en-GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null; }
+        if (canSpeak) speechSynthesis.onvoiceschanged = () => {};
+        // stay quiet until the child taps, clicks or presses a key (no talking on page load / refresh)
+        let userStarted = false;
+        ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { userStarted = true; }, { capture: true, passive: true }));
+        function speak(text) {
+            if (!userStarted) return;
+            if (!canSpeak) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            const v = englishVoice(); if (v) u.voice = v;
+            u.lang = v ? v.lang : 'en-GB'; u.rate = 0.85; u.pitch = 1.15;
+            const sp = $('speaker'); sp.classList.add('speaking');
+            u.onend = u.onerror = () => sp.classList.remove('speaking');
+            setTimeout(() => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) {} }, 80);
+        }
+
+        function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        function confetti(n) {
+            const cols = Object.values(PAINTS).map(p => p.hex).concat(['#B07CFF', '#FF6FB5']);
+            for (let i = 0; i < n; i++) {
+                const d = document.createElement('div'); d.className = 'confetti';
+                d.style.left = Math.random() * 100 + 'vw'; d.style.background = cols[i % cols.length];
+                d.style.animationDuration = (2.2 + Math.random() * 2) + 's'; d.style.animationDelay = Math.random() * .6 + 's';
+                document.body.appendChild(d); setTimeout(() => d.remove(), 5000);
+            }
+        }
+
+        // ---------- paint pots ----------
+        $('pots').innerHTML = Object.entries(PAINTS).map(([n, p]) =>
+            `<button class="pot" data-c="${n}" aria-label="${n} paint"><span class="paint" style="--c:${p.hex}">${p.letter}</span><span class="word">${n}</span></button>`).join('');
+        document.querySelectorAll('.pot').forEach(b => b.onclick = () => { initAudio(); choose(b.dataset.c); });
+        function choose(c) {
+            chosen = c;
+            document.querySelectorAll('.pot').forEach(b => b.classList.toggle('on', b.dataset.c === c));
+            $('question').innerHTML = `Now tap a shape with <span class="colour-word" style="color:${c === 'yellow' ? '#C79A00' : PAINTS[c].hex}">${PAINTS[c].letter}</span>`;
+            playTap(); speak(c + '. Now tap a shape with ' + (c === 'brown' ? 'B R' : PAINTS[c].letter) + '.');
+        }
+        const playTap = () => tone([[700, 0]], 'sine', .12, .12);
+
+        // ---------- one house ----------
+        function makePlan() {
+            plan = {};
+            if (hi === 0) { SHAPES.forEach(s => plan[s.id] = s.c); return; }
+            // funny house: every colour used at least twice, mixed
+            const names = Object.keys(PAINTS), bag = shuffle(names.concat(names, shuffle([...names]).slice(0, SHAPES.length - 10)));
+            SHAPES.forEach((s, i) => plan[s.id] = bag[i]);
+        }
+        function draw() {
+            let g = SPIKES.map(p => `<polygon class="spike" points="${p}"/>`).join('');
+            SHAPES.forEach(s => {
+                g += s.svg.replace('/>', ` class="shape" id="${s.id}" data-id="${s.id}" tabindex="0" role="button" aria-label="${s.name}, ${plan[s.id]}"/>`);
+            });
+            g += '<circle cx="432" cy="530" r="9" fill="#2B2140" pointer-events="none"/>';   // door knob
+            SHAPES.forEach(s => {
+                const p = PAINTS[plan[s.id]];
+                g += `<text class="letter" id="h-${s.id}" x="${s.x}" y="${s.y}" font-size="${s.s}" text-anchor="middle" fill="${plan[s.id] === 'yellow' ? '#C79A00' : p.hex}">${p.letter}</text>`;
+            });
+            $('pic').innerHTML = g;
+            $('pic').querySelectorAll('.shape').forEach(el => {
+                el.addEventListener('click', () => { initAudio(); paint(el.dataset.id); });
+                el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); paint(el.dataset.id); } });
             });
         }
-        
-        // Function to get random color
-        function getRandomColor() {
-            return allColors[Math.floor(Math.random() * allColors.length)];
+        function load() {
+            if (hi >= HOUSES) return finish();
+            makePlan(); painted = new Set(); wrongOn = {}; firstHouse = 0; chosen = null;
+            document.querySelectorAll('.pot').forEach(b => b.classList.remove('on', 'help'));
+            draw();
+            $('feedback').textContent = ''; $('feedback').className = 'feedback';
+            $('next-btn').classList.add('hidden');
+            $('question').textContent = 'Tap a paint pot';
+            $('level-name').textContent = hi === 0 ? 'House 1: the real colours' : `House ${hi + 1}: a funny house!`;
+            stats();
+            speak(hi === 0 ? 'Colour the house. Tap a paint pot, then tap the shape with the same letter.' : 'A funny house! Look at the letters carefully.');
         }
-        
-        // Function to set random colors for all hints
-        function randomizeHints() {
-            const hints = document.querySelectorAll('.hint');
-            hints.forEach(hint => {
-                const randomColor = getRandomColor();
-                hint.setAttribute('fill', randomColor.hex);
-                hint.textContent = randomColor.letter;
-                hint.style.display = 'block';
-            });
+        function stats() {
+            const n = SHAPES.length;
+            $('h-no').textContent = Math.min(hi + 1, HOUSES); $('h-tot').textContent = HOUSES;
+            $('painted').textContent = painted.size; $('shapes-tot').textContent = n; $('first').textContent = firstTotal;
+            $('count').textContent = painted.size + ' / ' + n; $('bar').style.width = (painted.size / n * 100) + '%';
         }
-        
-        // Initialize with first picture
-        loadPicture(0);
-        
-        // Color pad selection
-        colorPads.forEach(pad => {
-            pad.addEventListener('click', () => {
-                colorPads.forEach(p => p.classList.remove('selected'));
-                pad.classList.add('selected');
-                selectedColor = pad.dataset.color;
-                message.textContent = `Selected: ${pad.nextElementSibling.textContent}`;
-                message.style.color = selectedColor;
-            });
-        });
-        
-        // Shape coloring with hint removal
-        shapes.forEach(shape => {
-            shape.addEventListener('click', () => {
-                if (selectedColor) {
-                    // Get the hint for this shape to check correct color
-                    const shapeId = shape.id;
-                    let expectedColor = null;
-                    let hintElement = null;
-                    
-                    if (shapeId) {
-                        hints.forEach(hint => {
-                            if (hint.getAttribute('data-parent') === shapeId) {
-                                hintElement = hint;
-                                const hintText = hint.textContent;
-                                // Map hint letters to colors
-                                const colorMap = {
-                                    'R': '#ff0000',
-                                    'B': '#0000ff',
-                                    'Y': '#ffcc00',
-                                    'G': '#00ff00',
-                                    'Br': '#8B4513'
-                                };
-                                expectedColor = colorMap[hintText];
-                            }
-                        });
-                    }
-                    
-                    // Check if color matches
-                    if (expectedColor && selectedColor.toLowerCase() === expectedColor.toLowerCase()) {
-                        message.textContent = '✨ Well done! Correct color! ✨';
-                        message.style.color = '#28a745';
-                    } else if (expectedColor) {
-                        message.textContent = '❌ Oops! Try again with the correct color.';
-                        message.style.color = '#ff6b6b';
-                        return; // Don't color if wrong
-                    }
-                    
-                    // Color the shape
-                    shape.style.fill = selectedColor;
-                    
-                    // Remove the hint for this shape
-                    if (hintElement) {
-                        hintElement.style.display = 'none';
-                    }
-                    
-                    // Check if all shapes are colored
-                    const allColored = Array.from(shapes).every(s => 
-                        s.style.fill && s.style.fill !== 'white'
-                    );
-                    
-                    if (allColored) {
-                        setTimeout(() => {
-                            message.textContent = '🎉 Amazing! You colored everything perfectly! 🎉';
-                            message.style.color = '#28a745';
-                        }, 300);
-                    }
-                } else {
-                    message.textContent = '⚠️ Please select a color first!';
-                    message.style.color = '#ff6b6b';
-                }
-            });
-        });
-        
-        // Next button - reset and randomize
-        nextButton.addEventListener('click', () => {
-            // Reset all shapes to white
-            shapes.forEach(shape => {
-                shape.style.fill = 'white';
-            });
-            
-            // Randomize hints
-            randomizeHints();
-            
-            // Hide next button and clear message
-            nextButton.style.display = 'none';
-            message.textContent = '';
-            
-            // Deselect color
-            colorPads.forEach(p => p.classList.remove('selected'));
-            selectedColor = null;
-        });
+        function paint(id) {
+            if (painted.has(id)) return;
+            const el = $(id), need = plan[id], s = SHAPES.find(x => x.id === id), fb = $('feedback');
+            if (!chosen) { fb.textContent = '🖌️ First tap a paint pot!'; fb.className = 'feedback wrong'; playOops(); speak('First tap a paint pot.'); pulsePots(); return; }
+            if (chosen !== need) {
+                wrongOn[id] = (wrongOn[id] || 0) + 1;
+                el.classList.remove('wrong'); void el.getBoundingClientRect(); el.classList.add('wrong');
+                setTimeout(() => el.classList.remove('wrong'), 500);
+                const L = PAINTS[need].letter;
+                fb.textContent = `Oops! This ${s.name} has ${L}, not ${PAINTS[chosen].letter}.`; fb.className = 'feedback wrong';
+                playOops(); speak(`Oops! Look at the letter. This ${s.name} needs a different colour.`);
+                if (wrongOn[id] >= 2) { const pot = document.querySelector(`.pot[data-c="${need}"]`); pot.classList.remove('help'); void pot.offsetWidth; pot.classList.add('help'); setTimeout(() => pot.classList.remove('help'), 3100); fb.textContent = `This ${s.name} needs ${need} (${L}).`; speak(`This ${s.name} needs ${need}.`); }
+                return;
+            }
+            painted.add(id); if (!wrongOn[id]) { firstTotal++; firstHouse++; }
+            el.style.fill = PAINTS[need].hex; el.classList.add('done'); el.removeAttribute('tabindex');
+            $('h-' + id).classList.add('gone');
+            if (id === 'sun') document.querySelectorAll('.spike').forEach(p => p.style.fill = PAINTS[need].hex);
+            fb.textContent = ['✨ Well done!', '✨ Lovely!', '✨ Great painting!', '✨ Super!'][painted.size % 4]; fb.className = 'feedback correct';
+            playPaint(); speak(`${need} ${s.name}!`);
+            stats();
+            if (painted.size === SHAPES.length) houseDone();
+        }
+        const playPaint = () => tone([[600, 0], [900, .08]], 'sine', .18, .22);
+        function pulsePots() { document.querySelectorAll('.pot').forEach(b => { b.classList.remove('help'); void b.offsetWidth; b.classList.add('help'); setTimeout(() => b.classList.remove('help'), 3100); }); }
+        function houseDone() {
+            const fb = $('feedback');
+            fb.textContent = firstHouse === SHAPES.length ? '🎉 Perfect! Every shape right the first time!' : '🎉 Amazing! You painted the whole house!';
+            fb.className = 'feedback correct';
+            playSuccess(); confetti(40); setTimeout(() => speak('Amazing! You painted the whole house!'), 600);
+            document.querySelectorAll('.pot').forEach(b => b.classList.remove('on')); chosen = null;
+            $('question').textContent = '🏠 All painted!';
+            $('next-btn').textContent = hi + 1 >= HOUSES ? 'See my score 🏆' : 'Next house ➜';
+            $('next-btn').classList.remove('hidden');
+        }
+        function finish() {
+            $('play').classList.add('hidden'); $('end').classList.remove('hidden');
+            const n = HOUSES * SHAPES.length, p = Math.round(firstTotal / n * 100);
+            const msg = p === 100 ? 'Outstanding!' : p >= 75 ? 'Excellent work!' : p >= 50 ? 'Good job!' : 'Keep practising!';
+            const stars = p === 100 ? 3 : p >= 75 ? 2 : p >= 40 ? 1 : 0;
+            $('summary').innerHTML = `<span class="big">${p === 100 ? '🏆' : p >= 50 ? '🌟' : '💪'}</span>
+                <div class="trophy-stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+                <div><b>${msg}</b> You painted all ${HOUSES} houses!</div>
+                <div>Shapes painted right the first time: <b>${firstTotal} / ${n}</b></div>`;
+            $('bar').style.width = '100%'; $('count').textContent = 'Done!';
+            playLevel(); confetti(p >= 50 ? 70 : 25);
+            speak(`${msg} You painted ${firstTotal} out of ${n} shapes right the first time.`);
+        }
+
+        $('speaker').addEventListener('click', () => { initAudio(); speak(chosen ? `You have ${chosen}. Tap a shape with the letter ${chosen === 'brown' ? 'B R' : PAINTS[chosen].letter}.` : 'Tap a paint pot. Then tap the shape with the same letter. R is red. B is blue. Y is yellow. G is green. B R is brown.'); });
+        $('next-btn').addEventListener('click', () => { initAudio(); hi++; load(); });
+        $('again-btn').addEventListener('click', () => { initAudio(); hi = 0; firstTotal = 0; $('end').classList.add('hidden'); $('play').classList.remove('hidden'); load(); });
+        load();
     </script>
 </body>
 </html>
